@@ -1,0 +1,34 @@
+Naczelna Izba Lekarska w Warszawie
+Zestawienie ilościowe wg rodzaju PWZ
+Liczba PWZ Rodzaj prawa wykonywania zawodu
+Lekarze:
+9 17010. lekarz nie wykonujący zawodu
+158 06711. prawo wykonywania zawodu lekarza
+6 27712. prawo wykonywania zawodu lekarza - na czas odbycia stażu (stażysta)
+3013. prawo wykonywania zawodu lekarza cudzoziemca
+3 25214. prawo wykonywania zawodu lekarza cudzoziemca - na czas określony lub nieok...
+45415. prawo wykonywania zawodu lekarza cudzoziemca z UE
+5116. prawo wykonywania zawodu lekarza - ograniczone uchwałą ORL
+54117. prawo wykonywania zawodu lekarza spoza UE - określony zakres czynności
+1 42718. prawo wykonywania zawodu lekarza spoza UE - warunkowe
+18619. prawo wykonywania zawodu lekarza - zawieszone
+179 455
+Lekarze dentyści:
+4 09420. lekarz dentysta nie wykonujący zawodu
+1 11921. prawo wykonywania zawodu lekarza dentysty - na czas odbycia stażu (stażysta)
+41 57522. prawo wykonywania zawodu lekarza dentysty
+723. prawo wykonywania zawodu lekarza dentysty cudzoziemca
+44224. prawo wykonywania zawodu lekarza dentysty cudzoziemca - na czas określony ...
+21225. prawo wykonywania zawodu lekarza dentysty cudzoziemca z UE
+426. prawo wykonywania zawodu lekarza dentysty - ograniczone uchwałą ORL
+6127. prawo wykonywania zawodu lek. dentysty spoza UE - określony zakres czynności
+77128. prawo wykonywania zawodu lek. dentysty spoza UE - warunkowe
+3229. prawo wykonywania zawodu lekarza dentysty - zawieszone
+48 317
+Braki i błędy
+27Niepoprawny format numeru rejestracyjnego!
+27
+System FINN - Koniec wydruku.    Sporządził: Marcin Kędzierski   2026-12-01    09:43
+Wszystkie grupy RAZEM: 227 799
+Nr wersji zestawienia: 1.0.
+Wyjaśnienie używanych pojęć i skrótów w pliku: Legenda.pdf

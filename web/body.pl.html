@@ -1,0 +1,283 @@
+<main class="main" id="top">
+<header class="hero3 ml-hero">
+    <!--HERO-->
+    <div class="hero3__txt">
+      <div class="hero3__kick">Badanie · wersja robocza</div>
+      <h1>Limity dla medyków</h1>
+      <p class="hero3__sub">Co ustawa o godzinach i wynagrodzeniach zrobi z lekarzami i pacjentami w Polsce</p>
+    </div>
+  </header>
+  <div class="wrap">
+  <p class="lede lede3">11 grudnia 2026 roku prezydent Karol Nawrocki podpisał ustawę, która ogranicza godziny pracy i wynagrodzenia medyków w placówkach z umową z NFZ. Zebraliśmy wszystko, co wiadomo o lekarzach, zbudowaliśmy syntetyczną populację 141 tysięcy osób i <span id="m-runs"></span> razy przepuściliśmy ją przez nową ustawę: ile godzin przyjęć może zniknąć, gdzie i z jaką niepewnością. Każde stwierdzenie jest oznaczone: <span class="badge fact">fakt</span> — z rejestru, ustawy lub oficjalnej statystyki; <span class="badge est">szacunek</span> — wynik modelu z przedziałem; <span class="badge disp">założenie</span> — nasz wybór tam, gdzie brak danych.</p>
+  <p class="ml-meta">Dane na 30.11–12.12.2026 · ustawa nie została jeszcze opublikowana w Dz.U.</p>
+  <p class="ml-meta ml-links">Interaktywny dashboard: <a href="dashboard.html">dashboard.html</a> · Kod źródłowy modelu: <a href="https://github.com/ArtemZh/lekarze-pod-limitem">github.com/ArtemZh/lekarze-pod-limitem</a> · Zbiór danych (ZIP, 26 MB): <a href="https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing">Google Drive</a> · Artykuł online: <a href="https://artemzh.github.io/lekarze-pod-limitem/">artemzh.github.io/lekarze-pod-limitem/</a></p>
+
+<section class="sec" id="s0">
+  <h2><span class="num">00</span>W 30 sekund</h2>
+  <div class="ml-tiles" id="tiles"></div>
+  <div class="ml-prose">
+    <p><b>Kogo dotknie.</b> Według mediany z 2000 przebiegów przynajmniej jeden z nowych limitów obejmie <b data-q="summary.n_exposed.p50" data-u="n"></b> spośród 141 tysięcy lekarzy pracujących z pacjentami (przedział 90%: <span data-q="summary.n_exposed.p5" data-u="n"></span>–<span data-q="summary.n_exposed.p95" data-u="n"></span>). Zdecydowana większość podlega ustawie z powodu pieniędzy, a nie godzin: limit 8 płac minimalnych na pełny etat umowy oznacza efektywny pułap średnio około 237 zł za godzinę, a w modelu limity wynagrodzenia (na etat umowy lub 16 płac minimalnych łącznie) obejmują <b data-q="summary.n_exposed_pay.p50" data-u="n"></b> lekarzy. Limit dwóch etatów obejmuje <b data-q="summary.n_exposed_hours.p50" data-u="n"></b>. Istotnie, z przekroczeniem ponad 10% wynagrodzenia lub godzin: <b data-q="summary.n_definite.p50" data-u="n"></b>; reszta traci kilka procent i zwykle po prostu to przyjmuje. <span class="badge est">szacunek</span></p>
+    <p><b>Co z godzinami.</b> W 2028 roku, gdy umowy będą już przepisane, a placówki częściowo znajdą zastępstwa, z systemu NFZ zniknie około <b data-q="summary.net_loss_share_2028.p50" data-u="pct"></b> godzin lekarskich (<span data-q="summary.net_loss_share_2028.p5" data-u="pct"></span>–<span data-q="summary.net_loss_share_2028.p95" data-u="pct"></span>). To odpowiada <b data-q="summary.net_loss_fte_2028.p50" data-u="n"></b> pełnym etatom. Udział osób i udział godzin nie są takie same: lekarze objęci ustawą pracują więcej niż przeciętnie, więc ich strata waży więcej.</p>
+    <p><b>Dokąd idą godziny.</b> Duża część utraconych godzin nie znika z medycyny, tylko przechodzi do sektora prywatnego. Z zawodu przedwcześnie odchodzą nieliczni — setki osób, głównie w wieku 65+. Dla pacjenta oznacza to nie „mniej lekarzy”, tylko „ten sam lekarz, ale za wizytę płaci teraz pacjent”.</p>
+    <p><b>Gdzie jest cienko.</b> Najwięcej godzin tracą specjalności z drogimi godzinami i mocnym rynkiem prywatnym — radiologia, ortopedia, okulistyka — oraz anestezjologia, gdzie stawki są najwyższe, a rynek prywatny słabszy. W ujęciu regionalnym mocniej cierpią województwa z najmniejszą liczbą lekarzy na mieszkańca, ale ten gradient w całości wynika z naszego założenia (jak niedobór lekarzy zwiększa godziny i stawki), a nie z danych. <span class="badge disp">założenie</span></p>
+    <p><b>Dlaczego ostrożnie.</b> Wynik zależy bardziej od dwóch niewiadomych niż od samych danych: jak zachowają się lekarze (skrócą godziny, przejdą do prywatnego sektora albo wyjdą z NFZ) i jak szybko placówki znajdą zastępstwa. Nieznany kształt rozkładu godzin prawie nic nie zmienia. Dla pacjentów model daje górny szacunek wydłużenia kolejki — tygodnie, nie dni — i tylko hipotezę o szkodzie dla chorych na raka (rozdział 06·1).</p>
+  </div>
+</section>
+
+
+<section class="sec" id="why">
+  <h2><span class="num">00·1</span>Skąd się wzięła ustawa</h2>
+  <div class="ml-prose">
+    <p>Impulsem były dane o zarobkach. W lutym 2026 roku AOTMiT po raz pierwszy zebrała dane o wynagrodzeniach lekarzy w placówkach z umową z NFZ. Raport złożyło tylko 23% placówek, a liczono umowy, nie osoby. Mediana umowy specjalisty — 25 595 zł miesięcznie, a 625 umów (1,2%) przekraczało 100 tysięcy. <span class="badge fact">fakt</span> Liczbę Liczbę 674 podała petycja fundacji „Można Lepiej!” do Ministerstwa Zdrowia w czerwcu 2026 roku. To nie osobne liczenie ludzi, tylko te same dane AOTMiT: 625 umów cywilnoprawnych i 49 umów o pracę powyżej 100 tysięcy. <span class="badge fact">fakt</span></p>
+    <p>Argument rządu jest prosty: NFZ płaci zbyt dużo wąskiej grupie, która zbiera umowy w kilku placówkach; do tego dochodzi bezpieczeństwo pacjentów przy bardzo długich tygodniach pracy. Argument samorządu lekarskiego jest równie prosty: ci ludzie łatają grafiki i bez nich szpitale zamkną oddziały. Oba argumenty są prawdziwe naraz, a pytanie dotyczy tylko proporcji. Właśnie te proporcje próbuje oszacować model.</p>
+    <p>Ilu lekarzy naprawdę zarabia ponad 100 tysięcy, nie wie nikt. Prezes AOTMiT mówił o 5–10% z około 56 tysięcy lekarzy na umowach, czyli 2,8–5,6 tysiąca osób po zsumowaniu ich umów. Prezes NIL w październiku 2024 roku — o 200–250 osobach. <span class="badge fact">fakt</span> Różnica rzędu wielkości wynika przede wszystkim z tego, co się liczy: jedną umowę czy sumę umów danej osoby. Ustawa liczy sumę — po numerze PESEL.</p>
+    <p>Ocena skutków regulacji (OSR) do projektu rządowego, druk 3157, nie zawiera ilościowej oceny skutków dla dostępu pacjentów. <span class="badge fact">fakt</span> Nie ma więc oficjalnego wyliczenia, z którym można by porównać nasz model.</p>
+  </div>
+</section>
+
+<section class="sec" id="s1">
+  <h2><span class="num">01</span>Co dokładnie ogranicza ustawa</h2>
+  <div class="ml-prose">
+    <p>Ustawa dodaje nowe art. 132aa–132ac do ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych, a w ustawie o działalności leczniczej zmienia zasady udzielania zamówień. Ostateczny tekst odtworzyliśmy z druku 3193, poprawek z trzeciego czytania (22.10.2026) i poprawek Senatu przyjętych przez Sejm 19.11.2026. <span class="badge fact">fakt</span></p>
+  </div>
+  <div class="ml-fig ml-scroll"><div class="ml-ttl">Cztery limity, płaca minimalna 2027 = 4950 zł</div><div class="ml-sub">Progi w złotych wyliczone z Dz.U. 2026 poz. 1213</div>
+  <table>
+    <thead><tr><th>Limit</th><th>Wzór</th><th class="n">2027</th><th>Kogo dotyczy</th></tr></thead>
+    <tbody>
+      <tr><td>Godziny</td><td>2 pełne etaty łącznie we wszystkich placówkach</td><td class="n" id="cap-h"></td><td>Wszystkie zawody medyczne; wyłączenia nie obejmują limitu godzin</td></tr>
+      <tr><td>Stawka godzinowa</td><td>1/20 płacy minimalnej</td><td class="n">247,50 zł</td><td>Wynagrodzenie ze środków NFZ</td></tr>
+      <tr><td>Miesięcznie na umowę</td><td>8 płac minimalnych na etat (12 z dodatkami)</td><td class="n">39 600 / 59 400 zł</td><td>Proporcjonalnie do wymiaru umowy</td></tr>
+      <tr><td>Miesięcznie łącznie</td><td>16 płac minimalnych ze wszystkich umów z NFZ</td><td class="n">79 200 zł</td><td>Suma na osobę (PESEL)</td></tr>
+      <tr><td>Minimalna umowa</td><td>co najmniej ¼ etatu w szpitalu</td><td class="n" id="cap-q"></td><td>Nie dotyczy dyżurów, psychiatrii, geriatrii, patomorfologii</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ml-fig"><div class="ml-ttl">Jak zmieniała się ustawa</div><div class="ml-sub">Sejm → Senat → Sejm → prezydent → publikacja → dostosowanie</div><div id="law-tl"></div></div>
+  <h3>Co jeszcze jest w ustawie</h3>
+  <div class="ml-prose">
+    <p><b>Który limit działa pierwszy.</b> Na papierze są dwa: 1/20 płacy minimalnej za godzinę (247,50 zł) i 8 płac minimalnych na pełny etat umowy. Pełny wymiar ustawa liczy dla każdego miesiąca kalendarzowego: 8 godzin za każdy dzień roboczy minus święta, w 2027 roku od 144 do 176 godzin. Średnio to 2008 / 12 = 167,3 godziny, a 8 × 4950 / 167,3 = 236,65 zł. Średnio pułap stawki dla umowy B2B to więc około 237 zł za godzinę, mniej niż 247,50 zł. Ale w miesiącach z mniejszą liczbą dni roboczych (styczeń, maj) pierwsza działa właśnie 1/20. Limit godzin też jest miesięczny: od 288 do 352 godzin, 334,7 to średnia. Wynagrodzenie ustawa uśrednia w okresie rozliczeniowym do 4 miesięcy, dlatego model operuje średnimi rocznymi. Z dodatkami (12 płac minimalnych) pułap wynosi średnio około 355 zł. <span class="badge fact">fakt</span> <span class="badge disp">nasza interpretacja</span></p>
+    <p><b>Odstępstwa.</b> Dyrektor szpitala może zezwolić na przekroczenie do 21 dni, ale tylko w określonych ustawą sytuacjach wyjątkowych; Prezes NFZ — do 6 miesięcy. Zakładamy, że odstępstwa Prezesa NFZ pokryją do jednej czwartej przekroczeń, tylko w specjalnościach deficytowych i tylko w 2027 roku. <span class="badge disp">założenie</span></p>
+    <p><b>Co usunął Senat.</b> Senat zaproponował 31 poprawek, a Sejm przyjął wszystkie z wyjątkiem nr 15. Minimalna umowa w szpitalu to ¼ etatu zamiast ½. Rozwiązanie umowy bez wypowiedzenia jest możliwe tylko wtedy, gdy medyk odmówi zmiany wynagrodzenia. Dostosowanie umów nie może obniżać grupy zawodowej ani wymagań kwalifikacyjnych. Usunięto osobny rozdział o zakazach dla NFZ. <span class="badge fact">fakt</span></p>
+    <p><b>Podwykonawstwo.</b> Placówka może udzielić zamówienia osobie fizycznej albo innemu podmiotowi leczniczemu, ale tylko jeśli ten udziela świadczeń we własnym zakładzie lub w miejscu wezwania. To zamyka obejście przez firmę pośredniczącą, która jedynie odsprzedaje godziny lekarzy. <span class="badge fact">fakt</span></p>
+  </div>
+  <p class="trap"><b>Nie mylić.</b> Wyłączenia (dyżury, praca poza normalnymi godzinami w całodobowych stacjonarnych zakładach, psychiatria, geriatria, patomorfologia) zwalniają tylko z zasady ¼ etatu i ze zgody kierownika na pracę w drugim szpitalu. Limity godzin i pieniędzy obowiązują także ich. <span class="badge fact">fakt</span></p>
+  <p class="trap"><b>Nie mylić.</b> Media piszą: „240 zł brutto za godzinę, a w 2027 r. 247 zł” i „maksymalnie dwa etaty, czyli 320 godzin miesięcznie”. 240 zł to 1/20 płacy minimalnej z 2026 roku (4806 zł), 247,50 zł — z 2027 roku (4950 zł). 320 godzin to zaokrąglenie „2 × 160”. Ustawa liczy dwa pełne etaty osobno dla każdego miesiąca, co w 2027 roku daje od 288 do 352 godzin. Limity zaczną działać w 2027 roku, dlatego model liczy według płacy minimalnej z 2027 roku. <span class="badge fact">fakt</span></p>
+  <p class="trap"><b>Ważne.</b> Ustawa nie mówi wprost, czy do limitu godzin wliczać prywatne godziny poza NFZ. Sejm odrzucił poprawki, które by to przesądziły. Dlatego model liczy oba odczytania 50/50 i pokazuje je osobno. <span class="badge disp">założenie</span></p>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="num">02</span>Jak lekarze pracują dziś</h2>
+  <div class="ml-prose">
+    <p>W Polsce nie ma rejestru godzin pracy lekarzy. Są trzy osobne źródła: AOTMiT liczy <i>umowy</i>, a nie osoby (i tylko w 23% placówek, które złożyły raport), badanie Deloitte podaje typowy tydzień 55 godzin i 37% pracujących ponad 60 godzin, a pilotaż NIL i Uczelni Łazarskiego mówi, ilu pracodawców ma jedna osoba. <span class="badge fact">fakt</span></p>
+    <p>Połączyliśmy je w syntetyczną populację: każdy „lekarz” ma specjalność, województwo, wiek, od 1 do 5 umów, godziny i stawkę. Parametry są dobrane tak, by zgadzały się z opublikowanymi liczbami. To nie są prawdziwi ludzie, tylko wiarygodna zbiorowość. <span class="badge disp">założenie</span></p>
+  </div>
+  <h3>Co wiemy na pewno</h3>
+  <div class="ml-prose">
+    <p><b>Ilu lekarzy.</b> GUS: 141 193 lekarzy pracowało bezpośrednio z pacjentami w 2024 roku. Centralny Rejestr Lekarzy (CRL) na 30.11.2026 liczy 169 630 lekarzy wykonujących zawód (członków izb — 178 864). To szersza grupa, obejmuje też tych, którzy nie pracują z pacjentami. Model używa pierwszej liczby. <span class="badge fact">fakt</span></p>
+    <p><b>Ile godzin.</b> Badanie Deloitte 2026 (1054 lekarzy): typowy tydzień to 55 godzin, 37,3% pracuje ponad 60. Lekarze łączący sektor publiczny i prywatny pracują średnio 62,5 godziny, tylko w prywatnym — 51. Starsza ankieta NIL („Mapy zdrowia 2017”) dawała 234 godziny miesięcznie wraz z dyżurami. <span class="badge fact">fakt</span> Limit dwóch etatów to 335 godzin miesięcznie, czyli 77 godzin tygodniowo.</p>
+    <p><b>Ilu pracodawców.</b> Pilotaż NIL i Uczelni Łazarskiego z 2022 roku (248 lekarzy): jeden pracodawca — 40,9%, dwóch — 27,9%, trzech — 19,8%, czterech i więcej — 8,5%. Kolejnych 2,9% raport nie rozpisuje. Próba jest mała, ale innych danych nie ma. <span class="badge fact">fakt</span></p>
+    <p><b>Forma umowy.</b> Wśród specjalistów zgłoszonych przez placówki 73% pracuje na umowach cywilnoprawnych (B2B), a wśród lekarzy bez specjalizacji — 23%. Część umów jest rozliczana za procedurę. To ważne: jeśli płaca to procent przychodu z NFZ za procedurę, ustawa w praktyce wymusza nowy model rozliczeń.</p>
+    <p><b>Czego nie ma nigdzie.</b> Rozkładu łącznego: ile godzin pracuje osoba z trzema umowami i jaką ma stawkę. Od tego zależy odpowiedź na główne pytanie — ile osób naraz pracuje ponad dwa etaty i zarabia ponad 16 płac minimalnych. Dlatego model sprawdza trzy warianty tej nieznanej struktury.</p>
+  </div>
+  <div class="ml-two">
+    <div class="ml-fig"><div class="ml-ttl">Godziny miesięcznie, wszystkie miejsca pracy</div><div class="ml-sub">Populacja syntetyczna, środkowy scenariusz ogona</div><div id="hist-h"></div><div class="ml-cap">Linia to limit 2 etatów. Na prawo od niej są ci, których obejmie limit godzin, jeśli liczyć wszystkie miejsca pracy.</div></div>
+    <div class="ml-fig"><div class="ml-ttl">Czy zgadza się z danymi</div><div class="ml-sub">Model ÷ dane; 1 = dokładna zgodność, zielone = w granicach 10%</div><div id="calib"></div><div class="ml-cap">Przedział umów 10–15 tys. zł to sprawdzenie, a nie cel. Jak godziny dzielą się między umowy, w danych nie ma, więc model traktuje to jako niewiadomą: im równiej dzielą się godziny, tym bliżej udział małych umów do 20,6% w AOTMiT, ale tym wyższe stawki godzinowe i więcej lekarzy objętych limitem wynagrodzenia. </div></div>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="num">03</span>Kogo obejmie</h2>
+  <div class="ml-prose"><p>Jeden kwadrat to 500 lekarzy. Kolor pokazuje, przez który limit dana osoba podlega ustawie. Przełącznik zmienia nieznaną nam strukturę łączną: kształt ogona godzin i to, jak mocno liczba umów wiąże się z godzinami. Mediana i udział powyżej 60 godzin tygodniowo są we wszystkich trzech takie same, a udział powyżej limitu godzin prawie taki sam (10–11%).</p></div>
+  <div class="ml-fig">
+    <div class="ml-controls"><span>Struktura:</span><div class="ml-seg" id="seg-pop"></div></div>
+    <div id="grid"></div><div id="grid-leg" class="ml-controls" style="margin-top:10px"></div>
+    <div class="ml-cap" id="grid-cap"></div>
+  </div>
+  <p class="trap"><b>Porównanie z szacunkami, których model nie używał.</b> <span id="val-100k"></span></p>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="num">04</span>Jak lekarze mogą zareagować</h2>
+  <div class="ml-prose">
+    <p>Każdy objęty lekarz wybiera jedną z czterech dróg: zgodzić się i skrócić tylko nadwyżkę; przenieść część godzin do sektora prywatnego; częściowo wyjść z NFZ; odejść z zawodu. Prawdopodobieństwo zależy od tego, jak mocno go przycięto, czy w jego specjalności jest rynek prywatny i czy ma 65+ lat. <span class="badge disp">założenie</span></p>
+    <p>Nie wiemy, jak dokładnie lekarze ważą te wybory. Dlatego są trzy modele zachowań, a Monte Carlo wybiera między nimi po równo.</p>
+  </div>
+  <div class="ml-fig"><div class="ml-ttl">Co wybierają objęci lekarze</div><div class="ml-sub">Mediana z przebiegów, udział wśród objętych</div><div id="react"></div>
+  <div class="ml-cap">Dla porównania: w ankiecie NIL (listopad 2025, 631 pełnych ankiet, bez ważenia) 45% planowało skrócić godziny, 38% — przejść do sektora prywatnego, 22% — odejść z publicznego. Odpowiedzi nie wykluczały się, więc suma przekracza 100%. <span class="badge fact">fakt</span></div></div>
+<h3>Co mówią badania o reakcji lekarzy</h3>
+  <div class="ml-prose">
+    <p>To, jak lekarze zmieniają godziny pracy przy zmianie płacy, mierzono w wielu krajach i wyniki są różne. W Norwegii (Baltagi i in., 2005, dane rejestrowe 1303 lekarzy szpitalnych) krótkookresowa elastyczność godzin względem stawki wynosi około 0,3: stawka niższa o 10% — godziny niższe o 3%. Późniejszy norweski model wyboru pakietów pracy (Andreassen i in., 2013) dał znacznie niższe elastyczności zagregowane. W Australii (Kalb i in., 2018, MABEL) elastyczności są małe i ujemne: przy wyższej stawce lekarze pracują trochę mniej. Amerykańskie badanie Rizzo i Blumenthala (1994) wykazało silny efekt dochodowy działający w tym samym kierunku. <span class="badge fact">fakt</span></p>
+    <p>Dlatego w modelu elastyczność wynosi od −0,1 do 0,3 i prawie nie wpływa na wynik. Powód: ustawa nie tylko obniża stawkę, ale stawia twarde limity. O reakcji decyduje nie elastyczność, lecz wybór między kilkoma osobnymi opcjami — i właśnie tu danych jest najmniej. <span class="badge disp">założenie</span></p>
+    <p>Przegląd o podwójnej praktyce (García-Prado, González, 2011) przypomina o jeszcze jednym: ograniczanie pracy publicznej w bogatych krajach zwykle wypycha lekarzy do sektora prywatnego, a nie z zawodu. Polska z rozwiniętym rynkiem prywatnym jest tu bliżej bogatych krajów.</p>
+    <h3>Porównanie z ankietą NIL</h3>
+    <p>Model (wszystkie przebiegi, jak na wykresie) daje <b data-r="realloc"></b> objętych przenoszących godziny do sektora prywatnego (ankieta — 38%) i <b data-r="absorb"></b> po prostu skracających nadwyżkę (ankieta: „skrócić godziny” — 45%). Różnica wynika częściowo z tego, że w ankiecie można było wybrać kilka odpowiedzi, a w modelu jedną. Ponadto ankieta nie jest ważona, a odpowiadali w niej głównie lekarze na umowach (64,5%), których ustawa dotyka najmocniej. Nie kalibrowaliśmy modelu pod tę ankietę, żeby mieć niezależne sprawdzenie. <span class="badge est">szacunek</span></p>
+  </div>
+  <h3>Obejścia</h3>
+  <div class="ml-prose">
+    <p>Limity wynagrodzeń zawsze się obchodzi. Sprawdziliśmy w tekście ustawy, które drogi są naprawdę otwarte. <b>Przejście na umowę o pracę nie pomaga:</b> limit 1/20 płacy minimalnej za godzinę dotyczy umów o pracę (art. 132ab ust. 1), a umów cywilnoprawnych tak samo (ust. 6). <b>Dzielenie pracy między placówki</b> też nie omija limitów: godziny i wynagrodzenie sumuje się we wszystkich placówkach z umową z NFZ, a lekarz składa oświadczenie pod rygorem odpowiedzialności karnej (art. 132ac). Czy liczą się tu też godziny w prywatnych placówkach bez umowy z NFZ, ustawa jednoznacznie nie mówi (zob. rozdział 01). <span class="badge fact">fakt</span></p>
+    <p>Co zostaje. <b>Dodatki i wynagrodzenie dodatkowe:</b> z nimi limit na etat to 12 płac minimalnych zamiast 8, ale łączny pułap 16 płac minimalnych się nie zmienia. W pełni pomaga to pracującym do 1⅓ etatu, częściowo — od 1⅓ do 2, a przy dwóch etatach nie daje nic. Stanowiska kierownicze (ust. 4) są dostępne tylko na umowie o pracę; lekarzom na B2B zostaje wynagrodzenie dodatkowe za przeszczepianie narządów, świadczenia wysokospecjalistyczne i centra urazowe (ust. 5). <b>Niedokładne oświadczenia</b> w pierwszych miesiącach, zanim kontrola NFZ zacznie działać. <b>Odstępstwo Prezesa NFZ</b> do 6 miesięcy tam, gdzie brakuje lekarzy (było już w modelu). Model traktuje udział każdego obejścia jako niewiadomą. <span class="badge disp">założenie</span></p>
+  </div>
+  <div class="ml-fig"><div class="ml-ttl">Od litery ustawy do realnych zmian, 2028</div><div class="ml-sub">Liczba lekarzy, mediana przebiegów; w podpowiedzi przedział 90%</div><div id="bypass"></div>
+  <div class="ml-cap">Według litery ustawy limity obejmują <span data-q="summary.n_exposed_nominal.p50" data-u="n"></span> lekarzy. Dodatki zdejmują z nich <span data-q="summary.n_avoid_allowance.p50" data-u="n"></span>, a kolejnych <span data-q="summary.n_noncompliant_2028.p50" data-u="n"></span> w 2028 roku prawdopodobnie nie zmieni umów. Słupki to mediany osobnych wielkości, więc mogą nie sumować się o kilkaset. Jeszcze jedna pośrednia furtka: czas pozostawania w gotowości poza placówką nie wlicza się do limitu godzin (art. 132aa ust. 3); jej nie modelujemy. Wynagrodzenie z ust. 5 nie jest osobną furtką: poprawką 20 (przyjęta 262:152) Sejm objął je limitem 12 płac minimalnych. <span class="badge est">szacunek</span></div></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="num">05</span>Specjalności: gdzie jest cienko</h2>
+  <div class="ml-prose"><p>W prawym górnym rogu są specjalności, w których ustawa obejmuje wielu lekarzy, a przejście do sektora prywatnego jest łatwe. Wielkość koła to liczba lekarzy. Najedź kursorem, by zobaczyć przedział utraty godzin.</p></div>
+  <div class="ml-fig"><div class="ml-ttl">Udział objętych × rynek prywatny</div><div class="ml-sub">Oś X — model, oś Y — nasza ocena ekspercka 0–1 <span class="badge disp">założenie</span></div><div id="spec-sc"></div></div>
+  <div class="ml-fig ml-scroll"><div class="ml-ttl">Utrata godzin NFZ w 2028, po zastępstwach</div><div class="ml-sub">Mediana i przedział 90%, posortowane</div><div id="spec-bars"></div></div>
+<div class="ml-prose">
+    <p><b>Jak czytać.</b> Specjalność w prawym górnym rogu to największe ryzyko dla dostępu: ustawa obejmuje wielu, a jest dokąd przejść. Prawy dolny róg to anestezjologia, neonatologia, medycyna ratunkowa: objętych jest wielu, ale rynku prywatnego prawie nie ma. Tu ryzyko wygląda inaczej: lekarze zostają w systemie, ale skracają dyżury, i grafiki się sypią.</p>
+    <p><b>Psychiatria, geriatria, patomorfologia</b> są zwolnione tylko z zasady ¼ etatu. Limity godzin i pieniędzy dotyczą ich tak samo.</p>
+    <p><b>Ostrożnie.</b> Indeks rynku prywatnego i względne stawki według specjalności to nasze oceny eksperckie, a nie dane. AOTMiT publikuje wynagrodzenia według grup kwalifikacji, a nie specjalności. Ranking specjalności w modelu odzwierciedla przede wszystkim te założenia. <span class="badge disp">założenie</span></p>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="num">06</span>Regiony i pacjenci</h2>
+  <div class="ml-prose">
+    <p>Najbardziej bezpośrednia miara to udział godzin NFZ, który znika w województwie. Jak to zmienia się w kolejki, liczymy w rozdziale 06·1. Utrata 5% godzin na Mazowszu i na Warmii znaczy co innego: w województwie warmińsko-mazurskim na jednego lekarza przypada 315 mieszkańców, a w mazowieckim 183, czyli 1,7 raza mniej. <span class="badge est">szacunek</span></p>
+  </div>
+  <div class="ml-fig"><div class="ml-ttl">Mapa: gdzie jest cienko</div><div class="ml-sub">Województwa. Przełącznik ustala, co pokazuje kolor; najedź na województwo, by zobaczyć wszystkie liczby</div><div class="ml-controls"><div class="ml-seg" id="seg-map"></div></div><div id="map"></div><div id="map-leg" class="ml-maplegend"></div><div class="ml-cap" id="map-cap"></div></div>
+  <div class="ml-two">
+    <div class="ml-fig"><div class="ml-ttl">Utrata godzin NFZ, 2028</div><div class="ml-sub">Województwa, mediana i przedział 90%</div><div id="voiv"></div></div>
+    <div class="ml-fig"><div class="ml-ttl">Mieszkańców na jednego lekarza</div><div class="ml-sub">CRL 30.11.2026 i GUS 2025 <span class="badge fact">fakt</span></div><div id="voiv-dens"></div></div>
+  </div>
+  <p class="trap"><b>Nie mylić.</b> Gradient regionalny jest częściowo wbudowany w model. Założyliśmy, że tam, gdzie lekarzy na mieszkańca jest mniej, lekarze pracują dłużej i mają wyższe stawki (parametr „niedobór lekarzy → więcej godzin”, od 0 do 0,5). Regionalnych danych o godzinach i stawkach nie ma, a województwo w rejestrze to miejsce zameldowania lekarza, nie pracy. Mapa nie pokazuje więc „zmierzono, że na Warmii jest gorzej”, lecz „jeśli niedobór pcha ku dłuższym godzinom, najwięcej stracą te województwa”. Jeśli parametr jest równy zeru, różnica między województwami prawie znika. <span class="badge disp">założenie</span></p>
+  <p class="trap"><b>O pacjentach</b> — w następnym rozdziale: kolejki, onkologia i cena zaniedbanych chorób.</p>
+  <p class="trap"><b>Choroby i godziny według specjalności</b> — w rozdziale 06·2: tam podział lekarzy na województwa pochodzi z prawdziwych danych, a nie z modelu.</p>
+</section>
+
+<section class="sec" id="pat">
+  <h2><span class="num">06·1</span>Pacjenci: kolejki, onkologia i cena zaniedbanych chorób</h2>
+  <div class="ml-prose">
+    <p>Utracone godziny lekarzy pacjent czuje jako dłuższą kolejkę. Liczymy łańcuch z czterech ogniw, a każde kolejne jest mniej pewne od poprzedniego. <span class="badge est">szacunek</span></p>
+  </div>
+  <div class="ml-tiles" id="pat-tiles"></div>
+  <div class="ml-prose">
+    <p><b>1. Godziny → kolejka.</b> Jeśli wizyt jest o udział s mniej, a potrzeby są te same, co miesiąc w kolejce zostaje o s/(1−s) miesięcznego wolumenu więcej. Część pacjentów idzie prywatnie i kolejki nie wydłuża (od 20 do 50%, szacunek). Skumulowane w latach 2027–2028 (na koniec 2028) daje to dodatkowo <b data-q="summary.wait_added_months_2028.p50" data-u="mo"></b> czekania (<span data-q="summary.wait_added_months_2028.p5" data-u="mo"></span>–<span data-q="summary.wait_added_months_2028.p95" data-u="mo"></span>). Dla skali: średni czas oczekiwania na świadczenie gwarantowane to 4,2 miesiąca (Barometr WHC, pomiary z października–listopada 2024). To średnia z poszczególnych świadczeń, a nie ta sama wielkość, więc porównanie jest przybliżone: +<span data-q="summary.wait_added_share.p50" data-u="pct"></span>. <span class="badge est">szacunek</span></p>
+    <p>To <b>górny szacunek przy tych założeniach</b>: pomijamy to, że część pacjentów wypada z kolejki, NFZ przesuwa pieniądze, a placówki zmieniają grafiki. Z drugiej strony utrata godzin trwa też po 2028 roku, a udział godzin lekarskich obejmuje dyżury, których nie ma w kolejkach planowych. Rząd wielkości to tygodnie, a nie dni ani lata.</p>
+    <p><b>2. Kolejka → onkologia.</b> Dla większości chorób nie ma wiarygodnych danych o tym, jak opóźnienie szkodzi zdrowiu. Wyjątkiem jest rak: przegląd w BMJ (Hanna i in., 2020, 34 badania) wykazał, że każde 4 tygodnie opóźnienia leczenia zwiększają ryzyko zgonu: przy operacjach o 6–8%, przy leczeniu systemowym (chemio-, immunoterapia) od 1 do 28% zależnie od rodzaju raka; dla radioterapii wiarygodne szacunki są tylko dla kilku nowotworów. <span class="badge fact">fakt</span> Pacjenci onkologiczni w Polsce mają szybką ścieżkę (karta DiLO), więc dociera do nich tylko część ogólnego opóźnienia — zakładamy od 10 do 40%; danych o faktycznych terminach na karcie DiLO nie znaleźliśmy. Daje to dodatkowe opóźnienie około <b data-q="summary.onco_delay_weeks.p50" data-u="wk"></b> dla typowego pacjenta onkologicznego. <span class="badge disp">założenie</span></p>
+    <p><b>3. Onkologia → zgony.</b> W Polsce jest 192 922 nowych zachorowań na raka rocznie (łącznie z rakami in situ i skóry, C44) i 99 676 zgonów z jego powodu (KRN, 2023). <span class="badge fact">fakt</span> Szacunki BMJ dotyczą tylko pacjentów w leczeniu radykalnym lub adiuwantowym — zakładamy, że to 40–70% chorych. Jeśli ich ryzyko zgonu rośnie tak jak w BMJ, na każdą roczną kohortę chorych czekających w kolejce pod koniec 2028 roku przypada dodatkowo <b data-q="summary.onco_excess_deaths.p50" data-u="n"></b> zgonów (<span data-q="summary.onco_excess_deaths.p5" data-u="n"></span>–<span data-q="summary.onco_excess_deaths.p95" data-u="n"></span>). To <b>hipoteza</b>, a nie prognoza: BMJ mierzy opóźnienie rozpoczęcia leczenia, a nasze opóźnienie to dłuższa kolejka do specjalisty; związek między nimi tylko zakładamy. Szacunek najbardziej poruszają dwie liczby bez wiarygodnego źródła: jaka część opóźnienia dociera do onkologii i o ile rośnie ryzyko w ciągu 4 tygodni. <span class="badge disp">hipoteza</span></p>
+    <p><b>4. Cena zaniedbanych chorób.</b> Później wykryty rak kosztuje więcej: więcej chemioterapii, immunoterapii, hospitalizacji. Nie znaleźliśmy wydatków NFZ w podziale na stadia raka. Liczymy więc prosto: refundacja leczenia onkologicznego w 2025 roku wyniosła 26,8 mld zł (dane MZ, Termedia), a te wydatki, zakładamy, rosną mniej więcej tak jak ryzyko zgonu (od połowy do półtora raza). Daje to <b data-q="summary.onco_extra_cost_mln.p50" data-u="mln"></b> rocznie (<span data-q="summary.onco_extra_cost_mln.p5" data-u="mln"></span>–<span data-q="summary.onco_extra_cost_mln.p95" data-u="mln"></span>). <span class="badge disp">hipoteza</span></p>
+    <p>Dla innych chorób — serca, stawów, cukrzycy — mechanizm jest taki sam (późniejsze leczenie → powikłania → droższy pobyt w szpitalu), ale nie ma liczb, na których można się oprzeć. Dlatego ich nie liczymy, a prawdziwa cena zaniedbanych chorób jest wyższa niż onkologiczna.</p>
+  </div>
+  <div class="ml-fig"><div class="ml-ttl">Co najbardziej porusza szacunek zgonów</div><div class="ml-sub">Indeksy Sobola pierwszego rzędu na emulatorze; udział rozrzutu wyjaśniany przez każdy czynnik</div><div id="onco-sens"></div></div>
+  <p class="trap"><b>Kto płaci.</b> Pacjent, który może zapłacić, ominie kolejkę w sektorze prywatnym — często u tego samego lekarza. Dłuższa kolejka spada więc na tych, którzy płacić nie mogą, i na województwa, gdzie lekarzy i tak jest mało (na mapie wyżej przełącznik „Dłuższa kolejka”). <span class="badge est">szacunek</span></p>
+</section>
+
+<section class="sec" id="dash">
+  <h2><span class="num">06·2</span>Gdzie chorób dużo, a godzin mało</h2>
+  <div class="ml-prose">
+    <p>Utrata godzin nie uderza wszędzie tak samo. Tam, gdzie chorych jest dużo, a lekarzy potrzebnej specjalności mało, każda utracona godzina jest bardziej odczuwalna. Zestawiamy tu otwarte dane o chorobach z godzinami lekarzy danej specjalności: 15 par „choroba → specjalność”, 16 województw, stan przed ustawą i rok 2028.</p>
+    <p>Główny wskaźnik to <b>luka potrzeb</b>. Bierzemy zgony z powodu chorób danej grupy w województwie względem średniej dla Polski i dzielimy przez godziny lekarzy danej specjalności na mieszkańca, też względem średniej. Powyżej 1 — potrzeba większa niż zabezpieczenie. Liczymy zgony, a nie pacjentów NFZ: pacjenci to już obsłużony popyt, a tam, gdzie lekarzy mało, mniej osób się zapisuje. Zgony liczone są według miejsca zamieszkania i nie zależą bezpośrednio od liczby lekarzy. Liczymy ją tylko tam, gdzie z powodu chorób grupy umiera co najmniej 5000 osób rocznie i te zgony naprawdę zależą od lekarzy danej specjalności; dla pozostałych par głównym wskaźnikiem jest obciążenie.</p>
+    <p id="dash-lead"></p>
+  </div>
+  <div class="ml-fig ml-dash" id="dash-fig">
+    <div class="ml-controls ml-dash-ctl">
+      <label class="ml-dash-sel"><span>Choroba</span><select id="dash-pair"></select></label>
+      <div class="ml-seg" id="dash-met"></div>
+      <div class="ml-seg" id="dash-mode"></div>
+    </div>
+    <div class="ml-cap" id="dash-note"></div>
+    <div class="ml-two">
+      <div><div class="ml-ttl" id="dash-map-ttl"></div><div id="dash-map"></div><div id="dash-leg" class="ml-maplegend"></div></div>
+      <div><div class="ml-ttl">Ranking województw</div><div class="ml-sub" id="dash-rank-sub"></div><div id="dash-rank"></div></div>
+    </div>
+    <div class="ml-two">
+      <div><div class="ml-ttl">Choroby a godziny</div><div class="ml-sub" id="dash-sc-sub"></div><div id="dash-sc"></div></div>
+      <div><div class="ml-ttl" id="dash-card-ttl"></div><div id="dash-card" class="ml-dash-card"></div></div>
+    </div>
+    <div class="ml-ttl" style="margin-top:14px">Wszystkie województwa <button class="ml-dash-csv" id="dash-csv" type="button">CSV</button></div>
+    <div class="ml-scroll"><table id="dash-tbl"></table></div>
+  </div>
+  <details><summary>Jak liczyliśmy i czego nie widzimy</summary><div class="ml-prose" style="margin-top:10px"><p><b>Choroby.</b> Pacjenci NFZ według kodów ICD-10 za 2025 rok (dane.gov.pl, zbiór 4895): suma po placówkach województwa, więc osoba leczona w dwóch miejscach liczy się dwa razy. Komórki „poniżej 5” liczymy jako 2,5. Zgony według przyczyn — GUS BDL, nowe zachorowania na raka — Krajowy Rejestr Nowotworów (2023). Hospitalizacje według rozdziałów ICD-10 — miesięczne raporty NFZ za 2025 rok (zbiór 2581). <span class="badge fact">fakt</span></p><p><b>Lekarze.</b> Dla 12 specjalności podział na województwa (według podstawowego miejsca pracy) bierzemy z Biuletynu Statystycznego MZ 2026 i skalujemy do liczby wykonujących zawód w CRL. Dla onkologii, kardiologii, ortopedii, urologii i neonatologii — z panelu MZ „Mapy potrzeb zdrowotnych, Kadry medyczne”: pracujący lekarze na 100 tys. mieszkańców w 2025 roku, z dokładnością do jednego miejsca po przecinku. Suma tych wartości dla Polski przekracza wartość ogólnopolską, więc lekarz z kilkoma miejscami pracy jest prawdopodobnie liczony podwójnie; dlatego z panelu bierzemy tylko strukturę. <span class="badge est">szacunek</span> Liczba lekarzy w województwie to zawsze szacunek: struktura × liczba ogółem z CRL. Dla porównania: gdybyśmy szacowali podział bez tych tabel, z lekarzy w umowach NFZ, odchylenie wyniosłoby <span data-dash="err"></span>.</p><p><b>Godziny.</b> Roczne godziny NFZ na lekarza danej specjalności pochodzą z modelu (rozdział 03). Zakładamy, że lekarz tej samej specjalności pracuje tak samo w każdym województwie. <span class="badge disp">założenie</span></p><p><b>Po ustawie.</b> Utrata godzin specjalności w województwie to iloczyn dwóch szacunków modelu: utraty specjalności i względnej utraty województwa. To wyliczenie, nie obserwacja. <span class="badge est">szacunek</span></p><p><b>Operacje.</b> Dla par zabiegowych pokazujemy, o ile skurczy się zdolność operacyjna: operacja wymaga i chirurga, i anestezjologa, więc granicę wyznacza ten, którego zabraknie bardziej. Pomijamy to, że część zabiegów odbywa się bez anestezjologa. <span class="badge disp">założenie</span></p><p><b>Ograniczenia.</b> Pacjent liczy się tam, gdzie się leczył, a zgon — tam, gdzie mieszkał: Mazowsze i Małopolska przyciągają chorych z sąsiednich województw. Rozpoznanie nie odpowiada specjalności jeden do jednego: raka leczą też chirurdzy, nadciśnienie — lekarze rodzinni. Oczy, skóra i ginekologia są leczone głównie prywatnie, czego NFZ nie widzi. Umieralność nie jest standaryzowana według wieku, więc „starsze” województwa wypadają gorzej.</p></div></details>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="num">07</span>Pieniądze: trzy różne portfele</h2>
+  <div class="ml-prose"><p>To, że lekarz traci w NFZ, nie znaczy, że NFZ oszczędza: placówka będzie musiała kogoś zatrudnić, a niewykonane świadczenia są po prostu odkładane. Dlatego trzy rachunki pokazujemy osobno. Kwoty w stanie ustalonym, rocznie, w milionach złotych. <span class="badge est">szacunek</span></p></div>
+  <div class="ml-fig"><div class="ml-ttl">Kto ile traci i zyskuje rocznie</div><div class="ml-sub">Mediana, w nawiasach przedział 90%</div><div id="money"></div></div>
+</section>
+
+<section class="sec" id="s8">
+  <h2><span class="num">08</span>Na ile temu wierzyć</h2>
+  <div class="ml-prose"><p>Każdy przebieg losuje inne wartości nieznanych parametrów w zakresach z rejestru założeń. Poniżej — co najbardziej wpływa na wynik.</p></div>
+  <div class="ml-two">
+    <div class="ml-fig"><div class="ml-ttl">Co napędza utratę godzin</div><div class="ml-sub">Cząstkowy współczynnik korelacji rang (PRCC)</div><div id="tornado"></div></div>
+    <div class="ml-fig"><div class="ml-ttl">Udział w wariancji</div><div class="ml-sub">Indeksy Sobola pierwszego rzędu na emulatorze</div><div id="sobol"></div><div class="ml-cap" id="sobol-cap"></div></div>
+  </div>
+  <div class="ml-two">
+    <div class="ml-fig"><div class="ml-ttl">Alternatywy strukturalne</div><div class="ml-sub">Utrata godzin 2028: mediana i 90%</div><div id="struct"></div></div>
+    <div class="ml-fig"><div class="ml-ttl">Zbieżność</div><div class="ml-sub">Jak stabilizuje się przedział wraz z liczbą przebiegów</div><div id="conv"></div></div>
+  </div>
+<div class="ml-prose">
+    <p><b>Co to znaczy.</b> Około połowa rozrzutu wyniku to model zachowań i tempo zastępowania lekarzy przez placówki. Kolejna jest grupa: ile godzin przechodzi do sektora prywatnego, przy jak silnym cięciu lekarze w ogóle coś zmieniają i ile godzin znika przy wyjściu z NFZ. Nieznany kształt rozkładu godzin zmienia wynik o dziesiąte części punktu procentowego, sporne odczytanie ustawy w sprawie godzin prywatnych — o mniej niż jeden punkt.</p>
+    <p>Praktyczny wniosek dla polityki: najtańszy sposób na zmniejszenie niepewności to nie nowe ankiety o godzinach, tylko śledzenie reakcji w pierwszych miesiącach. Dane o płacach i zatrudnieniu lekarzy zbiera już AOTMiT, a ustawa daje Prezesowi NFZ dostęp do dokumentacji kadrowej placówek. Jeśli te dane będą publikowane choćby w ujęciu zagregowanym, w pół roku po wejściu ustawy w życie przedziały da się zawęzić kilkukrotnie.</p>
+    <p>Zbieżność: po 1000 przebiegów mediana i granice przedziału 90% praktycznie się nie zmieniają, więc 2000 przebiegów wystarcza. Trzy cele kalibracji (typowy tydzień, udział powyżej 60 godzin, mediana umowy) model odtwarza dokładnie z konstrukcji, a udział umów powyżej 100 tysięcy — w większości przebiegów dokładnie, ale w 27% przebiegów odchylenie przekracza 2%, a w 22% — 10% (najczęściej w strukturze z cienkim ogonem godzin: 39% jej przebiegów). Liczba pracodawców to dane wejściowe, a nie sprawdzenie. Przy środkowym założeniu modalny przedział umów (10–15 tysięcy) model odtwarza tylko w połowie: 10% wobec 20,6% w danych AOTMiT. <b>Największa niewiadoma to godziny na umowę.</b> AOTMiT podaje wynagrodzenie za umowę, a nie godziny, więc stawka godzinowa zależy od tego, jak lekarz dzieli godziny między umowy. Model przegląda cały wiarygodny zakres: typowa umowa od ~110 do ~140 godzin miesięcznie, mediana stawki od ~190 do ~225 zł. To wyjaśnia około dwóch trzecich rozrzutu liczby lekarzy objętych limitami (indeks Sobola 0,64).</p>
+  </div>
+</section>
+
+<section class="sec" id="s9">
+  <h2><span class="num">09</span>Prognoza zamrożona 12.12.2026</h2>
+  <div class="ml-prose"><p>Tych liczb nie będziemy zmieniać wstecz. Gdy pojawią się prawdziwe dane, będzie można porównać je z tą tabelą.</p></div>
+  <div class="ml-fig"><div class="ml-ttl">Utrata godzin NFZ według lat</div><div class="ml-sub">Mediana, przedziały 50% i 90%</div><div id="fan"></div></div>
+  <div class="ml-fig ml-scroll"><table id="fc"></table></div>
+</section>
+
+<section class="sec" id="s10">
+  <h2><span class="num">10</span>Pielęgniarki, położne, ratownicy, fizjoterapeuci</h2>
+  <!--IMG2-->
+  <div class="ml-prose" id="nurses"></div>
+</section>
+
+
+<section class="sec" id="disc">
+  <h2><span class="num">10·1</span>Dyskusja i ograniczenia</h2>
+  <div class="ml-prose">
+    <h3>Co z tego wynika</h3>
+    <p><b>Ustawa nie dotknie garstki ludzi.</b> Debata publiczna krążyła wokół kilkuset lub kilku tysięcy lekarzy zarabiających ponad 100 tysięcy. Ale limit na poziomie umowy — 8 płac minimalnych na etat — obejmuje każdego, czyja stawka przekracza 237 zł za godzinę, nawet przy skromnym łącznym dochodzie. Według modelu takich osób są dziesiątki tysięcy. To najmniej dyskutowany i najważniejszy mechanizm ustawy. <span class="badge est">szacunek</span></p>
+    <p><b>Główne ryzyko to przepływ, a nie ucieczka.</b> Model nie pokazuje masowego odejścia z zawodu. Pokazuje przepływ godzin z NFZ do sektora prywatnego. Dla pacjenta z pieniędzmi nic się nie zmieni. Dla pacjenta bez pieniędzy zmieni się dostęp.</p>
+    <p><b>Rok 2027 łagodniejszy niż 2028.</b> Ustawa wchodzi w życie miesiąc po publikacji, a na zmianę umów jest pół roku, więc w 2027 roku efekt działa tylko przez część roku. Prawdziwe skutki warto oceniać za rok 2028.</p>
+    <p><b>Co mogłoby złagodzić.</b> Model pokazuje trzy dźwignie: tempo, w jakim placówki zastępują godziny (każde 10 punktów procentowych zastępstw usuwa 10% brutto utraty godzin), odstępstwa Prezesa NFZ dla specjalności deficytowych i dodatki podnoszące limit do 12 płac minimalnych. To opis mechanizmów, a nie rekomendacja.</p>
+    <h3>Ograniczenia</h3>
+    <p>1. Populacja jest syntetyczna. Odtwarza opublikowane udziały i mediany, ale nie rzeczywisty rozkład konkretnych osób. Łączny rozkład godzin, umów i stawek jest nieznany.</p>
+    <p>2. Dane o płacach (AOTMiT) obejmują tylko 23% placówek i liczą umowy, a nie osoby. Dane o godzinach to ankiety, na które odpowiadają chętni.</p>
+    <p>3. Parametry zachowań to oceny eksperckie z szerokimi zakresami. Trzy modele zachowań dają wyraźnie różne wyniki.</p>
+    <p>4. Model jest statyczny po stronie podaży: bez nowych absolwentów, migracji, odejść na emeryturę zgodnie z trendem i zmian ustawy. Lata 2029–2030 to test warunków skrajnych, a nie prognoza.</p>
+    <p>5. Model kolejek jest prosty (rozdział 06·1): bez równoważenia i bez modelu popytu, więc kolejka to górny szacunek przy założeniach, a skutki zdrowotne policzono tylko dla onkologii, jako hipotezę.</p>
+    <p>6. Specjalność przypisano według pierwszego tytułu w CRL; lekarz z kilkoma specjalizacjami jest liczony raz.</p>
+    <p>7. Ustawa nie została jeszcze opublikowana w Dz.U.; tekst odtworzyliśmy z druków i poprawek. Jeśli ostateczne brzmienie będzie inne, obliczenia trzeba powtórzyć.</p>
+    <p>8. Rozdział 06·2 zestawia choroby z godzinami według województw. Godziny na lekarza są jednakowe w całym kraju, a utrata godzin według województwa i specjalności to iloczyn dwóch szacunków modelu.</p>
+  </div>
+</section>
+
+<section class="sec" id="calc">
+  <h2><span class="num">11</span>Kalkulator: co ustawa oznacza dla konkretnego lekarza</h2>
+  <div class="ml-prose"><p>Wpisz swoje umowy. Po lewej — czysta ustawa (twarda arytmetyka), po prawej — co prawdopodobnie się stanie. Nic nie jest wysyłane, wszystko liczy się w przeglądarce.</p></div>
+  <div class="ml-calc ml-fig">
+    <div>
+      <div id="contracts"></div>
+      <div class="ml-row"><button class="ml-btn" id="add-c">+ umowa</button></div>
+      <label><input type="checkbox" id="c-allow"> mam dodatki (do 12 płac minimalnych na etat)</label>
+      <label><input type="checkbox" id="c-scope" checked> wliczaj prywatne godziny do limitu godzin</label>
+      <label>Prywatne godziny miesięcznie, poza NFZ <input type="number" id="c-priv" value="0" min="0" max="400" style="width:90px"></label>
+    </div>
+    <div id="c-out"></div>
+  </div>
+</section>
+
+<section class="sec" id="reg">
+  <h2><span class="num">12</span>Rejestr założeń</h2>
+  <div class="ml-prose"><p>Wszystko, czego nie znaleźliśmy w danych i co postanowiliśmy sami. Zakres to to, przez co przechodzi Monte Carlo. „Waga” — na ile parametr wpływa na wynik.</p></div>
+  <div class="ml-fig ml-scroll"><table id="reg-t"></table></div>
+</section>
+
+<section class="sec" id="src">
+  <h2><span class="num">13</span>Źródła i metoda</h2>
+  <p class="ml-prose">Całość jest otwarta. Kod modelu, skrypty i wyniki: <a href="https://github.com/ArtemZh/lekarze-pod-limitem">github.com/ArtemZh/lekarze-pod-limitem</a>. Wszystkie pliki danych w jednym archiwum: <a href="https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing">Google Drive, datasets.zip</a>. Interaktywny dashboard z 2000 przebiegami: <a href="https://artemzh.github.io/lekarze-pod-limitem/dashboard.html">artemzh.github.io/lekarze-pod-limitem/dashboard.html</a>.</p>
+  <ol class="src29" id="src-l"></ol>
+  <details><summary>Metoda szczegółowo</summary><div class="ml-prose" id="method" style="margin-top:10px"></div></details>
+  <p class="ml-fine" id="foot"></p>
+</section>
+  </div>
+</main>

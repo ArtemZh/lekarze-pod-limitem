@@ -1,0 +1,33 @@
+Liczba wszystkich aktualnych członków izby Liczba lekarzy i lek. dentystów wykonujących zawód
+Lekarze Dentyści Podw. PWZ RAZEM DentyściLekarze Podw. PWZ RAZEMPłeć - przedział wiekowy (rocznikowo)
+z uwzględnieniem podziału na lekarzy wykonujących i nie wykonujących zawodu
+Strona 1 / 1Naczelna Izba Lekarska w Warszawie
+Zestawienie liczbowe lekarzy i lekarzy dentystów wg wieku, płci i tytułu zawodowego
+1 225 299 0 1 524 2991 225 0 1 524Mężczyźni w wieku od [bez ogr.] do 25
+8 075 1 168 4 9 247 1 1678 070 4 9 241Mężczyźni w wieku od 26 do 30
+7 447 1 384 17 8 848 1 3807 425 17 8 822Mężczyźni w wieku od 31 do 35
+6 371 1 506 19 7 896 1 5006 342 19 7 861Mężczyźni w wieku od 36 do 40
+4 508 1 184 19 5 711 1 1764 475 19 5 670Mężczyźni w wieku od 41 do 45
+4 602 1 100 38 5 740 1 0954 549 33 5 677Mężczyźni w wieku od 46 do 50
+5 615 1 117 64 6 796 1 1035 489 53 6 645Mężczyźni w wieku od 51 do 55
+7 397 1 151 55 8 603 1 1447 169 44 8 357Mężczyźni w wieku od 56 do 60
+7 271 727 41 8 039 7217 081 28 7 830Mężczyźni w wieku od 61 do 65
+6 594 670 29 7 293 6296 314 25 6 968Mężczyźni w wieku od 66 do 70
+11 719 1 099 37 12 855 8279 867 22 10 716Mężczyźni w wieku od 71 do [bez ogr.]
+26470 824 11 405 323 68 006 11 04182 552 79 311Mężczyźni Razem:
+2 191 926 0 3 117 9262 191 0 3 117Kobiety w wieku od [bez ogr.] do 25
+14 400 3 440 1 17 841 3 43314 380 1 17 814Kobiety w wieku od 26 do 30
+12 615 3 593 19 16 227 3 58212 569 18 16 169Kobiety w wieku od 31 do 35
+10 754 3 539 13 14 306 3 51310 690 12 14 215Kobiety w wieku od 36 do 40
+8 375 3 151 12 11 538 3 1338 307 10 11 450Kobiety w wieku od 41 do 45
+7 096 2 868 30 9 994 2 8277 009 26 9 862Kobiety w wieku od 46 do 50
+7 172 2 922 44 10 138 2 8817 019 36 9 936Kobiety w wieku od 51 do 55
+8 946 3 556 45 12 547 3 4968 730 30 12 256Kobiety w wieku od 56 do 60
+8 250 3 249 41 11 540 3 1177 992 27 11 136Kobiety w wieku od 61 do 65
+8 894 2 166 23 11 083 1 9448 424 14 10 382Kobiety w wieku od 66 do 70
+19 347 6 907 54 26 308 3 83014 313 29 18 172Kobiety w wieku od 71 do [bez ogr.]
+203108 040 36 317 282 101 624 32 682144 639 134 509Kobiety Razem:
+467178 864 47 722 605 227 191 169 630 43 723 213 820
+System FINN - Koniec wydruku.    Sporządził: Marcin Kędzierski   2026-12-01    09:37
+Nr wersji zestawienia: 1.0.
+Wyjaśnienie używanych pojęć i skrótów w pliku: Legenda.pdf

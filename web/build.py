@@ -1,0 +1,267 @@
+"""Assemble the article: results JSON + registry + sources → docs/index.html (one self-contained file)."""
+import base64, json, sys, warnings
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+warnings.filterwarnings("ignore")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "web"))
+from model import params as P, simulate as S
+from model.legal import Law
+
+mc = json.load(open(ROOT / "results/mc.json"))
+runs = pd.read_csv(ROOT / "results/runs.csv")
+nurses = json.load(open(ROOT / "results/nurses.json"))
+law = Law()
+
+# central run for the histogram and calibration display (mid population, priors at midpoints)
+th = {k: (v[0] + v[1]) / 2 for k, v in P.PRIORS.items()}
+th.update(population="mid", behaviour_model="A", hours_scope_all=True)
+out, pop, ev, rs = S.run(th, 7, n=40000)
+sc = P.DOCTORS_WORKING / 40000
+edges = list(range(40, 561, 20))
+cnt, _ = np.histogram(np.clip(pop["H"], 40, 559.9), bins=edges)
+hist = dict(edges=edges, counts=(cnt * sc).round().tolist())
+sel = pop["is_spec"][:, None] & pop["b2b"] & pop["nfz"] & pop["mask"]
+pay = pop["pay"][sel]
+H = pop["H"] / P.WEEK_TO_MONTH
+calib = [
+    dict(name="Типовий тиждень, год", unit="h", target=55, model=float(np.median(H)), src="Deloitte 2026, n=1054"),
+    dict(name="Працюють >60 год/тижд.", unit="pct", target=0.373, model=float((H > 60).mean()), src="Deloitte 2026"),
+    dict(name="Медіана договору спеціаліста", unit="zl", target=25595, model=float(np.median(pay)), src="AOTMiT, лютий 2026"),
+    dict(name="Договорів > 100 тис. зл", unit="pct", target=0.012, model=float((pay > 1e5).mean()), src="AOTMiT, лютий 2026"),
+    dict(name="Договорів 10–15 тис. зл", unit="pct", target=0.206, model=float(((pay > 1e4) & (pay <= 1.5e4)).mean()), src="AOTMiT, лютий 2026 — перевірка, не ціль"),
+    dict(name="Мають 1 роботодавця", unit="pct", target=0.409, model=float((pop["J"] == 1).mean()), src="НІЛ + Лазарський 2022, n=248"),
+]
+
+grid = {}
+for p, sub in runs.groupby("population"):
+    md = sub.median(numeric_only=True)
+    both = md.n_both; hrs = md.n_exposed_hours - both; py = md.n_exposed_pay - both
+    q = md.get("n_small_only", 0.0)
+    grid[p] = dict(both=both, hours=hrs, pay=py, quarter=q, none=P.DOCTORS_WORKING - both - hrs - py - q)
+
+react = []
+for key, sub in [("all", runs)] + list(runs.groupby("behaviour_model")):
+    # mean shares (they add up to 1 in every run; medians of shares do not)
+    r = {c: float((sub[f"react_{c}"] / sub["n_exposed"]).mean()) for c in ("absorb", "realloc", "exit_nfz", "exit_prof")}
+    r.update(key=key, label="Усі прогони" if key == "all" else f"Модель {key}: {P.BEHAVIOUR_MODELS[key]['label']}")
+    react.append(r)
+
+PL = {
+    "elasticity": "еластичність годин до ставки", "realloc_move": "скільки годин іде в приватне",
+    "exitnfz_drop": "скільки годин зникає при виході з NFZ", "replacement_2027": "заміна закладом, 2027",
+    "replacement_2028": "заміна закладом, 2028", "replacement_2030": "заміна закладом, 2030",
+    "waiver_share": "відступи Президента NFZ", "marginal_productivity": "продуктивність понаднормових годин",
+    "small_contract_is_duty": "малі договори = чергування", "region_density_elasticity": "дефіцит лікарів → більше годин",
+    "rate_hours_corr": "кореляція ставки й годин", "private_rate_premium": "ставка в приватному",
+    "quarter_drop": "відмова від договорів < ¼ етату", "months_active_2027": "місяців ефекту у 2027", "allowance_uptake": "обхід: надбавки й посади", "noncompliance_2027": "обхід: не змінюють договорів, 2027", "noncompliance_2028": "обхід: не змінюють договорів, 2028", "private_switch": "пацієнти йдуть у приватне", "onco_transmit": "затримка доходить до онкології", "onco_hr4": "ризик смерті за 4 тижні затримки", "onco_curative_share": "частка на радикальному лікуванні", "onco_curative_surv": "виживаність при радикальному лікуванні", "react_sev_half": "поріг реакції на обрізання","cost_risk_elasticity": "вартість зростає з ризиком",
+    "pct_of_procedure_is_percent": "оплата відсотком від NFZ", "log_contract_kappa": "години на договір (розподіл між договорами)",
+}
+S_ = mc["summary"]
+forecast = [
+    dict(name="Лікарів, яких зачепить хоча б одна межа", unit="n", q=S_["n_exposed"], check="Дані AOTMiT про оплату й зайнятість; контроль NFZ у закладах"),
+    dict(name="…з них через ліміт годин", unit="n", q=S_["n_exposed_hours"], check="Те саме, перевищення 2 етатів"),
+    dict(name="…з них через межі оплати", unit="n", q=S_["n_exposed_pay"], check="Те саме, перевищення 8/12/16 МЗП"),
+    dict(name="Лікарів з доходом NFZ понад 79 200 зл/міс. до закону", unit="n", q=S_["persons_over_79k_nfz"], check="Перший звіт NFZ / AOTMiT після набрання чинності"),
+    dict(name="Втрата годин NFZ у 2027 (частина року)", unit="pct", q=S_["net_loss_share_2027"], check="NFZ: години лікарів у звітах закладів, 2027 vs 2026"),
+    dict(name="Втрата годин NFZ у 2028", unit="pct", q=S_["net_loss_share_2028"], check="Те саме, 2028 vs 2026"),
+    dict(name="Втрата у 2028, повних етатів", unit="n", q=S_["net_loss_fte_2028"], check="Те саме, у FTE"),
+    dict(name="Зачеплених, що переносять години в приватне", unit="n", q=S_["react_realloc"], check="Опитування НІЛ / Deloitte 2028"),
+    dict(name="Достроково підуть з професії", unit="n", q=S_["react_exit_prof"], check="CRL: практикуючі 65+ на 30.11.2028 vs тренд"),
+    dict(name="Зміна доходу лікарів з NFZ, млн зл/рік", unit="mln", q=S_["doctor_nfz_income_mln"], check="AOTMiT: дослідження зарплат 2028"),
+    dict(name="Довша черга на кінець 2028, верхня оцінка", unit="mo", q=S_["wait_added_months_2028"], check="Barometr WHC за 2028 проти 4,2 міс. (заміри X–XI 2024)"),
+]
+registry = [dict(id=f"PRI-{i+1:02d}", key=k, text=v[3], range=f"{v[0]:g} – {v[1]:g}", grade=v[2]) for i, (k, v) in enumerate(P.PRIORS.items())]
+registry = [
+    dict(id="LAW-01a", key=None, text="Чи рахуються в ліміт годин приватні години поза NFZ (текст неоднозначний)", range="50 / 50", grade="A/E"),
+    dict(id="LAW-04a", key=None, text="Для трудового договору частка етату = розмір договору (1,0), чергування входять в оплату", range="—", grade="E"),
+    dict(id="ASS-POP-01", key=None, text="Частка спеціалістів серед практикуючих лікарів (НІЛ 3XM: 66 % у вибірці)", range="0,70", grade="C/E"),
+    dict(id="ASS-SPEC-01", key=None, text="Лікар належить одній спеціальності; для внутрішніх хвороб, педіатрії, хірургії вага звання знижена (друге звання)", range="0,55–0,85", grade="E"),
+    dict(id="ASS-HRS-01", key=None, text="«Типовий тиждень 55 год» з Deloitte трактуємо як медіану", range="—", grade="C/E"),
+    dict(id="ASS-JOB-01", key=None, text="Основний договір майже завжди з NFZ (95 %), додаткові — залежно від приватного ринку спеціальності", range="—", grade="E"),
+    dict(id="ASS-SP-PRIV", key=None, text="Індекс приватного ринку й ставки за спеціальностями", range="0,1–0,9", grade="E"),
+    dict(id="ASS-BEH", key=None, text="Три поведінкові моделі (A/B/C), вибір між ними рівноймовірний", range="A / B / C", grade="E"),
+    dict(id="ASS-POP-TAIL", key=None, text="Форма хвоста годин: log-t з df 60 / 8 / 4", range="3 варіанти", grade="E"),
+    dict(id="ASS-NUR-01", key=None, text="Медсестри: розподіл годин проведено через дві точки NIPiP (≥50 год — 26,3 %, ≥60 год — 10,2 %), хвіст — lognormal або log-t(4)", range="2 варіанти", grade="C/E"),
+    dict(id="ASS-ALLOW", key=None, text="Частка лікарів, яким заклад може дати надбавку понад межу, — за спеціальністю", range="0,12–0,35", grade="E"),
+    dict(id="ASS-JOB-02", key=None, text="Додаткові місця роботи — цивільно-правові договори", range="85 %", grade="E"),
+    dict(id="ASS-UOP-01", key=None, text="Розкид оплати за трудовим договором: σ = 0,42 (AOTMiT: «трохи понад 2 %» мають понад 50 тис.)", range="0,42", grade="C"),
+] + registry
+
+sources = [
+    dict(t="NFZ: Liczba pacjentów z danym rozpoznaniem ICD10, I–IV kw. 2025 (dane.gov.pl, zbiór 4895)", url="https://dane.gov.pl/pl/dataset/4895"),
+    dict(t="NFZ: Miesięczny raport dot. hospitalizacji JGP, 2025 (dane.gov.pl, zbiór 2581)", url="https://dane.gov.pl/pl/dataset/2581"),
+    dict(t="KRN: Zachorowania na nowotwory złośliwe 2000–2023 według województw (dane.gov.pl, zbiór 18216)", url="https://dane.gov.pl/pl/dataset/18216"),
+    dict(t="GUS BDL: Zgony wg przyczyn (P1344) i Szpitale ogólne, oddziały, leczeni (P1808)", url="https://bdl.stat.gov.pl/bdl/dane/podgrup/temat"),
+    dict(t="Ministerstwo Zdrowia: Biuletyn Statystyczny 2026, tablice 2.3.3–2.3.4 (lekarze specjaliści według województw)", url="https://ezdrowie.gov.pl/portal/home/badania-i-dane/biuletyn-statystyczny"),
+    dict(t="NFZ: Informator o umowach, API (umowy AOS 2025)", url="https://api.nfz.gov.pl/app-umw-api/"),
+    dict(t="NFZ: Personel medyczny wykazany do realizacji świadczeń, 2024 (dane.gov.pl, zbiór 4687)", url="https://dane.gov.pl/pl/dataset/4687"),
+    dict(t="MZ: Mapy potrzeb zdrowotnych 2022–2026, Kadry medyczne — lekarze według dziedzin i województw, 2025", url="https://basiw.mz.gov.pl/mapy-informacje/mapa-2022-2026/analizy/kadry-medyczne/kadry-medyczne/"),
+    dict(t="TVP Info: президент Кароль Навроцький підписав закон про контроль оплати лікарів, 12.2026", url="https://www.tvp.info/94387931/wchodzi-ustawa-o-kontroli-wynagrodzen-lekarzy-prezydent-karol-nawrocki-ja-zaakceptowal"),
+    dict(t="Hanna T.P. et al., Mortality due to cancer treatment delay: systematic review and meta-analysis, BMJ 2020;371:m4087", url="https://pubmed.ncbi.nlm.nih.gov/33148535/"),
+    dict(t="Krajowy Rejestr Nowotworów: нові випадки й смерті від раку, 2023", url="https://onkologia.org.pl/pliki/pl/arkusze-informacyjne/2023/Wszystkie_nowotwory_2023.pdf"),
+    dict(t="300gospodarka: petycja «Można Lepiej!» — 674 (625 umów cywilnoprawnych + 49 umów o pracę), raport złożyło 23 % placówek", url="https://300gospodarka.pl/news/746297"),
+    dict(t="Bankier, 31.10.2024: prezes NRL — ok. 200, może 250 lekarzy powyżej 100 tys. zł", url="https://www.bankier.pl/wiadomosc/Zarobki-lekarzy-powyzej-100-tys-zl-Naczelna-Rada-Lekarska-podala-dane-8837669.html"),
+    dict(t="Gazeta Prawna: nawet 5,6 tys. lekarzy może zarabiać ponad 100 tys. zł (prezes AOTMiT, 5–10 % z ok. 56 tys.)", url="https://www.gazetaprawna.pl/biznes/zdrowie/artykuly/11264064,nawet-56-tys-lekarzy-moze-zarabiac-ponad-100-tys-zl.html"),
+    dict(t="TVN24: projekt planu finansowego NFZ na 2027 — przychody 237,3 mld zł", url="https://tvn24.pl/zdrowie/plan-finansowy-nfz-na-2027-rosna-wplywy-i-luka-co-krytykuje-opozycja-st9126139"),
+    dict(t="PAP: Prezydent podpisał ustawę o limitach zarobków lekarzy (11.12.2026)", url="https://samorzad.pap.pl/kategoria/aktualnosci/prezydent-podpisal-ustawe-o-limitach-zarobkow-lekarzy"),
+    dict(t="NIL OSAI: Mapy zdrowia 2017 — raport ogólny (234,3 godz./mies. z dyżurami)", url="https://nil.org.pl/uploaded_files/1575629862_mapy-2017-raport-ogolny-v1.pdf"),
+    dict(t="prawo.pl: Ile pracują lekarze (raport «Lekarz przyszłości», NIL i Uczelnia Łazarskiego, 2022)", url="https://www.prawo.pl/zdrowie/ile-pracuja-lekarze-gdzie-pracuja-lekarze,517891.html"),
+    dict(t="Bankier: Barometr WHC — середня черга 4,2 міс. (заміри X–XI 2024)", url="https://www.bankier.pl/wiadomosc/Kolejki-do-lekarzy-w-Polsce-najdluzsze-od-2012-roku-8871627.html"),
+    dict(t="Termedia: рефінансування онкології у 2025 році — 26,8 млрд зл (МОЗ)", url="https://www.termedia.pl/mz/Naklady-na-leczenie-onkologiczne-ile-NFZ-wydal-w-2025-r-,66366.html"),
+    dict(t="GitHub ppatrzyk/polska-geojson — межі воєводств для карти (спрощено)", url="https://github.com/ppatrzyk/polska-geojson"),
+    dict(t="Сейм РП, друк 3157 — урядовий проєкт з обґрунтуванням і OSR (2026)", url="https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157"),
+    dict(t="Сейм РП, друк 3193 і 3193-A — звіт комісії й поправки (2026)", url="https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193"),
+    dict(t="Сейм РП, друк 3337 — ухвала Сенату з 31 поправкою (2026)", url="https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3337"),
+    dict(t="Сейм РП, голосування: засідання 67 (22.10.2026) і 69 (19.11.2026), API Sejmu", url="https://api.sejm.gov.pl/sejm/term10/votings"),
+    dict(t="Rozporządzenie RM o minimalnym wynagrodzeniu na 2027 r., Dz.U. 2026 poz. 1213 — 4950 зл", url="https://dziennikustaw.gov.pl/DU/2026/1213"),
+    dict(t="Naczelna Izba Lekarska, Centralny Rejestr Lekarzy — зведення станом на 30.11.2026", url="https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne"),
+    dict(t="GUS, Zasoby kadrowe w wybranych zawodach medycznych 2024", url="https://stat.gov.pl/obszary-tematyczne/zdrowie/zdrowie/zasoby-kadrowe-w-wybranych-zawodach-medycznych-na-podstawie-zrodel-administracyjnych-w-2024-r-,28,4.html"),
+    dict(t="GUS, Bank Danych Lokalnych, змінна 72305 — населення воєводств 2025", url="https://bdl.stat.gov.pl/bdl/start"),
+    dict(t="AOTMiT, дані про оплату в закладах з договором NFZ, лютий 2026 — переказ Rynek Zdrowia", url="https://www.rynekzdrowia.pl/Finanse-i-zarzadzanie/Polowa-lekarzy-zarabia-powyzej-25-tys-zl-Znamy-dokladne-dane-o-wynagrodzeniach,284832,1.html"),
+    dict(t="Puls Medycyny: скільки лікарів заробляють понад 100 тис. — дані AOTMiT", url="https://pulsmedycyny.pl/system-ochrony-zdrowia/finanse/ilu-lekarzy-zarabia-ponad-100-tys-miesiecznie-dane-aotmit/"),
+    dict(t="Rzeczpospolita: голова AOTMiT про реальні заробітки лікарів", url="https://www.rp.pl/ochrona-zdrowia/art44407511-prezes-aotmit-rzad-bedzie-znal-prawdziwe-zarobki-lekarzy"),
+    dict(t="Deloitte, «Czas lekarza – czas pacjenta», 2026, n=1054", url="https://www.deloitte.com/pl/pl/Industries/life-sciences-health-care/research/raport-czas-lekarza-czas-pacjenta.html"),
+    dict(t="НІЛ, Raport CAP 2025 — наміри лікарів щодо лімітів (CAWI, 631 повна анкета)", url="https://nil.org.pl/uploaded_files/art_1765888033_raport-cap-2025.pdf"),
+    dict(t="НІЛ, Raport 3XM — форми зайнятості лікарів (5599 респондентів)", url="https://nil.org.pl/uploaded_files/art_1737462910_raport-3xm-nil.pdf"),
+    dict(t="НІЛ і Uczelnia Łazarskiego, пілотне дослідження зайнятості, 2022, n=248 (за матеріалами НІЛ)", url="https://nil.org.pl/uploaded_files/art_1666279731_lekarz-przyszlosci.pdf"),
+    dict(t="Петиція фонду до Міністерства здоров'я, 15.06.2026 (674 особи з доходом > 100 тис.), gov.pl", url="https://www.gov.pl/attachment/9296de4a-de35-443d-8d57-054f614cae4e"),
+    dict(t="NIPiP / MedMedia Consulting, Raport o stanie pielęgniarstwa i położnictwa, 2023", url="https://nipip.pl/wp-content/uploads/2023/12/RAPORT-O-STANIE-PIELEGNIARSTWA-I-P-OLOZNICTWA-W-POLSCE-MAJ-2023.pdf"),
+    dict(t="Baltagi, Bratberg, Holmås (2005). A panel data study of physicians' labor supply: Norway. Health Econ 14:1035–45 — короткострокова еластичність ≈ 0,3", url="https://doi.org/10.1002/hec.991"),
+    dict(t="Andreassen, Di Tommaso, Strøm (2013). Do medical doctors respond to economic incentives? J Health Econ 32:392–409 — низька агрегована еластичність", url="https://doi.org/10.1016/j.jhealeco.2012.12.002"),
+    dict(t="Kalb et al. (2018). What factors affect physicians' labour supply. Health Econ 27:e101–e119 — малі від'ємні еластичності", url="https://doi.org/10.1002/hec.3572"),
+    dict(t="Rizzo, Blumenthal (1994). Physician labor supply: do income effects matter? J Health Econ 13:433–53", url="https://doi.org/10.1016/0167-6296(94)90012-4"),
+    dict(t="García-Prado, González (2011). Whom do physicians work for? An analysis of dual practice. J Health Polit Policy Law 36:265–94", url="https://doi.org/10.1215/03616878-1222721"),
+]
+method = """
+<p><b>Що це за модель.</b> Калібрована синтетична популяція плюс сценарна модель. Не реконструкція реальних лікарів: ми не знаємо, хто конкретно скільки працює. Ми знаємо опубліковані частки й медіани і будуємо сукупність, яка їх відтворює.</p>
+<p><b>Популяція.</b> 141 193 лікарі (GUS 2024). Спеціальність — за CRL на 30.11.2026, воєводство — за CRL, вік — за віковою структурою CRL з пониженою вагою 66+. Кількість роботодавців — за пілотом НІЛ і Лазарського. Години — log-t розподіл, медіана й частка понад 60 год/тижд. підібрані під Deloitte 2026. Ставки — так, щоб медіана договору спеціаліста й частка договорів понад 100 тис. збігалися з AOTMiT. Три варіанти спільної структури (хвіст годин, зв'язок кількості договорів і годин, кореляція ставки й годин 0–0,6) мають однакові маргінали.</p>
+<p><b>Закон.</b> Юридичний рушій у Python і JavaScript: 2 етати (середньорічно 2 × 2008/12 год; закон рахує помісячно), 1/20 МЗП за годину, 8 або 12 МЗП на етат договору, 16 МЗП разом з NFZ, ¼ етату в лікарні. Покрито 8 тестами.</p>
+<p><b>Поведінка.</b> Кожен зачеплений обирає одне з чотирьох (мультиноміальний логіт): прийняти, перерозподілити в приватне, частково вийти з NFZ, піти з професії. Чи лікар узагалі щось змінює, залежить від сили обрізання: за малого обрізання (кілька відсотків оплати чи годин) більшість просто приймає зміну. Вибір між іншими варіантами залежить від сили обрізання, приватного індексу спеціальності, віку 65+. Решта годин реагує на зміну ставки з еластичністю з літератури (−0,1…0,3).</p>
+<p><b>Заклади.</b> Частина втрачених годин заміщується: 2027 — 0–30 %, 2028 — 10–50 %, 2030 — 20–70 %. Відступи Президента NFZ (до 25 % перевищень) лише в дефіцитних спеціальностях і лише у 2027.</p>
+<p><b>Невизначеність.</b> Латинський гіперкуб по 26 неперервних параметрах, рівномірні розподіли в межах реєстру, три популяції × три поведінкові моделі × два прочитання ліміту годин. Чутливість — PRCC і індекси Соболя на квадратичному емуляторі.</p>
+<p><b>Перевірка.</b> Калібрування ≠ передбачення. Калібрувальні цілі показані в розділі 02. Порівняння з оцінками, яких модель не використовувала: кількість лікарів з доходом NFZ понад 100 тис. (оцінка AOTMiT частково з того самого масиву, що й калібрувальні цілі) і наміри з опитування НІЛ (інша редакція закону, кілька відповідей).</p>
+<p><b>Що модель не вміє.</b> Не моделює нових випускників, міграцію, зміни закону, конкретні лікарні. Черги й онкологічні наслідки (розділ 06·1) — грубий ланцюжок «втрачені години → довше очікування → ризик», без перерозподілу черг між закладами: це верхня оцінка за цих припущень. Ставки й приватні індекси за спеціальностями — експертні оцінки.</p>
+<p><b>Що ми взяли з порад ChatGPT.</b> Назву методу, три альтернативні популяції, контрфактичний сценарій, окремі бюджети, реєстр припущень з оцінками якості, зафіксований прогноз. Не взяли: числа, які він пропонував без джерел.</p>
+"""
+timeline = [
+    dict(d="2026-10-22", date="22.10.2026", short="Сейм: III читання", t="229 за, 144 проти, 67 утрималися. Прийнято поправки 4, 8, 9, 15, 20+25, 24, 27, 28; поправки «Разом» про приватні години відхилено."),
+    dict(d="2026-11-06", date="XI.2026", short="Сенат: 31 поправка", t="Серед іншого: ¼ етату замість ½; розірвання без попередження лише при відмові від зміни оплати; вилучено розділ про заборони NFZ."),
+    dict(d="2026-11-19", date="19.11.2026", short="Сейм приймає поправки", t="Прийнято всі поправки Сенату, крім № 15."),
+    dict(d="2026-12-11", date="11.12.2026", short="Підпис президента", t="Закон підписано."),
+    dict(d="2027-01-01", date="~I.2027", short="Публікація", t="На 12.12.2026 закону ще немає в Dz.U. Дата — наша оцінка.", est=True),
+    dict(d="2027-02-01", date="~II.2027", short="Набирає чинності", t="Через 1 місяць після публікації. Оцінка.", est=True),
+    dict(d="2027-08-01", date="~VIII.2027", short="Кінець адаптації", t="6 місяців на зміну договорів. Оцінка.", est=True),
+]
+import i18n_data as I
+
+def texts(lang):
+    """Per-language text part of the data bundle."""
+    if lang == "uk":
+        return dict(calib=calib, react=react, paramLabels=PL, forecast=forecast, registry=registry, sources=sources, method=method,
+                    popLabels={k: v["label"] for k, v in P.POPULATIONS.items()},
+                    behLabels={k: f"{k}: {v['label']}" for k, v in P.BEHAVIOUR_MODELS.items()},
+                    timeline=timeline, specNames={})
+    cb = [dict(r, name=n, src=sr) for r, (n, sr) in zip(calib, I.CALIB[lang])]
+    rc = [dict(r, label=I.ALL[lang] if r["key"] == "all" else f"{I.MODEL[lang]} {r['key']}: {I.BEH[lang][r['key']]}") for r in react]
+    fc = [dict(r, name=n, check=c) for r, (n, c) in zip(forecast, I.FORECAST[lang])]
+    nfix = len(I.REG_FIXED[lang])
+    rg = [dict(r, text=I.REG_FIXED[lang][i]) if i < nfix else dict(r, text=I.PRIOR[lang][r["key"]]) for i, r in enumerate(registry)]
+    VAR = {"en": "variants", "pl": "warianty"}[lang]
+    rg = [dict(r, range=r["range"].replace("варіанти", VAR)) for r in rg]
+    rg = [dict(r, range=r["range"].replace(",", ".")) if lang == "en" else r for r in rg]
+    assert not any("\u0400" <= ch <= "\u04ff" for r in rg for ch in r["range"] + r["text"]), lang
+    src = []
+    for x in sources:
+        t = x["t"]
+        for u, v in I.SRC_GLOSS[lang]:
+            t = t.replace(u, v)
+        src.append(dict(x, t=t))
+    tl = [dict(e, short=sh, t=tt) for e, (sh, tt) in zip(timeline, I.TIMELINE[lang])]
+    return dict(calib=cb, react=rc, paramLabels=I.PL[lang], forecast=fc, registry=rg, sources=src, method=I.METHOD[lang],
+                popLabels=I.POP[lang], behLabels={k: f"{k}: {v}" for k, v in I.BEH[lang].items()}, timeline=tl, specNames=I.SPEC[lang])
+
+LANGS = ("uk", "en", "pl")
+geo = json.load(open(ROOT / "data/geo/woj-plane.json"))
+dash = json.load(open(ROOT / "results/dash.json")) if (ROOT / "results/dash.json").exists() else None
+shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash,
+              law=dict(mw=law.min_wage, ft=law.ft_hours, hours_cap=law.hours_cap, hourly=law.hourly_base_cap))
+DL = dict(shared=shared, **{l: texts(l) for l in LANGS})
+for l in LANGS:
+    leftover = [x["t"] for x in DL[l]["sources"] if l != "uk" and any("Ѐ" <= ch <= "ӿ" for ch in x["t"])]
+    assert not leftover, (l, leftover)
+DL = dict(shared=shared, pl=DL["pl"])  # the page is Polish only
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+V = "20261212p"
+bodies = {"pl": (ROOT / "web/body.pl.html").read_text()}
+app = (ROOT / "web/app.js").read_text()
+css = (ROOT / "web/ml.css").read_text()
+PICK = "window.PMP_LANG='pl';window.D=Object.assign({},DL.shared,DL.pl);D.law=Object.assign({},DL.shared.law,{timeline:DL.pl.timeline});"
+data_js = "window.DL = " + json.dumps(DL, ensure_ascii=False, default=float) + ";\n"
+# Polish only: replace the Ukrainian labels that remain inside the shared model data
+PLMAP = dict(I.SPEC["pl"])
+PLMAP.update({P.PRIORS[k][3]: I.PRIOR["pl"][k] for k in P.PRIORS if k in I.PRIOR["pl"]})
+PLMAP.update({P.BEHAVIOUR_MODELS[k]["label"]: I.BEH["pl"][k] for k in I.BEH["pl"]})
+PLMAP.update({P.POPULATIONS[k]["label"]: I.POP["pl"][k] for k in I.POP["pl"]})
+PLMAP.update({
+    mc["validation"]["persons_over_100k"]["ref"]: "AOTMiT (szacunek prezesa agencji): 2,8–5,6 tys.; NIL: 200–250",
+    mc["validation"]["survey_intent"]["ref"]: "NIL CAP 11.2025, n=631: skrócić godziny 45%, do prywatnego 38%, odejść z publicznego 22%",
+    nurses["note"]: "Szacunek tylko limitu godzin; stawka pielęgniarki (~50–90 zł/godz.) nie osiąga 1/20 płacy minimalnej, a miesięczny pułap 79 200 zł jest nieosiągalny.",
+})
+for k_ in sorted(PLMAP, key=len, reverse=True):
+    data_js = data_js.replace(json.dumps(k_, ensure_ascii=False)[1:-1], json.dumps(PLMAP[k_], ensure_ascii=False)[1:-1])
+_left = sorted(set(__import__("re").findall(r"[А-Яа-яІіЇїЄєҐґ][^\"]{0,40}", data_js)))
+assert not _left, _left[:10]
+IDS = ["s0","why","s1","s2","s3","s4","s5","s6","pat","dash","s7","s8","s9","s10","disc","calc","reg","src"]
+def top(l):
+    c = I.CHROME[l]
+    toc = "".join(f'<a href="#{a}">{t}</a>' for a, t in zip(IDS, c["toc"]))
+    return f'<header class="topbar"><a class="brand" href="#top">{c["brand"]}</a><nav class="toc" id="toc" aria-label="{c["sections"]}">{toc}</nav></header>'
+def body(l, hero, ins):
+    c = I.CHROME[l]
+    return top(l) + "\n" + bodies[l].replace("<!--HERO-->", f'<img class="hero3__img" src="{hero}" alt="{c["hero_alt"]}" width="1600" height="687">') \
+        .replace("<!--IMG2-->", f'<img class="ml-img" src="{ins}" alt="{c["ins_alt"]}" loading="lazy">')
+D3 = '<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
+TITLE = '<title>Limity dla medyków · wersja robocza</title>'
+
+def page_html(hero, ins, head_extra, data_tag, lang_tag, app_tag):
+    tpl = ""
+    return f"""<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{TITLE}
+<meta name="claude:search" content="Interactive research article on Poland's 2026 law capping medics' working hours and pay. A Monte Carlo microsimulation of 141,000 synthetic doctors shows who is affected, how many NFZ hours may be lost by specialty and region, with charts, a forecast table and a personal calculator. Text in Polish.">
+{FONTS}
+{head_extra}
+</head>
+<body>
+<div class="page" id="mlPage">
+{body("pl", hero, ins)}
+</div>
+{tpl}<div class="ml-tip" id="mlTip"></div>
+{D3}
+{data_tag}
+<script>{PICK}</script>
+{lang_tag}
+{app_tag}
+</body>
+</html>
+"""
+
+# single self-contained file (repo / artifact)
+def emb(name):
+    return "data:image/jpeg;base64," + base64.b64encode((ROOT / "web/img" / name).read_bytes()).decode()
+allcss = "\n".join((ASSETS / f).read_text() for f in ("tokens.css", "style.css", "threebody.css")) + "\n" + css
+IMGS = "<script>(function(){var I={'ML-HERO':'%s','ML-INS':'%s'};document.querySelectorAll('img').forEach(function(m){var k=m.getAttribute('src');if(I[k])m.src=I[k];});})();</script>" % (emb("hero.jpg"), emb("insert.jpg"))
+solo = page_html("ML-HERO", "ML-INS",
+                 f"<style>\n{allcss}\nhtml,body{{background:#fff;color-scheme:light}}\n.page{{margin-left:0}}\n#dash-csv{{display:none}}\n</style>",
+                 f"<script>{data_js}</script>", "", IMGS + f"\n<script>{app}</script>")
+(ROOT / "docs").mkdir(exist_ok=True)
+(ROOT / "docs/index.html").write_text(solo)
+print("ok", len(solo) // 1024, "KB docs/index.html")

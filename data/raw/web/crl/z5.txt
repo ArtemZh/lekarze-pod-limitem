@@ -1,0 +1,30 @@
+Nr wersji zestawienia: 1.0
+2021 2022 20232019
+D SWojewództwo (kod TERYT) L D S L D S L D S L D S
+Naczelna Izba Lekarska w Warszawie
+2020
+L
+Z podziałem na zaświadczenia dla lekarzy, lekarzy dentystów i zaświadczenia potwierdzające równoważność specjalizacji
+Zestawienie liczbowe wg liczby wydanych zaświadczeń, województwa miejsca zameldowania i okresu wydania zaświadczenia
+66 14 15 63 17 9 53 15 12 97 21 34 78 18 17DOLNOŚLĄSKIE (02)
+21 1 7 23 2 8 18 3 9 34 2 13 17 4 7KUJAWSKO-POMORSKIE (04)
+17 4 5 15 4 4 19 4 3 14 3 3 13 5 2LUBELSKIE (06)
+18 3 4 11 1 0 13 5 3 13 5 0 12 2 1LUBUSKIE (08)
+43 12 17 35 6 9 43 8 9 70 10 27 38 13 9ŁÓDZKIE (10)
+79 10 18 63 14 15 48 10 13 90 24 36 67 16 14MAŁOPOLSKIE (12)
+140 17 37 128 17 34 116 23 34 217 48 95 130 29 40MAZOWIECKIE (14)
+12 4 3 12 1 1 9 3 1 14 4 7 6 2 2OPOLSKIE (16)
+15 2 3 18 4 3 15 3 1 25 3 10 18 4 2PODKARPACKIE (18)
+11 3 1 11 5 3 9 3 1 21 4 9 11 3 2PODLASKIE (20)
+44 12 9 36 9 8 43 6 11 72 19 28 44 9 12POMORSKIE (22)
+72 13 19 50 16 20 51 14 10 76 33 36 107 15 10ŚLĄSKIE (24)
+2 2 0 7 3 3 16 3 4 8 1 2 12 0 0ŚWIĘTOKRZYSKIE (26)
+13 2 4 9 0 2 15 1 0 18 3 10 7 3 3WARMIŃSKO-MAZURSKIE (28)
+52 8 9 31 7 8 36 15 10 48 19 16 53 7 12WIELKOPOLSKIE (30)
+44 11 10 42 7 6 31 5 10 45 17 18 31 10 6ZACHODNIOPOMORSKIE (32)
+32 6 6 30 3 6 23 8 2 25 5 4 20 7 0[brak inf. lub nieznany kod] (?)
+L - Liczba lekarzy, którym w danym okresie wydano conajmniej jeden rodzaj zaświadczenia, z wyłączeniem zaświadczeń potwierdzających posiadanie specjalizacji równorzędnej z wym. w przepisach UE
+System FINN - Koniec wydruku.    Sporządził: Marcin Kędzierski   2026-12-01    09:40
+D - Liczba lek. dentystów, którym w danym okresie wydano conajmniej jeden rodzaj zaświadczenia, z wyłaczeniem zaświadczeń potwierdzających posiadanie spec. równorzędnej z wym. w przepisach UE
+S - Liczba lekarzy i lekarzy dentystów, którym w danym okresie wydano conajmniej jedno zaświadczenie potwierdz. posiadanie specjalizacji równorzędnej z wymienioną w przepisach UE (wzory nr 5,6,19)
+681 124 167 116 139 558 129 133 887 221 348 664 147 139584

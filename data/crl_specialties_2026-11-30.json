@@ -1,0 +1,942 @@
+[
+{
+"name": "Alergologia",
+"kind": "Lekarska",
+"spec_all": 1596,
+"spec_prac": 1563,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1596,
+"tot_prac": 1563
+},
+{
+"name": "Anestezjologia i intensywna terapia",
+"kind": "Lekarska",
+"spec_all": 7010,
+"spec_prac": 6630,
+"i_all": 1266,
+"i_prac": 1088,
+"tot_all": 8276,
+"tot_prac": 7718
+},
+{
+"name": "Angiologia",
+"kind": "Lekarska",
+"spec_all": 313,
+"spec_prac": 307,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 313,
+"tot_prac": 307
+},
+{
+"name": "Audiologia i foniatria",
+"kind": "Lekarska",
+"spec_all": 407,
+"spec_prac": 399,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 407,
+"tot_prac": 399
+},
+{
+"name": "Balneologia i medycyna fizykalna",
+"kind": "Lekarska",
+"spec_all": 705,
+"spec_prac": 648,
+"i_all": 15,
+"i_prac": 6,
+"tot_all": 720,
+"tot_prac": 654
+},
+{
+"name": "Chirurgia dziecięca",
+"kind": "Lekarska",
+"spec_all": 965,
+"spec_prac": 901,
+"i_all": 285,
+"i_prac": 252,
+"tot_all": 1250,
+"tot_prac": 1153
+},
+{
+"name": "Chirurgia klatki piersiowej",
+"kind": "Lekarska",
+"spec_all": 311,
+"spec_prac": 297,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 311,
+"tot_prac": 297
+},
+{
+"name": "Chirurgia naczyniowa",
+"kind": "Lekarska",
+"spec_all": 720,
+"spec_prac": 702,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 720,
+"tot_prac": 702
+},
+{
+"name": "Chirurgia ogólna",
+"kind": "Lekarska",
+"spec_all": 6925,
+"spec_prac": 6604,
+"i_all": 2490,
+"i_prac": 2274,
+"tot_all": 9415,
+"tot_prac": 8878
+},
+{
+"name": "Chirurgia onkologiczna",
+"kind": "Lekarska",
+"spec_all": 1137,
+"spec_prac": 1117,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1137,
+"tot_prac": 1117
+},
+{
+"name": "Chirurgia plastyczna",
+"kind": "Lekarska",
+"spec_all": 326,
+"spec_prac": 315,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 326,
+"tot_prac": 315
+},
+{
+"name": "Choroby płuc",
+"kind": "Lekarska",
+"spec_all": 2945,
+"spec_prac": 2723,
+"i_all": 208,
+"i_prac": 163,
+"tot_all": 3153,
+"tot_prac": 2886
+},
+{
+"name": "Choroby płuc dzieci",
+"kind": "Lekarska",
+"spec_all": 182,
+"spec_prac": 164,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 182,
+"tot_prac": 164
+},
+{
+"name": "Choroby wewnętrzne",
+"kind": "Lekarska",
+"spec_all": 20982,
+"spec_prac": 20258,
+"i_all": 10125,
+"i_prac": 9009,
+"tot_all": 31107,
+"tot_prac": 29267
+},
+{
+"name": "Choroby zakaźne",
+"kind": "Lekarska",
+"spec_all": 1129,
+"spec_prac": 1028,
+"i_all": 122,
+"i_prac": 99,
+"tot_all": 1251,
+"tot_prac": 1127
+},
+{
+"name": "Dermatologia i wenerologia",
+"kind": "Lekarska",
+"spec_all": 2298,
+"spec_prac": 2199,
+"i_all": 674,
+"i_prac": 528,
+"tot_all": 2972,
+"tot_prac": 2727
+},
+{
+"name": "Diabetologia",
+"kind": "Lekarska",
+"spec_all": 1771,
+"spec_prac": 1745,
+"i_all": 1,
+"i_prac": 1,
+"tot_all": 1772,
+"tot_prac": 1746
+},
+{
+"name": "Diagnostyka laboratoryjna",
+"kind": "Lekarska",
+"spec_all": 177,
+"spec_prac": 108,
+"i_all": 149,
+"i_prac": 90,
+"tot_all": 326,
+"tot_prac": 198
+},
+{
+"name": "Endokrynologia",
+"kind": "Lekarska",
+"spec_all": 1888,
+"spec_prac": 1861,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1888,
+"tot_prac": 1861
+},
+{
+"name": "Endokrynologia ginekologiczna i rozr...",
+"kind": "Lekarska",
+"spec_all": 118,
+"spec_prac": 116,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 118,
+"tot_prac": 116
+},
+{
+"name": "Endokrynologia i diabetologia dziecię...",
+"kind": "Lekarska",
+"spec_all": 218,
+"spec_prac": 218,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 218,
+"tot_prac": 218
+},
+{
+"name": "Farmakologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 112,
+"spec_prac": 97,
+"i_all": 1,
+"i_prac": 0,
+"tot_all": 113,
+"tot_prac": 97
+},
+{
+"name": "Fizjologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 1,
+"spec_prac": 1,
+"i_all": 1,
+"i_prac": 1,
+"tot_all": 2,
+"tot_prac": 2
+},
+{
+"name": "Gastroenterologia",
+"kind": "Lekarska",
+"spec_all": 1305,
+"spec_prac": 1281,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1305,
+"tot_prac": 1281
+},
+{
+"name": "Gastroenterologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 152,
+"spec_prac": 152,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 152,
+"tot_prac": 152
+},
+{
+"name": "Genetyka kliniczna",
+"kind": "Lekarska",
+"spec_all": 170,
+"spec_prac": 165,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 170,
+"tot_prac": 165
+},
+{
+"name": "Geriatria",
+"kind": "Lekarska",
+"spec_all": 618,
+"spec_prac": 603,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 618,
+"tot_prac": 603
+},
+{
+"name": "Ginekologia onkologiczna",
+"kind": "Lekarska",
+"spec_all": 409,
+"spec_prac": 407,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 409,
+"tot_prac": 407
+},
+{
+"name": "Hematologia",
+"kind": "Lekarska",
+"spec_all": 663,
+"spec_prac": 647,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 663,
+"tot_prac": 647
+},
+{
+"name": "Higiena i epidemiologia wojskowa",
+"kind": "Lekarska",
+"spec_all": 1,
+"spec_prac": 1,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1,
+"tot_prac": 1
+},
+{
+"name": "Hipertensjologia",
+"kind": "Lekarska",
+"spec_all": 392,
+"spec_prac": 384,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 392,
+"tot_prac": 384
+},
+{
+"name": "Immunologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 175,
+"spec_prac": 174,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 175,
+"tot_prac": 174
+},
+{
+"name": "Intensywna terapia",
+"kind": "Lekarska",
+"spec_all": 42,
+"spec_prac": 42,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 42,
+"tot_prac": 42
+},
+{
+"name": "Kardiochirurgia",
+"kind": "Lekarska",
+"spec_all": 413,
+"spec_prac": 403,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 413,
+"tot_prac": 403
+},
+{
+"name": "Kardiologia",
+"kind": "Lekarska",
+"spec_all": 5784,
+"spec_prac": 5700,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 5784,
+"tot_prac": 5700
+},
+{
+"name": "Kardiologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 226,
+"spec_prac": 224,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 226,
+"tot_prac": 224
+},
+{
+"name": "Medycyna lotnicza",
+"kind": "Lekarska",
+"spec_all": 64,
+"spec_prac": 61,
+"i_all": 191,
+"i_prac": 181,
+"tot_all": 255,
+"tot_prac": 242
+},
+{
+"name": "Medycyna lotnicza wojskowa",
+"kind": "Lekarska",
+"spec_all": 13,
+"spec_prac": 10,
+"i_all": 44,
+"i_prac": 37,
+"tot_all": 57,
+"tot_prac": 47
+},
+{
+"name": "Medycyna morska wojskowa",
+"kind": "Lekarska",
+"spec_all": 9,
+"spec_prac": 8,
+"i_all": 4,
+"i_prac": 3,
+"tot_all": 13,
+"tot_prac": 11
+},
+{
+"name": "Medycyna nuklearna",
+"kind": "Lekarska",
+"spec_all": 356,
+"spec_prac": 344,
+"i_all": 11,
+"i_prac": 10,
+"tot_all": 367,
+"tot_prac": 354
+},
+{
+"name": "Medycyna paliatywna",
+"kind": "Lekarska",
+"spec_all": 688,
+"spec_prac": 682,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 688,
+"tot_prac": 682
+},
+{
+"name": "Medycyna pracy",
+"kind": "Lekarska",
+"spec_all": 1933,
+"spec_prac": 1747,
+"i_all": 1384,
+"i_prac": 1106,
+"tot_all": 3317,
+"tot_prac": 2853
+},
+{
+"name": "Medycyna ratunkowa",
+"kind": "Lekarska",
+"spec_all": 1230,
+"spec_prac": 1220,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1230,
+"tot_prac": 1220
+},
+{
+"name": "Medycyna rodzinna",
+"kind": "Lekarska",
+"spec_all": 12679,
+"spec_prac": 12327,
+"i_all": 268,
+"i_prac": 229,
+"tot_all": 12947,
+"tot_prac": 12556
+},
+{
+"name": "Medycyna sądowa",
+"kind": "Lekarska",
+"spec_all": 163,
+"spec_prac": 156,
+"i_all": 49,
+"i_prac": 44,
+"tot_all": 212,
+"tot_prac": 200
+},
+{
+"name": "Medycyna sportowa (cywilna)",
+"kind": "Lekarska",
+"spec_all": 349,
+"spec_prac": 339,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 349,
+"tot_prac": 339
+},
+{
+"name": "Medycyna sportowa wojskowa",
+"kind": "Lekarska",
+"spec_all": 3,
+"spec_prac": 0,
+"i_all": 3,
+"i_prac": 2,
+"tot_all": 6,
+"tot_prac": 2
+},
+{
+"name": "Medycyna tropikalna",
+"kind": "Lekarska",
+"spec_all": 60,
+"spec_prac": 59,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 60,
+"tot_prac": 59
+},
+{
+"name": "Medycyny morska i tropikalna",
+"kind": "Lekarska",
+"spec_all": 126,
+"spec_prac": 109,
+"i_all": 4,
+"i_prac": 4,
+"tot_all": 130,
+"tot_prac": 113
+},
+{
+"name": "Mikrobiologia lekarska",
+"kind": "Lekarska",
+"spec_all": 99,
+"spec_prac": 85,
+"i_all": 40,
+"i_prac": 23,
+"tot_all": 139,
+"tot_prac": 108
+},
+{
+"name": "Nefrologia",
+"kind": "Lekarska",
+"spec_all": 1509,
+"spec_prac": 1486,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1509,
+"tot_prac": 1486
+},
+{
+"name": "Nefrologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 147,
+"spec_prac": 146,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 147,
+"tot_prac": 146
+},
+{
+"name": "Neonatologia",
+"kind": "Lekarska",
+"spec_all": 1907,
+"spec_prac": 1808,
+"i_all": 1,
+"i_prac": 1,
+"tot_all": 1908,
+"tot_prac": 1809
+},
+{
+"name": "Neurochirurgia",
+"kind": "Lekarska",
+"spec_all": 674,
+"spec_prac": 663,
+"i_all": 32,
+"i_prac": 31,
+"tot_all": 706,
+"tot_prac": 694
+},
+{
+"name": "Neurologia",
+"kind": "Lekarska",
+"spec_all": 4138,
+"spec_prac": 3987,
+"i_all": 825,
+"i_prac": 704,
+"tot_all": 4963,
+"tot_prac": 4691
+},
+{
+"name": "Neurologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 558,
+"spec_prac": 536,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 558,
+"tot_prac": 536
+},
+{
+"name": "Neuropatologia",
+"kind": "Lekarska",
+"spec_all": 33,
+"spec_prac": 33,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 33,
+"tot_prac": 33
+},
+{
+"name": "Ochrona radiologiczna wojskowa",
+"kind": "Lekarska",
+"spec_all": 0,
+"spec_prac": 0,
+"i_all": 1,
+"i_prac": 0,
+"tot_all": 1,
+"tot_prac": 0
+},
+{
+"name": "Okulistyka",
+"kind": "Lekarska",
+"spec_all": 4470,
+"spec_prac": 4236,
+"i_all": 1016,
+"i_prac": 853,
+"tot_all": 5486,
+"tot_prac": 5089
+},
+{
+"name": "Onkologia i hematologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 274,
+"spec_prac": 271,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 274,
+"tot_prac": 271
+},
+{
+"name": "Onkologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 1298,
+"spec_prac": 1283,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1298,
+"tot_prac": 1283
+},
+{
+"name": "Ortopedia i traumatologia narządu ru...",
+"kind": "Lekarska",
+"spec_all": 4515,
+"spec_prac": 4413,
+"i_all": 454,
+"i_prac": 409,
+"tot_all": 4969,
+"tot_prac": 4822
+},
+{
+"name": "Otorynolaryngologia",
+"kind": "Lekarska",
+"spec_all": 2529,
+"spec_prac": 2394,
+"i_all": 1169,
+"i_prac": 1027,
+"tot_all": 3698,
+"tot_prac": 3421
+},
+{
+"name": "Otorynolaryngologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 248,
+"spec_prac": 237,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 248,
+"tot_prac": 237
+},
+{
+"name": "Patomorfologia",
+"kind": "Lekarska",
+"spec_all": 717,
+"spec_prac": 681,
+"i_all": 180,
+"i_prac": 158,
+"tot_all": 897,
+"tot_prac": 839
+},
+{
+"name": "Pediatria",
+"kind": "Lekarska",
+"spec_all": 9575,
+"spec_prac": 8857,
+"i_all": 7714,
+"i_prac": 6752,
+"tot_all": 17289,
+"tot_prac": 15609
+},
+{
+"name": "Pediatria metaboliczna",
+"kind": "Lekarska",
+"spec_all": 39,
+"spec_prac": 39,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 39,
+"tot_prac": 39
+},
+{
+"name": "Perinatologia",
+"kind": "Lekarska",
+"spec_all": 159,
+"spec_prac": 159,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 159,
+"tot_prac": 159
+},
+{
+"name": "Położnictwo i ginekologia",
+"kind": "Lekarska",
+"spec_all": 7392,
+"spec_prac": 7048,
+"i_all": 1273,
+"i_prac": 1076,
+"tot_all": 8665,
+"tot_prac": 8124
+},
+{
+"name": "Psychiatria",
+"kind": "Lekarska",
+"spec_all": 4678,
+"spec_prac": 4545,
+"i_all": 532,
+"i_prac": 444,
+"tot_all": 5210,
+"tot_prac": 4989
+},
+{
+"name": "Psychiatria dzieci i młodzieży",
+"kind": "Lekarska",
+"spec_all": 621,
+"spec_prac": 602,
+"i_all": 39,
+"i_prac": 35,
+"tot_all": 660,
+"tot_prac": 637
+},
+{
+"name": "Radiologia i diagnostyka obrazowa",
+"kind": "Lekarska",
+"spec_all": 4525,
+"spec_prac": 4366,
+"i_all": 550,
+"i_prac": 461,
+"tot_all": 5075,
+"tot_prac": 4827
+},
+{
+"name": "Radioterapia onkologiczna",
+"kind": "Lekarska",
+"spec_all": 775,
+"spec_prac": 742,
+"i_all": 153,
+"i_prac": 146,
+"tot_all": 928,
+"tot_prac": 888
+},
+{
+"name": "Rehabilitacja medyczna",
+"kind": "Lekarska",
+"spec_all": 2043,
+"spec_prac": 1946,
+"i_all": 186,
+"i_prac": 143,
+"tot_all": 2229,
+"tot_prac": 2089
+},
+{
+"name": "Reumatologia",
+"kind": "Lekarska",
+"spec_all": 2022,
+"spec_prac": 1882,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 2022,
+"tot_prac": 1882
+},
+{
+"name": "Seksuologia",
+"kind": "Lekarska",
+"spec_all": 239,
+"spec_prac": 234,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 239,
+"tot_prac": 234
+},
+{
+"name": "Toksykologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 110,
+"spec_prac": 108,
+"i_all": 2,
+"i_prac": 2,
+"tot_all": 112,
+"tot_prac": 110
+},
+{
+"name": "Toksykologia wojskowa",
+"kind": "Lekarska",
+"spec_all": 0,
+"spec_prac": 0,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 0,
+"tot_prac": 0
+},
+{
+"name": "Transfuzjologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 220,
+"spec_prac": 195,
+"i_all": 31,
+"i_prac": 28,
+"tot_all": 251,
+"tot_prac": 223
+},
+{
+"name": "Transplantologia kliniczna",
+"kind": "Lekarska",
+"spec_all": 621,
+"spec_prac": 613,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 621,
+"tot_prac": 613
+},
+{
+"name": "Urologia",
+"kind": "Lekarska",
+"spec_all": 1626,
+"spec_prac": 1577,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1626,
+"tot_prac": 1577
+},
+{
+"name": "Urologia dziecięca",
+"kind": "Lekarska",
+"spec_all": 86,
+"spec_prac": 86,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 86,
+"tot_prac": 86
+},
+{
+"name": "Zdrowie publiczne wojskowe",
+"kind": "Lekarska",
+"spec_all": 0,
+"spec_prac": 0,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 0,
+"tot_prac": 0
+},
+{
+"name": "Chirurgia stomatologiczna",
+"kind": "Dentyst",
+"spec_all": 1305,
+"spec_prac": 1201,
+"i_all": 964,
+"i_prac": 852,
+"tot_all": 2269,
+"tot_prac": 2053
+},
+{
+"name": "Ortodoncja",
+"kind": "Dentyst",
+"spec_all": 1596,
+"spec_prac": 1486,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1596,
+"tot_prac": 1486
+},
+{
+"name": "Periodontologia",
+"kind": "Dentyst",
+"spec_all": 667,
+"spec_prac": 640,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 667,
+"tot_prac": 640
+},
+{
+"name": "Protetyka stomatologiczna",
+"kind": "Dentyst",
+"spec_all": 1918,
+"spec_prac": 1711,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1918,
+"tot_prac": 1711
+},
+{
+"name": "Stomatologia dziecięca",
+"kind": "Dentyst",
+"spec_all": 883,
+"spec_prac": 724,
+"i_all": 315,
+"i_prac": 148,
+"tot_all": 1198,
+"tot_prac": 872
+},
+{
+"name": "Stomatologia zachowawcza z endod...",
+"kind": "Dentyst",
+"spec_all": 2267,
+"spec_prac": 1782,
+"i_all": 10580,
+"i_prac": 9026,
+"tot_all": 12847,
+"tot_prac": 10808
+},
+{
+"name": "Chirurgia szczękowo-twarzowa",
+"kind": "Lek",
+"spec_all": 518,
+"spec_prac": 489,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 518,
+"tot_prac": 489
+},
+{
+"name": "Epidemiologia",
+"kind": "Lek",
+"spec_all": 236,
+"spec_prac": 201,
+"i_all": 9,
+"i_prac": 2,
+"tot_all": 245,
+"tot_prac": 203
+},
+{
+"name": "Higiena",
+"kind": "Lek",
+"spec_all": 59,
+"spec_prac": 43,
+"i_all": 175,
+"i_prac": 129,
+"tot_all": 234,
+"tot_prac": 172
+},
+{
+"name": "Pedagogika medyczna",
+"kind": "Lek",
+"spec_all": 1,
+"spec_prac": 0,
+"i_all": 0,
+"i_prac": 0,
+"tot_all": 1,
+"tot_prac": 0
+},
+{
+"name": "Zdrowie publiczne",
+"kind": "Lek",
+"spec_all": 1200,
+"spec_prac": 1006,
+"i_all": 651,
+"i_prac": 509,
+"tot_all": 1851,
+"tot_prac": 1515
+}
+]

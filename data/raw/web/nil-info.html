@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>NIL  - Informacje statystyczne</title>
+
+    <meta name="keywords" content="Naczelna Izba Lekarska">
+    <meta name="description" content="Naczelna Izba Lekarska">
+    
+
+        
+    
+
+    
+    <script src="/js/plugins/jquery.js"></script>
+
+    <script src="/js/plugins/slider_dot.js"></script>
+    <script src="/js/plugins/chosen/chosen.js"></script>
+    <script src="/js/plugins/bootstrap.js"></script>
+    <script src="/js/plugins/select2/select2.min.js"></script>
+    <script src="/js/helpers.js"></script>
+    <script src="/js/function.js"></script>
+    <script src="/js/plugins/new_carousel.js"></script>
+    <script type="text/javascript" src="/js/lightbox.js" ></script>
+    <script src="/js/plugins/jquery.mask.js"></script>
+    <script type="text/javascript" src="/js/dropzone.js"></script>
+    <script type="text/javascript" src="/js/jquery.font-accessibility.dev.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookie.js"></script>
+    <script src="/js/plugins/jquery.cookiepolicy.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script type="text/javascript" src="/js/pack/myform2/script.js"></script>
+    <link href="/css/pack/pioro_myform2/base_myform2_front_component.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript"></script>
+
+
+        <script>
+        // Define dataLayer and the gtag function.
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        // Set default consent to 'denied' as a placeholder
+        // Determine actual values based on your own requirements
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied'
+        });
+
+        gtag('js', new Date());
+        gtag('config', '');
+
+        if (getCookie('google_consents')) {
+            gtag('consent', 'update',JSON.parse(getCookie('google_consents')));
+        }
+
+    </script>
+
+    <link href="/css/style.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/select2.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/page_style_1.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/chosen.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/lightbox.css" rel="stylesheet" type="text/css"/>
+    <link href="https://fonts.googleapis.com/css?family=Muli:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&display=swap&subset=latin-ext" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&display=swap&subset=latin-ext" rel="stylesheet">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <meta property="fb:app_id" content="1002327906826798">
+    <meta property="fb:admins" content="1536397056"/>
+    <meta name="csrf-token" content="SyYy6O43q8xL2aoI7dL2a8AEjs4HgpBp2MtacHzf">
+
+    <script type="text/javascript">
+        $(function () {
+            $('.contrast').click(function (){
+                if($('body').hasClass('contrast')) {
+                    $('body').removeClass('contrast');
+                    $.cookie('contrast', 0, { path: '/' });
+                }else{
+                    $('body').addClass('contrast');
+                    $.cookie('contrast', 1, { path: '/' });
+                }
+            });
+        });
+
+        $( document ).ready(function() {
+            var contrast = $.cookie('contrast');
+            if(typeof contrast === 'undefined' || contrast==0){
+                $('body').removeClass('contrast');
+            }else{
+                $('body').addClass('contrast');
+            }
+
+        });
+    </script>
+
+    <!-- MailerLite Universal -->
+
+    <script>
+        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},
+            l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],
+            n.parentNode.insertBefore(l,n);})
+        (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+
+        ml('account', '1582469');
+    </script>
+
+    <!-- End MailerLite Universal -->
+
+</head>
+<body>
+
+
+
+<div id="fb-root"></div>
+    <div class="page">
+        <header class="header">
+            <div class="container">
+                <div class="row inline_row inline_bottom">
+                    <div class="col-md-3">
+                        <div class="logo_box">
+                                                        <a href="/">
+
+                                <img src="/uploaded_images/logo/1694434338_logo-nil-kolor.png" alt="logo: NIL"/></a>
+                            </a>
+                            <div class="rwd_btn">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div><div class="col-md-9">
+                        <div class="header_top">
+                            <div class="col-md-3"><div class="default_font test-right" style="font-size: 26px; padding-top: 22px;"></div></div>
+                            <ul>
+                                <li class="top_left_side">
+                                    <div class="holder">
+                                        <ul>
+                                            <li class="langs">
+                                                <div class="dropdown">
+                                                    <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">
+                                                        pl
+                                                        <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu">
+                                                                                                                    <li><a href="/lang_change/1">pl</a></li>
+                                                                                                                    <li><a href="/lang_change/2">en</a></li>
+                                                                                                            </ul>
+                                                </div>
+                                            </li>
+                                            <li class="bip">
+                                                <a href="https://bip.nil.org.pl/"></a>
+                                            </li><li>
+                                                <a href="https://gazetalekarska.pl/" target="_blank"><img style="width:21px; height:100%;" src="/img/GL.png" alt="gazeta lekarska"/></a>
+                                            </li><li class="social">
+                                                <ul><li>
+                                                        <a href="https://www.facebook.com/NaczelnaL/" target="_blank"><img src="/img/fb.png" alt="facebook"></a>
+                                                    </li><li>
+                                                        <a href="https://twitter.com/naczelnal" target="_blank"><img src="/img/tw_icon.png" alt="twitter"/></a>
+                                                    </li><li>
+                                                        <a href="https://pl.linkedin.com/company/hipokrates-nil" target="_blank"><img src="/img/in.png" alt="linkedin"/></a>
+                                                    </li>                                                </ul>
+                                            </li><li class="fonts" id="font-setting">
+                                                <a href="#decrease" class="zoom_out">A-</a><a href="#normal" class="zoom_reset">A</a><a href="#increase" class="zoom_in">A+</a>
+                                            </li><li class="contrast">
+                                                <img src="/img/contrast.png" alt="wersja kontrastowa strony"/>
+                                            </li><li class="show_login show_top_more">
+                                                <img style="width:17px;" src="/img/lock_icon.png" alt="zaloguj się lub zarejestruj"/>
+                                            </li><li class="show_search show_top_more">
+                                                <img style="width:42px; height: 17px;" src="/img/search_new.png" alt="zaloguj się lub zarejestruj"/>
+                                            </li>
+                                        </ul>
+                                    </div><div class="header_more login_box1">
+                                        <div class="holder_login">
+                                            <div class="login_register">
+                                                <div class="unlogged">
+                                                    <ul>
+                                                        <li>
+                                                            <div>
+                                                                <a href="/login?pageid=https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne">zaloguj się</a>
+                                                            </div>
+                                                        </li><li>
+                                                            <div>
+                                                                <a href="/zarejestruj-sie">zarejestruj się</a>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>                                              </div>
+                                        </div><div class="close_it">
+
+                                        </div>
+                                    </div><div class="header_more search_box1">
+                                        <div class="holder_login">
+                                            <div>
+                                                <div class="search">
+
+                                                    <form action="/wyszukiwarka" method="get">
+                                                        <input type="text" class="s_input calendar_search_jsearch_inp" name="calendar_search_js_search_inp" placeholder="Wyszukaj w serwisie..." /><input type="submit" class="s_submit" value=""/>
+                                                    </form>
+
+                                                </div>
+                                            </div>
+                                        </div><div class="close_it">
+
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div><div class="header_bottom">
+                            <div class="menu_box">
+                                <nav class="menu">
+                                    <ul class=" menu_ul_hyDTMiB7YJ ">
+        <li><div ><a  href="/dla-lekarzy"  >Dla lekarzy</a></div>
+            <ul class="">
+        <li><div ><a  href="/dla-lekarzy/dla-stomatologow"  >Dla Stomatologów</a></div>
+            <ul class="">
+        <li><div ><a  href="/dla-lekarzy/dla-stomatologow/komisja-stomatologiczna-nrl"  >Komisja Stomatologiczna NRL</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/uchwaly-komisji-stomatologicznej-nrl"  >Uchwały Komisji Stomatologicznej NRL</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/wydarzenia-stomatologiczne"  >Wydarzenia stomatologiczne</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/moja-praktyka"  >Moja Praktyka</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/radiologia-stm"  >Radiologia STM</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/edukacja-podyplomowa"  >Edukacja Podyplomowa</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/kontrakty"  >Kontrakty</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/dla-stomatologow/sprawy-miedzynarodowe"  >Sprawy międzynarodowe</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dla-lekarzy/kursy-i-szkolenia"  >Kursy i szkolenia</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/nadchodzace-wydarzenia-medyczne"  >Nadchodzące wydarzenia medyczne</a></div>
+            <ul class="">
+        <li><div ><a  href="/dla-lekarzy/nadchodzace-wydarzenia-medyczne/igrzyska-lekarskie"  >Igrzyska Lekarskie</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dla-lekarzy/praktyka-lekarska"  >Praktyka lekarska</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/prawo"  >Prawo</a></div>
+            <ul class="">
+        <li><div ><a  href="/dla-lekarzy/prawo/legislacja"  >Legislacja</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/prawo/dokumentacja-medyczna"  >Dokumentacja medyczna</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/prawo/medycyna-estetyczna"  >Medycyna estetyczna</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/prawo/zrp-informuje"  >ZRP informuje</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dla-lekarzy/edm"  >EDM</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/mediacje"  >Mediacje</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/bezpieczny-lekarz"  >Bezpieczny lekarz</a></div>
+            <ul class="">
+        <li><div ><a  href="/dla-lekarzy/bezpieczny-lekarz/techniki-deeskalacji-konfliktu"  >Techniki deeskalacji konfliktu</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/bezpieczny-lekarz/do-pobrania"  >Do pobrania</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="https://ogloszenia.gazetalekarska.pl/"   target="_blank" >Praca</a></div>
+                    </li><li><div ><a  href="/dla-lekarzy/wybory-elektroniczne-do-organow-izb-lekarskich"  >Wybory elektroniczne do organów izb lekarskich</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/izba-154"  >Izba</a></div>
+            <ul class="">
+        <li><div ><a  href="/izba/krajowy-zjazd-lekarzy-172"  >Krajowy Zjazd Lekarzy</a></div>
+                    </li><li><div ><a  href="/izba/naczelna-rada-lekarska-161"  >Naczelna Rada Lekarska</a></div>
+            <ul class="">
+        <li><div ><a  href="/izba/naczelna-rada-lekarska/prezes-naczelnej-rady-lekarskiej-613"  >Prezes Naczelnej Rady Lekarskiej</a></div>
+                    </li><li><div ><a  href="/izba/naczelna-rada-lekarska/prezydium-naczelnej-rady-lekarskiej-155"  >Prezydium Naczelnej Rady Lekarskiej</a></div>
+                    </li><li><div ><a  href="/izba/naczelna-rada-lekarska/naczelna-rada-423"  >Naczelna Rada</a></div>
+                    </li><li><div ><a  href="/izba/naczelna-rada-lekarska/komisje-i-zespoly-209"  >Komisje i Zespoły</a></div>
+                    </li><li><div ><a  href="/izba/naczelna-rada-lekarska/konwent-prezesow-okregowych-rad-lekarskich-206"  >Konwent Prezesów Okręgowych Rad Lekarskich</a></div>
+                    </li><li><div ><a  href="https://nil.org.pl/izba/naczelna-rada-lekarska/pelnomocnicy-naczelnej-rady-lekarskiej-852"  >Pełnomocnicy Naczelnej Rady Lekarskiej</a></div>
+                    </li><li><div ><a  href="/kontakt/biuro"  >Biuro</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/izba/naczelny-rzecznik-odpowiedzialnosci-zawodowej-174"  >Naczelny Rzecznik Odpowiedzialności Zawodowej</a></div>
+                    </li><li><div ><a  href="/izba/naczelny-sad-lekarski-196"  >Naczelny Sąd Lekarski</a></div>
+                    </li><li><div ><a  href="/izba/naczelna-komisja-rewizyjna-166"  >Naczelna Komisja Rewizyjna</a></div>
+                    </li><li><div ><a  href="/izba/krajowa-komisja-wyborcza-203"  >Krajowa Komisja Wyborcza</a></div>
+                    </li><li><div ><a  href="/izba/rada-ekspertow-712"  >Rada Ekspertów</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dzialalnosc-12"  >Działalność</a></div>
+            <ul class="">
+        <li><div ><a  href="/dzialalnosc/jestem-lekarzem-jestem-czlowiekiem"  >Jestem lekarzem, jestem człowiekiem</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/izby-okregowe"  >Izby okręgowe</a></div>
+                    </li><li><div ><a  href="https://nil.org.pl/dzialalnosc/osrodki-131"  >Ośrodki</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/no-fault"  >No-fault</a></div>
+                    </li><li><div ><a  href="http://fll.org.pl/"   target="_blank" >Fundacja Lekarze Lekarzom</a></div>
+                    </li><li><div ><a  href="https://nil.org.pl/dzialalnosc/rzecznik-praw-lekarzy-nil-450"  >Rzecznik Praw Lekarzy NIL</a></div>
+                    </li><li><div ><a  href="/orzeczenia"  >Jawność orzeczeń sądów lekarskich</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/centrum-uznawania-kwalifikacji"  >Centrum Uznawania Kwalifikacji</a></div>
+            <ul class="">
+        <li><div ><a  href="/dzialalnosc/centrum-uznawania-kwalifikacji/zaswiadczenia-wydawane-przez-nrl"  >Zaświadczenia wydawane przez NRL</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/centrum-uznawania-kwalifikacji/zaswiadczenia-wydawane-przez-orl"  >Zaświadczenia wydawane przez ORL</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dzialalnosc/wspolpraca-miedzynarodowa-305"  >Współpraca międzynarodowa</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/dzialalnosc-naukowa"  >Działalność Naukowa</a></div>
+            <ul class="">
+        <li><div ><a  href="/dzialalnosc/dzialalnosc-naukowa/konferencja-prezesow-towarzystw-lekarskich"  >Konferencja Prezesów Towarzystw Lekarskich</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/dzialalnosc-naukowa/projekt-current-procedural-terminology-poland"  >Projekt „Current Procedural Terminology – Poland"</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dzialalnosc/medyczna-wokanda-441"  >Medyczna Wokanda</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/gazeta-lekarska"  >Gazeta Lekarska</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/akcja-bezpieczne-leczenie"  >Akcja „Bezpieczne leczenie”</a></div>
+            <ul class="">
+        <li><div ><a  href="/dzialalnosc/akcja-bezpieczne-leczenie/problem-czyli-po-co"  >Problem - czyli po co?</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/akcja-bezpieczne-leczenie/co-sklada-sie-na-ustawe-o-bezpieczenstwie-leczenia"  >Co składa się na ustawę o Bezpieczeństwie Leczenia?</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/akcja-bezpieczne-leczenie/czym-jest-kampania-bezpieczne-leczenie"  >Czym jest kampania „Bezpieczne leczenie”?</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/akcja-bezpieczne-leczenie/materialy-do-pobrania"  >Materiały do pobrania</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dzialalnosc/fundusz-wydawniczy-nrl"  >Fundusz Wydawniczy NRL</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/wspomnienia"  >Wspomnienia</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/odznaczenia"  >Odznaczenia</a></div>
+            <ul class="">
+        <li><div ><a  href="/dzialalnosc/odznaczenia/meritus-pro-medicis"  >Meritus Pro Medicis</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/odznaczenia/medal-im-w-bieganskiego-hominem-inveni"  >Medal im. W. Biegańskiego Hominem Inveni</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/odznaczenia/amicus-medicorum"  >Amicus Medicorum</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/odznaczenia/lekarze-odznaczeni-orderem-orla-bialego"  >Lekarze odznaczeni Orderem Orła Białego</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia"  >Niezbędne dla Zdrowia</a></div>
+            <ul class="">
+        <li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/01-dbaj-o-zdrowie-zdrowie-jest-najwazniejsze"  >01. Dbaj o zdrowie – zdrowie jest najważniejsze!</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/02-badz-aktywny-fizycznie-i-zdrowo-sie-odzywiaj"  >02. Bądź aktywny fizycznie i zdrowo się odżywiaj.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/03-nie-pal-papierosow-nie-zazywaj-narkotykow-oraz-dopalaczy-nie-naduzywaj-alkoholu"  >03. Nie pal papierosów, nie zażywaj narkotyków oraz dopalaczy, nie nadużywaj alkoholu.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/04-korzystaj-ze-szczepien-ochronnych-i-badan-profilaktycznych"  >04. Korzystaj ze szczepień ochronnych i badań profilaktycznych</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/05-dbaj-o-higiene-osobista"  >05. Dbaj o higienę osobistą.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/06-nie-lekcewaz-niepokojacych-objawow-przedstaw-lekarzowi-dokladnie-swoj-problem-niczego-nie-ukrywaj"  >06. Nie lekceważ niepokojących objawów, przedstaw lekarzowi dokładnie swój problem. Niczego nie ukrywaj.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/07-stosuj-sie-do-zalecen-lekarza-miej-cierpliwosc-w-oczekiwaniu-na-efekt-leczenia"  >07. Stosuj się do zaleceń lekarza. Miej cierpliwość w oczekiwaniu na efekt leczenia.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/08-poinformuj-koniecznie-lekarza-o-zazywanych-lekach-i-suplementach-jezeli-czegos-nie-wiesz-lub-masz"  >08. Poinformuj koniecznie lekarza o zażywanych lekach i suplementach. Jeżeli czegoś nie wiesz lub masz wątpliwości – śmiało zadawaj pytania.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/09-nie-zyj-zludzeniami-reklama-internetowa-i-dr-google-nie-lecza"  >09. Nie żyj złudzeniami – reklama internetowa i „dr Google” nie leczą!</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/10-informuj-lekarza-o-braku-mozliwosci-przyjscia-na-umowiona-wizyte-dasz-szanse-innym-na-szybsza-pom"  >10. Informuj lekarza o braku możliwości przyjścia na umówioną wizytę, dasz szansę innym na szybszą pomoc.</a></div>
+                    </li><li><div ><a  href="/dzialalnosc/niezbedne-dla-zdrowia/nie-daj-sie-koronawirusowi-552"  >Nie daj się koronawirusowi!</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dzialalnosc/pomoc-dla-ukrainy"  >Pomoc dla Ukrainy</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/dokumenty"  >Dokumenty</a></div>
+            <ul class="">
+        <li><div ><a  href="/dokumenty/kodeks-etyki-lekarskiej"  >Kodeks Etyki Lekarskiej</a></div>
+                    </li><li><div ><a  href="/dokumenty/podstawy-prawne-dzialania"  >Podstawy prawne działania</a></div>
+                    </li><li><div ><a  href="/dokumenty/krajowego-zjazdu-lekarzy"  >Krajowego Zjazdu Lekarzy</a></div>
+                    </li><li><div ><a  href="/dokumenty/naczelnej-rady-lekarskiej"  >Naczelnej Rady Lekarskiej</a></div>
+                    </li><li><div ><a  href="/dokumenty/prezydium-naczelnej-rady-lekarskiej"  >Prezydium Naczelnej Rady Lekarskiej</a></div>
+                    </li><li><div ><a  href="/dokumenty/obwieszczenia-i-zarzadzenia-prezesa-nrl"  >Obwieszczenia i zarządzenia Prezesa NRL</a></div>
+                    </li><li><div ><a  href="/dokumenty/krajowej-komisji-wyborczej"  >Krajowej Komisji Wyborczej</a></div>
+                    </li><li><div ><a  href="/dokumenty/inne"  >Inne</a></div>
+                    </li><li><div ><a  href="/dokumenty/zapytania-ofertowe-oferty-pracy"  >Zapytania ofertowe / oferty pracy</a></div>
+                    </li><li><div ><a  href="/dokumenty/ankiety"  >Ankiety</a></div>
+                    </li>    </ul>
+        </li><li><div  class="on" ><a  href="/rejestry"  >Rejestry</a></div>
+            <ul class="">
+        <li><div ><a  href="/rejestry/informacja-na-temat-rejestrow"  >Informacja na temat rejestrów</a></div>
+                    </li><li><div  class="on" ><a  href="/rejestry/centralny-rejestr-lekarzy"  >Centralny Rejestr Lekarzy</a></div>
+            <ul class="">
+        <li><div ><a  href="http://rejestr.nil.org.pl/"   target="_blank" >Sprawdź lekarza lub lekarza dentystę</a></div>
+                    </li><li><div  class="on" ><a  href="/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne"  >Informacje statystyczne</a></div>
+                    </li><li><div ><a  href="/rejestry/centralny-rejestr-lekarzy/informacje-dotyczace-publikowania-fotografii"  >Informacje dotyczące publikowania fotografii</a></div>
+                    </li><li><div ><a  href="/rejestry/centralny-rejestr-lekarzy/zasady-weryfikowania-nr-prawa-wykonywania-zawodu"  >Zasady weryfikowania nr prawa wykonywania zawodu</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/rejestry/centralny-rejestr-felczerow"  >Centralny Rejestr Felczerów</a></div>
+                    </li><li><div ><a  href="/rejestry/rejestr-ukaranych-lekarzy"  >Rejestr Ukaranych Lekarzy</a></div>
+            <ul class="">
+        <li><div ><a  href="/rejestry/rejestr-ukaranych-lekarzy/prawomocne-orzeczenia-sadow-lekarskich"  >Prawomocne orzeczenia sądów lekarskich</a></div>
+                    </li>    </ul>
+        </li>    </ul>
+        </li><li><div ><a  href="/biuro-prasowe"  >Biuro prasowe</a></div>
+            <ul class="">
+        <li><div ><a  href="/biuro-prasowe/kontakt-dla-mediow"  >Kontakt dla mediów</a></div>
+                    </li><li><div ><a  href="/biuro-prasowe/informacje-prasowe"  >Informacje prasowe</a></div>
+                    </li><li><div ><a  href="/biuro-prasowe/patronaty-honorowe"  >Patronaty honorowe</a></div>
+            <ul class="">
+        <li><div ><a  href="/biuro-prasowe/patronaty-honorowe/zasady-obejmowania-patronatow-przez-prezesa-nrl"  >Zasady obejmowania patronatów przez Prezesa NRL</a></div>
+                    </li>    </ul>
+        </li>    </ul>
+        </li><li><div ><a  href="/kontakt/biuro"  >Kontakt</a></div>
+            <ul class="">
+        <li><div ><a  href="/kontakt/biuro"  >Biuro</a></div>
+                    </li><li><div ><a  href="/kontakt/formularz-kontaktowy"  >Formularz kontaktowy</a></div>
+                    </li>    </ul>
+        </li>    </ul>
+<script>baseFuncMenuOn('hyDTMiB7YJ');</script>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="content">
+            <section class="top">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="nav_way">
+                    <ul>
+                        <li>
+                            <div>
+                                <a href="/">Strona główna</a>
+                            </div>
+                        </li>                        <li>
+                            <div class="on">
+                                                                                                            <a>Rejestry</a>
+                                                                                                </div>
+                        </li>
+                                                <li>
+                            <div class="on">
+                                                                                                            <a>Centralny Rejestr Lekarzy</a>
+                                                                                                </div>
+                        </li>
+                                                <li>
+                            <div class="on">
+                                                                                                            <a>Informacje statystyczne</a>
+                                                                                                </div>
+                        </li>
+                                            </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <header class="page_header">
+                    <div class="default_font">
+                        <h1><strong>Informacje statystyczne</strong></h1>
+                    </div>
+                </header>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <div class="top_desc">
+                                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+   <section class="universal">
+       <div class="container">
+           <div class="row">
+               <div class="col-lg-3 col-md-4">
+                   <aside>
+        <header>
+            <h3><strong>Menu</strong></h3>
+            <div class="rwd_menu_btn">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </header><nav>
+                <ul class=" menu_ul_kqaTJyZQRK ">
+        <li><div ><a  href="/rejestry/informacja-na-temat-rejestrow"  >Informacja na temat rejestrów</a></div>
+                    </li><li><div  class="on" ><a  href="/rejestry/centralny-rejestr-lekarzy"  >Centralny Rejestr Lekarzy</a></div>
+            <ul class="">
+        <li><div ><a  href="http://rejestr.nil.org.pl/"   target="_blank" >Sprawdź lekarza lub lekarza dentystę</a></div>
+            <ul class="">
+        <li><div ><a  href="/rejestry/centralny-rejestr-lekarzy/sprawdz-lekarza-lub-lekarza-dentyste/publikacja-zdjec-czlonkow-samorzadu-w-serwisie-internetowym-naczelnej-izby-lekarskiej"  >Publikacja zdjęć członków samorządu w serwisie internetowym Naczelnej Izby Lekarskiej</a></div>
+                    </li>    </ul>
+        </li><li><div  class="on" ><a  href="/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne"  >Informacje statystyczne</a></div>
+                    </li><li><div ><a  href="/rejestry/centralny-rejestr-lekarzy/informacje-dotyczace-publikowania-fotografii"  >Informacje dotyczące publikowania fotografii</a></div>
+                    </li><li><div ><a  href="/rejestry/centralny-rejestr-lekarzy/zasady-weryfikowania-nr-prawa-wykonywania-zawodu"  >Zasady weryfikowania nr prawa wykonywania zawodu</a></div>
+                    </li>    </ul>
+        </li><li><div ><a  href="/rejestry/centralny-rejestr-felczerow"  >Centralny Rejestr Felczerów</a></div>
+                    </li><li><div ><a  href="/rejestry/rejestr-ukaranych-lekarzy"  >Rejestr Ukaranych Lekarzy</a></div>
+            <ul class="">
+        <li><div ><a  href="/rejestry/rejestr-ukaranych-lekarzy/prawomocne-orzeczenia-sadow-lekarskich"  >Prawomocne orzeczenia sądów lekarskich</a></div>
+                    </li>    </ul>
+        </li>    </ul>
+<script>baseFuncMenuOn('kqaTJyZQRK');</script>
+        </nav>
+        </aside>
+                           </div>
+               <div class="col-lg-9 col-md-8">
+                           <article>
+                               <div class="desc full">
+                                   <div class="default_font">
+                                      <p>Przy korzystaniu z niżej publikowanych danych prosimy o przywoływanie źr&oacute;dła danych, kt&oacute;rym jest Centralny Rejestr Lekarzy RP należący do Naczelnej Rady Lekarskiej.</p>
+
+<p>Dane aktualne na dzień 30.11.2026 roku.</p>
+
+<p><a href="/uploaded_files/1796115636_30112026-zestawienie-nr-1.pdf">Zestawienie nr 1</a>&nbsp;- Zestawienie liczbowe lekarzy i lekarzy dentyst&oacute;w wg przynależności do okręgowej izby lekarskiej i tytułu zawodowego.</p>
+
+<p><a href="/uploaded_files/1796115636_30112026-zestawienie-nr-2.pdf">Zestawienie nr 2</a>&nbsp;- Zestawienie liczbowe lekarzy i lekarzy dentyst&oacute;w wg wojew&oacute;dztwa miejsca zameldowania i tytułu zawodowego.</p>
+
+<p><a href="/uploaded_files/1796115636_30112026-zestawienie-nr-3.pdf">Zestawienie nr 3</a>&nbsp;- Zestawienie liczbowe lekarzy i lekarzy dentyst&oacute;w wg wieku, płci i tytułu zawodowego.</p>
+
+<p><a href="/uploaded_files/1796115637_30112026-zestawienie-nr-4.pdf">Zestawienie nr 4</a>&nbsp;- Zestawienie liczbowe lekarzy i lekarzy dentyst&oacute;w wg dziedziny i stopnia specjalizacji.</p>
+
+<p><a href="/uploaded_files/1796115637_30112026-zestawienie-nr-5.pdf">Zestawienie nr 5</a>&nbsp;- Zestawienie liczbowe wg liczby wydanych zaświadczeń, wojew&oacute;dztwa miejsca zamieszkania, oraz okresu wydania zaświadczenia.</p>
+
+<p><a href="/uploaded_files/1796115637_30112026-zestawienie-nr-7.pdf">Zestawienie nr 7</a>&nbsp;- Zestawienie ilościowe wg rodzaju prawa wykonywania zawodu (PWZ)</p>
+
+<p><a href="/uploaded_files/1574855498_legenda-1.pdf" target="_blank">Legenda</a>&nbsp;- Objaśnienia do występujących w zestawieniach pojęć</p>
+                                   </div>
+                               </div>
+                                                                                                                         </article>
+               </div>
+           </div>
+       </div>
+   </section>
+<footer class="footer footer2">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                                            <div class="row">
+                                                        <div class="col-md-12" >
+                                <div class="newsletter" id="newsletter" style="background: none;background-image: none; ">
+                                    <script>var fmFCF4trpw295fj=function(e){if(e.data.type==='resize'){document.getElementById('fm-fc-f-4trpw295fj').style.minHeight=e.data.size+'px'}};window.addEventListener?addEventListener('message',fmFCF4trpw295fj,!1):attachEvent('onmessage',fmFCF4trpw295fj); </script>
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+            <div class="row">
+                <div class="col-md-11">
+                    <div class="fast_contact">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <p>NR TEL.</p>
+
+<p><a href="tel:+48 22 559 13 00">+48 22 559 13 00</a></p>
+                            </div>
+                            <div class="col-md-3">
+                                <p>E-MAIL</p>
+
+<p><a href="/cdn-cgi/l/email-protection#7c0f19170e19081d0e151d083c14150c13170e1d08190f52130e1b"><span class="__cf_email__" data-cfemail="2556404e57405144574c4451654b4c490b4a57420b5549">[email&#160;protected]</span></a></p>
+                            </div>
+                            <div class="col-md-3">
+                                <p>ADRES</p>
+
+<p>ul. Jana&nbsp;III Sobieskiego 110.<br />
+00-764 Warszawa</p>
+                            </div>
+                            <div class="col-md-3">
+                                
+                            </div>
+                        </div>
+                    </div>                </div>
+                <div class="col-md-1 text-right">
+                    <p class="to_up"><img src="/img/to_up.png" alt="wróć do góry"/></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="footer_bottom">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="default_font large">
+                                    <p>© 2019 Naczelna Izba Lekarska. Wszelkie prawa zastrzeżone.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <nav class="menu">
+                                    <ul>
+                                                                            </ul>
+                                </nav>                            </div>
+                            <div class="col-md-3 text-right">
+                                <ul>
+                                    <li>
+                                        <div class="default_font large">
+                                            <p>Projekt i realizacja:</p>
+                                        </div>
+                                    </li><li>
+                                        <a href="https://bprog.pl/" target="_blank"><img src="/img/bprog.png" alt="bprog"/></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+        </main>
+    </div>
+    
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript"></script>
+    <script>device_detect();</script>
+<script>
+    $( document ).ready(function() {
+        $('aside nav ul li').find('.on').each(function() {
+           $(this).nextAll('.aaa_btn').trigger( "click" );
+        });
+    });
+</script><script>toggle_list();</script>
+<script>carouselPlugin('comments_carousel',1);</script>
+</body>
+</html>

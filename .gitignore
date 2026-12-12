@@ -1,0 +1,10 @@
+.venv
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/dash/*
+!data/raw/dash/MANIFEST.json
+datasets/*
+!datasets/README.md
+!datasets/INDEX.csv

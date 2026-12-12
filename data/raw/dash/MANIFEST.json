@@ -1,0 +1,26 @@
+{
+ "nfz_icd_2025.zip": {
+  "url": "https://api.dane.gov.pl/media/resources/20260428/zestawienie_1_l_pacj_po_ICD10_2025kwI_IV.zip",
+  "date": "2026-12-12",
+  "size": 6777377,
+  "sha256": "2cf2fe02f60015850e40ffc8812e1deb5f5bf51a375659caad2ce27d43bc7eec"
+ },
+ "krn_woj.csv": {
+  "url": "https://api.dane.gov.pl/media/resources/20251124/Zachorowania2000-2023_wojewodztwa.csv",
+  "date": "2026-12-12",
+  "size": 18500458,
+  "sha256": "bf5a8e456f6fa2b693015fc89374a89bb7b1c13aaff1416b586db786ed84808c"
+ },
+ "mz_biuletyn_2026.xlsx": {
+  "url": "https://ezdrowie.gov.pl/downloadFile/18791",
+  "date": "2026-12-12",
+  "size": 297216,
+  "sha256": "a184abe83cb7fc69b5e419d6c11cb7fefe0d8b5ad9c7c7639925a0482fc5d0a5"
+ },
+ "nfz_staff_2024.xml": {
+  "url": "https://api.dane.gov.pl/media/resources/20250205/Kadra_medyczna_2024.xml",
+  "date": "2026-12-12",
+  "size": 67477,
+  "sha256": "ad93729f1d4388f0567a480257fac2d51b8b68df260e22ca31510a06edf55330"
+ }
+}

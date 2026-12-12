@@ -1,0 +1,113 @@
+voiv,field,per_100k,poland_per_100k
+dolnośląskie,Kardiologia,15.8,14.2
+dolnośląskie,Onkologia kliniczna,3.5,3.2
+dolnośląskie,Radioterapia onkologiczna,2.2,2.1
+dolnośląskie,Hematologia,2.1,1.6
+dolnośląskie,Ortopedia i traumatologia narządu ruchu,12.6,11.8
+dolnośląskie,Urologia,3.6,3.7
+dolnośląskie,Neonatologia,5.6,4.3
+kujawsko-pomorskie,Kardiologia,14.3,14.2
+kujawsko-pomorskie,Onkologia kliniczna,2.3,3.2
+kujawsko-pomorskie,Radioterapia onkologiczna,2.1,2.1
+kujawsko-pomorskie,Hematologia,1.5,1.6
+kujawsko-pomorskie,Ortopedia i traumatologia narządu ruchu,8.8,11.8
+kujawsko-pomorskie,Urologia,5.3,3.7
+kujawsko-pomorskie,Neonatologia,3.2,4.3
+lubelskie,Kardiologia,14.7,14.2
+lubelskie,Onkologia kliniczna,3.3,3.2
+lubelskie,Radioterapia onkologiczna,3.2,2.1
+lubelskie,Hematologia,2.6,1.6
+lubelskie,Ortopedia i traumatologia narządu ruchu,14.2,11.8
+lubelskie,Urologia,4.2,3.7
+lubelskie,Neonatologia,3.6,4.3
+lubuskie,Kardiologia,9.3,14.2
+lubuskie,Onkologia kliniczna,2.5,3.2
+lubuskie,Radioterapia onkologiczna,1.6,2.1
+lubuskie,Hematologia,1.3,1.6
+lubuskie,Ortopedia i traumatologia narządu ruchu,10.3,11.8
+lubuskie,Urologia,3.5,3.7
+lubuskie,Neonatologia,3.3,4.3
+łódzkie,Kardiologia,19.4,14.2
+łódzkie,Onkologia kliniczna,3.9,3.2
+łódzkie,Radioterapia onkologiczna,2.5,2.1
+łódzkie,Hematologia,1.7,1.6
+łódzkie,Ortopedia i traumatologia narządu ruchu,14.2,11.8
+łódzkie,Urologia,5.9,3.7
+łódzkie,Neonatologia,5.4,4.3
+małopolskie,Kardiologia,18,14.2
+małopolskie,Onkologia kliniczna,2.8,3.2
+małopolskie,Radioterapia onkologiczna,2.4,2.1
+małopolskie,Hematologia,1.6,1.6
+małopolskie,Ortopedia i traumatologia narządu ruchu,13.6,11.8
+małopolskie,Urologia,3.6,3.7
+małopolskie,Neonatologia,3.5,4.3
+mazowieckie,Kardiologia,25.4,14.2
+mazowieckie,Onkologia kliniczna,11.1,3.2
+mazowieckie,Radioterapia onkologiczna,5.4,2.1
+mazowieckie,Hematologia,4,1.6
+mazowieckie,Ortopedia i traumatologia narządu ruchu,18,11.8
+mazowieckie,Urologia,7.6,3.7
+mazowieckie,Neonatologia,5.2,4.3
+opolskie,Kardiologia,10.7,14.2
+opolskie,Onkologia kliniczna,1.7,3.2
+opolskie,Radioterapia onkologiczna,2.4,2.1
+opolskie,Hematologia,1.4,1.6
+opolskie,Ortopedia i traumatologia narządu ruchu,12.6,11.8
+opolskie,Urologia,3.2,3.7
+opolskie,Neonatologia,4.7,4.3
+podkarpackie,Kardiologia,12,14.2
+podkarpackie,Onkologia kliniczna,2.5,3.2
+podkarpackie,Radioterapia onkologiczna,1.8,2.1
+podkarpackie,Hematologia,1.4,1.6
+podkarpackie,Ortopedia i traumatologia narządu ruchu,10.8,11.8
+podkarpackie,Urologia,3.5,3.7
+podkarpackie,Neonatologia,4,4.3
+podlaskie,Kardiologia,14,14.2
+podlaskie,Onkologia kliniczna,3.5,3.2
+podlaskie,Radioterapia onkologiczna,3.1,2.1
+podlaskie,Hematologia,1.6,1.6
+podlaskie,Ortopedia i traumatologia narządu ruchu,11.5,11.8
+podlaskie,Urologia,4.3,3.7
+podlaskie,Neonatologia,4.3,4.3
+pomorskie,Kardiologia,14,14.2
+pomorskie,Onkologia kliniczna,4.1,3.2
+pomorskie,Radioterapia onkologiczna,2.9,2.1
+pomorskie,Hematologia,1.7,1.6
+pomorskie,Ortopedia i traumatologia narządu ruchu,10.3,11.8
+pomorskie,Urologia,4.4,3.7
+pomorskie,Neonatologia,4,4.3
+śląskie,Kardiologia,18.1,14.2
+śląskie,Onkologia kliniczna,4.1,3.2
+śląskie,Radioterapia onkologiczna,2.7,2.1
+śląskie,Hematologia,2.1,1.6
+śląskie,Ortopedia i traumatologia narządu ruchu,15.3,11.8
+śląskie,Urologia,4.4,3.7
+śląskie,Neonatologia,5.1,4.3
+świętokrzyskie,Kardiologia,16.3,14.2
+świętokrzyskie,Onkologia kliniczna,2.7,3.2
+świętokrzyskie,Radioterapia onkologiczna,1.8,2.1
+świętokrzyskie,Hematologia,2.2,1.6
+świętokrzyskie,Ortopedia i traumatologia narządu ruchu,14,11.8
+świętokrzyskie,Urologia,4.1,3.7
+świętokrzyskie,Neonatologia,3.9,4.3
+warmińsko-mazurskie,Kardiologia,9.4,14.2
+warmińsko-mazurskie,Onkologia kliniczna,3.7,3.2
+warmińsko-mazurskie,Radioterapia onkologiczna,1.7,2.1
+warmińsko-mazurskie,Hematologia,1.2,1.6
+warmińsko-mazurskie,Ortopedia i traumatologia narządu ruchu,13.1,11.8
+warmińsko-mazurskie,Urologia,3,3.7
+warmińsko-mazurskie,Neonatologia,3.7,4.3
+wielkopolskie,Kardiologia,10.8,14.2
+wielkopolskie,Onkologia kliniczna,3.5,3.2
+wielkopolskie,Radioterapia onkologiczna,2.2,2.1
+wielkopolskie,Hematologia,1.6,1.6
+wielkopolskie,Ortopedia i traumatologia narządu ruchu,11.1,11.8
+wielkopolskie,Urologia,3.7,3.7
+wielkopolskie,Neonatologia,4.3,4.3
+zachodniopomorskie,Kardiologia,10.4,14.2
+zachodniopomorskie,Onkologia kliniczna,3.3,3.2
+zachodniopomorskie,Radioterapia onkologiczna,1.6,2.1
+zachodniopomorskie,Hematologia,2.2,1.6
+zachodniopomorskie,Ortopedia i traumatologia narządu ruchu,11.8,11.8
+zachodniopomorskie,Urologia,4.2,3.7
+zachodniopomorskie,Neonatologia,4.8,4.3

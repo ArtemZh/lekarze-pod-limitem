@@ -1,0 +1,73 @@
+folder,plik,opis,zrodlo,sciezka_oryginalna,bajty,sha256_16_lub_liczba_plikow
+01-ustawa,3157-full.txt,"Rządowy projekt ustawy, druk sejmowy 3157 (tekst, uzasadnienie)",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157,data/raw/3157-full.txt,1259917,88a39f4bc6f1ced5
+01-ustawa,3157-ustawa.docx,"Rządowy projekt ustawy, druk sejmowy 3157 (tekst, uzasadnienie)",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157,data/raw/3157-ustawa.docx,64865,d24fa72cece080dc
+01-ustawa,3157-ustawa.txt,"Rządowy projekt ustawy, druk sejmowy 3157 (tekst, uzasadnienie)",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157,data/raw/3157-ustawa.txt,53112,b1e0c34b64cf3c6d
+01-ustawa,3157-uzasadnienie.docx,"Rządowy projekt ustawy, druk sejmowy 3157 (tekst, uzasadnienie)",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157,data/raw/3157-uzasadnienie.docx,85572,068182fb4dc8e13b
+01-ustawa,3157-uzasadnienie.txt,"Rządowy projekt ustawy, druk sejmowy 3157 (tekst, uzasadnienie)",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157,data/raw/3157-uzasadnienie.txt,76440,900cc0f78c3643d3
+01-ustawa,3157.pdf,"Rządowy projekt ustawy, druk sejmowy 3157 (tekst, uzasadnienie)",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157,data/raw/3157.pdf,3382674,9145b3d9c51a8b4c
+01-ustawa,3141-ustawa.docx,Druk sejmowy 3141,https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3141,data/raw/3141-ustawa.docx,87586,abf7cd4624f3af03
+01-ustawa,3193-A.pdf,"Sprawozdanie komisji, druki 3193 i 3193-A",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193,data/raw/3193-A.pdf,340915,cc7f1271831b5a0c
+01-ustawa,3193-A.txt,"Sprawozdanie komisji, druki 3193 i 3193-A",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193,data/raw/3193-A.txt,17518,144f64aaf30ff7b8
+01-ustawa,3193-text.docx,"Sprawozdanie komisji, druki 3193 i 3193-A",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193,data/raw/3193-text.docx,71086,b1cb0623f8d17f41
+01-ustawa,3193-text.txt,"Sprawozdanie komisji, druki 3193 i 3193-A",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193,data/raw/3193-text.txt,53170,65915b874ff4a7a4
+01-ustawa,3193.pdf,"Sprawozdanie komisji, druki 3193 i 3193-A",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193,data/raw/3193.pdf,512438,12e4ff3820a91102
+01-ustawa,3193.txt,"Sprawozdanie komisji, druki 3193 i 3193-A",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193,data/raw/3193.txt,86478,120d5e8585e08095
+01-ustawa,3337-uchwala.docx,"Uchwała Senatu, druk 3337",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3337,data/raw/3337-uchwala.docx,54559,910512f18943feca
+01-ustawa,3337-uchwala.txt,"Uchwała Senatu, druk 3337",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3337,data/raw/3337-uchwala.txt,26952,49958c3a91d8da44
+01-ustawa,3337.pdf,"Uchwała Senatu, druk 3337",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3337,data/raw/3337.pdf,941653,c56490c349ab0411
+01-ustawa,3337.txt,"Uchwała Senatu, druk 3337",https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3337,data/raw/3337.txt,2518,410cbb24b5ee1edc
+01-ustawa,3389.pdf,Druk sejmowy 3389,https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3389,data/raw/3389.pdf,143906,1bf61e94f8cc9666
+01-ustawa,3389.txt,Druk sejmowy 3389,https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3389,data/raw/3389.txt,1958,2c7f98803cc6decf
+01-ustawa,du-2026-1213.pdf,Dz.U. 2026 poz. 1213 — opublikowana ustawa,https://dziennikustaw.gov.pl/DU/2026/1213,data/raw/du-2026-1213.pdf,144927,552c00bd370cde16
+01-ustawa,votes67.json,"Głosowania Sejmu, posiedzenia 67 i 69",https://api.sejm.gov.pl/sejm/term10/votings/,data/raw/votes67.json,147814,dac0a5679bd67359
+01-ustawa,votes69.json,"Głosowania Sejmu, posiedzenia 67 i 69",https://api.sejm.gov.pl/sejm/term10/votings/,data/raw/votes69.json,89696,42a4cd93f1a89de2
+01-ustawa,prints.json,Lista druków Sejmu (API),https://api.sejm.gov.pl/sejm/term10/prints,data/raw/prints.json,2001632,6a2b8682f6bc87f1
+02-lekarze,crl_specialties_2026-11-30.json,"CRL: lekarze wykonujący zawód według specjalności, stan na 30.11.2026","https://nil.org.pl (Centralny Rejestr Lekarzy, zestawienia)",data/crl_specialties_2026-11-30.json,14210,93cffc6e1e974c3f
+02-lekarze,z1.pdf,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z1.pdf,8017,94a3fcf795ea49ae
+02-lekarze,z1.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z1.txt,2445,535642cbf1e24477
+02-lekarze,z2.pdf,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z2.pdf,6561,de341a4cf22041cf
+02-lekarze,z2.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z2.txt,1663,c5acc3addb107302
+02-lekarze,z2_lay.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z2_lay.txt,3700,e016f05c957a4b6c
+02-lekarze,z3.pdf,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z3.pdf,7150,a66b9241f8b9d75d
+02-lekarze,z3.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z3.txt,2371,6f84439e897a519f
+02-lekarze,z4.pdf,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z4.pdf,20218,892f8448875b3bca
+02-lekarze,z4.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z4.txt,8502,b53d5297b575c08a
+02-lekarze,z4_lay.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z4_lay.txt,19845,7d9b9330303b8612
+02-lekarze,z5.pdf,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z5.pdf,9167,e5c0eb50b61b3cd4
+02-lekarze,z5.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z5.txt,2103,ae4d997667500692
+02-lekarze,z7.pdf,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z7.pdf,5072,96d8f0067c328d36
+02-lekarze,z7.txt,Zestawienia CRL (PDF i tekst),https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne,data/raw/web/crl/z7.txt,1742,44293cd774e42c28
+02-lekarze,nil-3xm.pdf,"Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)",https://nil.org.pl,data/raw/web/nil-3xm.pdf,821531,ac5e36df6b53b9cc
+02-lekarze,nil-3xm.txt,"Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)",https://nil.org.pl,data/raw/web/nil-3xm.txt,40686,10d44cf5b2d4826f
+02-lekarze,nil-cap-2025.pdf,"Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)",https://nil.org.pl,data/raw/web/nil-cap-2025.pdf,1479354,3081ac5cf4d20032
+02-lekarze,nil-cap-2025.txt,"Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)",https://nil.org.pl,data/raw/web/nil-cap-2025.txt,46231,15a656e84df3a681
+02-lekarze,nil-info.html,"Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)",https://nil.org.pl,data/raw/web/nil-info.html,38704,1d4a75d7680363e9
+02-lekarze,nil-stat.html,"Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)",https://nil.org.pl,data/raw/web/nil-stat.html,38292,d4764b14fd3a7522
+02-lekarze,gov-9296.pdf,gov.pl: petycja Fundacji «Można Lepiej!» z 15.06.2026,https://www.gov.pl,data/raw/web/gov-9296.pdf,305764,cc4fbb962f87eac7
+02-lekarze,aotmit_242952.jpg,AOTMiT: zrzuty tabel wynagrodzeń,https://www.aotm.gov.pl,data/raw/web/aotmit_242952.jpg,123939,879a4e2d4b4e118c
+02-lekarze,aotmit_242954.jpg,AOTMiT: zrzuty tabel wynagrodzeń,https://www.aotm.gov.pl,data/raw/web/aotmit_242954.jpg,136160,8e7192e547a5e64d
+02-lekarze,aotmit_242957.jpg,AOTMiT: zrzuty tabel wynagrodzeń,https://www.aotm.gov.pl,data/raw/web/aotmit_242957.jpg,98591,35657b9b1c49ada9
+02-lekarze,aotmit_242959.jpg,AOTMiT: zrzuty tabel wynagrodzeń,https://www.aotm.gov.pl,data/raw/web/aotmit_242959.jpg,109798,3f289f3d5d50aeae
+02-lekarze,mz_kadry_2025.SOURCE.md,"MZ, Mapy potrzeb zdrowotnych, Kadry medyczne 2025: lekarze na 100 tys. (spisane ręcznie z panelu)",https://basiw.mz.gov.pl/mapy-informacje/mapa-2022-2026/analizy/kadry-medyczne/kadry-medyczne/,data/dash/mz_kadry_2025.SOURCE.md,431,41ae5470e1efd848
+02-lekarze,mz_kadry_2025.csv,"MZ, Mapy potrzeb zdrowotnych, Kadry medyczne 2025: lekarze na 100 tys. (spisane ręcznie z panelu)",https://basiw.mz.gov.pl/mapy-informacje/mapa-2022-2026/analizy/kadry-medyczne/kadry-medyczne/,data/dash/mz_kadry_2025.csv,4692,b185584f11e8122c
+03-choroby,bdl-72305.json,GUS BDL: ludność (zmienna 72305),https://bdl.stat.gov.pl/api/v1/data/by-variable/72305,data/raw/bdl-72305.json,2294,8c8958b81fc609a3
+03-choroby,MANIFEST.json,"Adresy, daty i sha256 pobranych plików",dash/fetch.py,data/raw/dash/MANIFEST.json,943,626a4906ed0ee3e4
+05-mapa,SOURCE.txt,Granice województw,github.com/ppatrzyk/polska-geojson,data/geo/SOURCE.txt,136,ed086df8acd9dd4e
+05-mapa,woj-plane.json,Granice województw,github.com/ppatrzyk/polska-geojson,data/geo/woj-plane.json,65551,c397df6c041bddd4
+05-mapa,woj-small.json,Granice województw,github.com/ppatrzyk/polska-geojson,data/geo/woj-small.json,66022,7a5a686f88655ef9
+05-mapa,woj.geojson,Granice województw,github.com/ppatrzyk/polska-geojson,data/geo/woj.geojson,147486,242ef297b43d1b0c
+06-przetworzone,cancer.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/cancer.csv,9466,69080ecf3ee1dde6
+06-przetworzone,contracts.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/contracts.csv,60686,2a90e1d2d09c885c
+06-przetworzone,deaths.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/deaths.csv,46967,8f2a825efcc3173b
+06-przetworzone,doctors.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/doctors.csv,29760,5c0eb3910511526c
+06-przetworzone,jgp.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/jgp.csv,15885,10170cd7dd2f3a7f
+06-przetworzone,nfz_patients.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/nfz_patients.csv,514645,33a0672f32de1588
+06-przetworzone,nfz_staff.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/nfz_staff.csv,162,5355f9529228addb
+06-przetworzone,pop.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/pop.csv,10680,3eb5c70c800567a6
+06-przetworzone,wards.csv,Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/),dash/*.py,data/dash/wards.csv,61743,135efbc010560c6c
+06-przetworzone,contracts_meta.json,Kompletność pobrania umów NFZ,dash/nfz_contracts.py,data/dash/contracts_meta.json,288,131be5f5fc472876
+07-wyniki,dash.json,"Wyniki modelu (mc.json, runs.csv, nurses.json) i rozdziału 06·2 (dash.json)","model/run_mc.py, dash/build_json.py",results/dash.json,112996,718deced92588012
+07-wyniki,mc.json,"Wyniki modelu (mc.json, runs.csv, nurses.json) i rozdziału 06·2 (dash.json)","model/run_mc.py, dash/build_json.py",results/mc.json,59011,8f2a4f35a1a53d60
+07-wyniki,nurses.json,"Wyniki modelu (mc.json, runs.csv, nurses.json) i rozdziału 06·2 (dash.json)","model/run_mc.py, dash/build_json.py",results/nurses.json,431,9d7df1a7c3afc7ac
+07-wyniki,runs.csv,"Wyniki modelu (mc.json, runs.csv, nurses.json) i rozdziału 06·2 (dash.json)","model/run_mc.py, dash/build_json.py",results/runs.csv,2614870,e147eb41ff7a7140
+07-wyniki,runs_breakdown.json,"Wyniki modelu (mc.json, runs.csv, nurses.json) i rozdziału 06·2 (dash.json)","model/run_mc.py, dash/build_json.py",results/runs_breakdown.json,1169936,7ab180f6a9547378

@@ -1,0 +1,127 @@
+Naczelna Izba Lekarska w Warszawie                                                                                                                                   Strona 1 / 4
+
+                           Zestawienie liczbowe lekarzy i lekarzy dentystów wg dziedziny i stopnia specjalizacji
+                                      z uwzględnieniem podziału na lekarzy wykonujących i nie wykonujących zawodu
+
+                                                                                           Liczba specjalistów        Liczba specjalistów I st.               Razem
+           Dziedzina specjalizacji                             Rodzaj                     Wszyscy      Wyk. zawód       Wszyscy      Wyk. zawód      Wszyscy      Wyk. zawód
+Alergologia                                    Lekarska (Dwustopniowa,Moduło...               1 596          1 563               0             0         1 596          1 563
+Anestezjologia i intensywna terapia            Lekarska (Dwustopniowa,Moduło...               7 010          6 630          1 266         1 088          8 276          7 718
+Angiologia                                     Lekarska (Modułowa,Szczegłówa)                   313            307               0             0           313            307
+Audiologia i foniatria                         Lekarska (Dwustopniowa,Moduło...                 407            399               0             0           407            399
+Balneologia i medycyna fizykalna               Lekarska (Dwustopniowa,Moduło...                 705            648             15              6           720            654
+Chirurgia dziecięca                            Lekarska (Dwustopniowa,Moduło...                 965            901            285            252         1 250          1 153
+Chirurgia klatki piersiowej                    Lekarska (Dwustopniowa,Moduło...                 311            297               0             0           311            297
+Chirurgia naczyniowa                           Lekarska (Modułowa,Szczegłówa)                   720            702               0             0           720            702
+Chirurgia ogólna                               Lekarska (Dwustopniowa,Moduło...               6 925          6 604          2 490         2 274          9 415          8 878
+Chirurgia onkologiczna                         Lekarska (Dwustopniowa,Moduło...               1 137          1 117               0             0         1 137          1 117
+Chirurgia plastyczna                           Lekarska (Dwustopniowa,Moduło...                 326            315               0             0           326            315
+Choroby płuc                                   Lekarska (Dwustopniowa,Moduło...               2 945          2 723            208            163         3 153          2 886
+Choroby płuc dzieci                            Lekarska (Dwustopniowa,Moduło...                 182            164               0             0           182            164
+Choroby wewnętrzne                             Lekarska (Dwustopniowa,Moduło...             20 982         20 258         10 125          9 009         31 107         29 267
+Choroby zakaźne                                Lekarska (Dwustopniowa,Moduło...               1 129          1 028            122             99         1 251          1 127
+Dermatologia i wenerologia                     Lekarska (Dwustopniowa,Moduło...               2 298          2 199            674            528         2 972          2 727
+Diabetologia                                   Lekarska (Dwustopniowa,Moduło...               1 771          1 745               1             1         1 772          1 746
+Diagnostyka laboratoryjna                      Lekarska (Dwustopniowa,Moduło...                 177            108            149             90           326            198
+Endokrynologia                                 Lekarska (Dwustopniowa,Moduło...               1 888          1 861               0             0         1 888          1 861
+Endokrynologia ginekologiczna i rozr...        Lekarska (Modułowa)                              118            116               0             0           118            116
+Endokrynologia i diabetologia dziecię...       Lekarska (Modułowa)                              218            218               0             0           218            218
+Farmakologia kliniczna                         Lekarska (Dwustopniowa,Moduło...                 112             97               1             0           113              97
+Fizjologia kliniczna                           Lekarska (Dwustopniowa)                             1              1              1             1              2              2
+Gastroenterologia                              Lekarska (Dwustopniowa,Moduło...               1 305          1 281               0             0         1 305          1 281
+Gastroenterologia dziecięca                    Lekarska (Modułowa)                              152            152               0             0           152            152
+Genetyka kliniczna                             Lekarska (Modułowa,Podstawowa)                   170            165               0             0           170            165
+Geriatria                                      Lekarska (Dwustopniowa,Moduło...                 618            603               0             0           618            603
+Ginekologia onkologiczna                       Lekarska (Modułowa,Szczegłówa)                   409            407               0             0           409            407
+Hematologia                                    Lekarska (Dwustopniowa,Moduło...                 663            647               0             0           663            647
+Higiena i epidemiologia wojskowa               Lekarska (Wojskowa)                                 1              1              0             0              1              1
+Naczelna Izba Lekarska w Warszawie                                                                                                                                Strona 2 / 4
+
+                          Zestawienie liczbowe lekarzy i lekarzy dentystów wg dziedziny i stopnia specjalizacji
+                                      z uwzględnieniem podziału na lekarzy wykonujących i nie wykonujących zawodu
+
+                                                                                         Liczba specjalistów         Liczba specjalistów I st.             Razem
+          Dziedzina specjalizacji                             Rodzaj                    Wszyscy      Wyk. zawód       Wszyscy      Wyk. zawód      Wszyscy      Wyk. zawód
+Hipertensjologia                              Lekarska (Modułowa,Szczegłówa)                  392            384               0             0           392            384
+Immunologia kliniczna                         Lekarska (Modułowa,Szczegłówa)                  175            174               0             0           175            174
+Intensywna terapia                            Lekarska (Modułowa)                               42            42               0             0            42             42
+Kardiochirurgia                               Lekarska (Dwustopniowa,Moduło...                413            403               0             0           413            403
+Kardiologia                                   Lekarska (Dwustopniowa,Moduło...              5 784          5 700               0             0         5 784          5 700
+Kardiologia dziecięca                         Lekarska (Dwustopniowa,Moduło...                226            224               0             0           226            224
+Medycyna lotnicza                             Lekarska (Dwustopniowa,Moduło...                  64            61            191           181            255            242
+Medycyna lotnicza wojskowa                    Lekarska (Wojskowa)                               13            10             44             37            57             47
+Medycyna morska wojskowa                      Lekarska (Wojskowa)                                9              8              4             3            13             11
+Medycyna nuklearna                            Lekarska (Dwustopniowa,Moduło...                356            344             11             10           367            354
+Medycyna paliatywna                           Lekarska (Modułowa,Szczegłówa)                  688            682               0             0           688            682
+Medycyna pracy                                Lekarska (Dwustopniowa,Moduło...              1 933          1 747          1 384         1 106          3 317          2 853
+Medycyna ratunkowa                            Lekarska (Modułowa,Szczegłówa)                1 230          1 220               0             0         1 230          1 220
+Medycyna rodzinna                             Lekarska (Dwustopniowa,Moduło...             12 679         12 327            268           229         12 947        12 556
+Medycyna sądowa                               Lekarska (Dwustopniowa,Moduło...                163            156             49             44           212            200
+Medycyna sportowa (cywilna)                   Lekarska (Dwustopniowa,Moduło...                349            339               0             0           349            339
+Medycyna sportowa wojskowa                    Lekarska (Wojskowa)                                3              0              3             2              6             2
+Medycyna tropikalna                           Lekarska (Modułowa,Podstawow...                   60            59               0             0            60             59
+Medycyny morska i tropikalna                  Lekarska (Dwustopniowa,Moduło...                126            109               4             4           130            113
+Mikrobiologia lekarska                        Lekarska (Dwustopniowa,Moduło...                  99            85             40             23           139            108
+Nefrologia                                    Lekarska (Dwustopniowa,Moduło...              1 509          1 486               0             0         1 509          1 486
+Nefrologia dziecięca                          Lekarska (Modułowa)                             147            146               0             0           147            146
+Neonatologia                                  Lekarska (Dwustopniowa,Moduło...              1 907          1 808               1             1         1 908          1 809
+Neurochirurgia                                Lekarska (Dwustopniowa,Moduło...                674            663             32             31           706            694
+Neurologia                                    Lekarska (Dwustopniowa,Moduło...              4 138          3 987            825           704          4 963          4 691
+Neurologia dziecięca                          Lekarska (Dwustopniowa,Moduło...                558            536               0             0           558            536
+Neuropatologia                                Lekarska (Dwustopniowa,Moduło...                  33            33               0             0            33             33
+Ochrona radiologiczna wojskowa                Lekarska (Wojskowa)                                0              0              1             0              1             0
+Okulistyka                                    Lekarska (Dwustopniowa,Moduło...              4 470          4 236          1 016           853          5 486          5 089
+Onkologia i hematologia dziecięca             Lekarska (Modułowa,Szczegłówa)                  274            271               0             0           274            271
+Naczelna Izba Lekarska w Warszawie                                                                                                                                   Strona 3 / 4
+
+                           Zestawienie liczbowe lekarzy i lekarzy dentystów wg dziedziny i stopnia specjalizacji
+                                      z uwzględnieniem podziału na lekarzy wykonujących i nie wykonujących zawodu
+
+                                                                                           Liczba specjalistów        Liczba specjalistów I st.               Razem
+           Dziedzina specjalizacji                             Rodzaj                     Wszyscy      Wyk. zawód      Wszyscy       Wyk. zawód      Wszyscy      Wyk. zawód
+Onkologia kliniczna                            Lekarska (Dwustopniowa,Moduło...               1 298          1 283               0             0         1 298          1 283
+Ortopedia i traumatologia narządu ru...        Lekarska (Dwustopniowa,Moduło...               4 515          4 413            454            409         4 969          4 822
+Otorynolaryngologia                            Lekarska (Dwustopniowa,Moduło...               2 529          2 394          1 169         1 027          3 698          3 421
+Otorynolaryngologia dziecięca                  Lekarska (Dwustopniowa,Moduło...                 248            237               0             0           248            237
+Patomorfologia                                 Lekarska (Dwustopniowa,Moduło...                 717            681            180            158           897            839
+Pediatria                                      Lekarska (Dwustopniowa,Moduło...               9 575          8 857          7 714         6 752         17 289         15 609
+Pediatria metaboliczna                         Lekarska (Modułowa)                               39             39               0             0             39             39
+Perinatologia                                  Lekarska (Modułowa)                              159            159               0             0           159            159
+Położnictwo i ginekologia                      Lekarska (Dwustopniowa,Moduło...               7 392          7 048          1 273         1 076          8 665          8 124
+Psychiatria                                    Lekarska (Dwustopniowa,Moduło...               4 678          4 545            532            444         5 210          4 989
+Psychiatria dzieci i młodzieży                 Lekarska (Dwustopniowa,Moduło...                 621            602             39             35           660            637
+Radiologia i diagnostyka obrazowa              Lekarska (Dwustopniowa,Moduło...               4 525          4 366            550            461         5 075          4 827
+Radioterapia onkologiczna                      Lekarska (Dwustopniowa,Moduło...                 775            742            153            146           928            888
+Rehabilitacja medyczna                         Lekarska (Dwustopniowa,Moduło...               2 043          1 946            186            143         2 229          2 089
+Reumatologia                                   Lekarska (Dwustopniowa,Moduło...               2 022          1 882               0             0         2 022          1 882
+Seksuologia                                    Lekarska (Dwustopniowa,Moduło...                 239            234               0             0           239            234
+Toksykologia kliniczna                         Lekarska (Dwustopniowa,Moduło...                 110            108               2             2           112            110
+Toksykologia wojskowa                          Lekarska (Wojskowa)                                 0             0               0             0              0              0
+Transfuzjologia kliniczna                      Lekarska (Dwustopniowa,Moduło...                 220            195             31             28           251            223
+Transplantologia kliniczna                     Lekarska (Modułowa,Szczegłówa)                   621            613               0             0           621            613
+Urologia                                       Lekarska (Dwustopniowa,Moduło...               1 626          1 577               0             0         1 626          1 577
+Urologia dziecięca                             Lekarska (Modułowa,Szczegłówa)                    86             86               0             0             86             86
+Zdrowie publiczne wojskowe                     Lekarska (Wojskowa)                                 0             0               0             0              0              0
+Chirurgia stomatologiczna                      Dentystyczna (Dwustopniowa,Mo...               1 305          1 201            964            852         2 269          2 053
+Ortodoncja                                     Dentystyczna (Dwustopniowa,Mo...               1 596          1 486               0             0         1 596          1 486
+Periodontologia                                Dentystyczna (Dwustopniowa,Mo...                 667            640               0             0           667            640
+Protetyka stomatologiczna                      Dentystyczna (Dwustopniowa,Mo...               1 918          1 711               0             0         1 918          1 711
+Stomatologia dziecięca                         Dentystyczna (Dwustopniowa,Mo...                 883            724            315            148         1 198            872
+Stomatologia zachowawcza z endod...            Dentystyczna (Dwustopniowa,Mo...               2 267          1 782        10 580          9 026         12 847         10 808
+Chirurgia szczękowo-twarzowa                   Lek. i Dent. (Dwustopniowa,Mod...                518            489               0             0           518            489
+Naczelna Izba Lekarska w Warszawie                                                                                                                                          Strona 4 / 4
+
+                            Zestawienie liczbowe lekarzy i lekarzy dentystów wg dziedziny i stopnia specjalizacji
+                                        z uwzględnieniem podziału na lekarzy wykonujących i nie wykonujących zawodu
+
+                                                                                               Liczba specjalistów          Liczba specjalistów I st.                Razem
+           Dziedzina specjalizacji                                Rodzaj                      Wszyscy       Wyk. zawód       Wszyscy       Wyk. zawód       Wszyscy       Wyk. zawód
+Epidemiologia                                    Lek. i Dent. (Dwustopniowa,Mod...                  236             201                9              2            245            203
+Higiena                                          Lek. i Dent. (Dwustopniowa)                          59             43             175            129             234            172
+Pedagogika medyczna                              Lek. i Dent. (Dwustopniowa)                           1               0               0              0               1              0
+Zdrowie publiczne                                Lek. i Dent. (Dwustopniowa,Mod...                1 200           1 006             651            509           1 851          1 515
+                                                                                               148 756         141 787          44 187          38 086       192 943        179 873
+Nr wersji zestawienia: 1.1.
+Wyjaśnienie używanych pojęć i skrótów w pliku: Legenda.pdf
+
+System FINN - Koniec wydruku.    Sporządził: Marcin Kędzierski   2026-12-01    09:38

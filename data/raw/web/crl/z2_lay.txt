@@ -1,0 +1,29 @@
+Naczelna Izba Lekarska w WarszawieStrona 1 / 1
+
+  Zestawienie liczbowe lekarzy i lekarzy dentystów wg województwa miejsca zameldowania i tytułu zawodowego
+                                 z uwzględnieniem podziału na lekarzy wykonujących i nie wykonujących zawodu
+
+                                                    Liczba wszystkich aktualnych członków izby            Liczba lekarzy i lek. dentystów wykonujących zawód
+        Województwo (kod TERYT)                   Lekarze       Dentyści     Podw. PWZ       RAZEM          Lekarze        Dentyści     Podw. PWZ       RAZEM
+DOLNOŚLĄSKIE (02)                                   14 742          4 180             39        18 961        13 974          3 848             32         17 854
+KUJAWSKO-POMORSKIE (04)                              7 783          1 645             17         9 445          7 543         1 545             12          9 100
+LUBELSKIE (06)                                      10 096          2 572             19        12 687          9 793         2 441             16         12 250
+LUBUSKIE (08)                                        3 173            993              4         4 170          3 042            923              4         3 969
+ŁÓDZKIE (10)                                        13 570          3 555             57        17 182        12 978          3 320             40         16 338
+MAŁOPOLSKIE (12)                                    16 457          4 395             39        20 891        15 875          4 156             37         20 068
+MAZOWIECKIE (14)                                    32 069          8 470           160         40 699        30 104          7 844            109         38 057
+OPOLSKIE (16)                                        3 076            814              8         3 898          2 957            757              8         3 722
+PODKARPACKIE (18)                                    7 533          2 129              9         9 671          7 238         1 929               7         9 174
+PODLASKIE (20)                                       6 374          1 670             27         8 071          6 261         1 650             27          7 938
+POMORSKIE (22)                                      12 024          3 367             17        15 408        10 831          2 830               9        13 670
+ŚLĄSKIE (24)                                        20 880          5 068           110         26 058        19 680          4 542             87         24 309
+ŚWIĘTOKRZYSKIE (26)                                  4 723          1 245              9         5 977          4 682         1 216               9         5 907
+WARMIŃSKO-MAZURSKIE (28)                             4 542          1 178              7         5 727          4 251         1 028               7         5 286
+WIELKOPOLSKIE (30)                                  13 990          3 966             67        18 023        13 146          3 512             51         16 709
+ZACHODNIOPOMORSKIE (32)                              7 176          2 286             14         9 476          6 736         2 023             10          8 769
+[brak inf. lub nieznany kod] (?)                       656            189              2           847            539            159              2           700
+                                                  178 864         47 722            605      227 191         169 630         43 723            467      213 820
+Nr wersji zestawienia: 1.0.
+Wyjaśnienie używanych pojęć i skrótów w pliku: Legenda.pdf
+
+System FINN - Koniec wydruku.    Sporządził: Marcin Kędzierski   2026-12-01    09:32

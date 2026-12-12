@@ -1,0 +1,1 @@
+Source: github.com/ppatrzyk/polska-geojson (wojewodztwa-min.geojson), downloaded 2026-12-12, simplified (tol 0.025°) to woj-small.json
