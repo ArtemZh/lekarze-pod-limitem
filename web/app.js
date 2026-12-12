@@ -147,7 +147,33 @@ const SP = M.spec.filter(s => s.n > 300);
   SP.slice().sort((a,b)=>b.n-a.n).forEach(s => {
     svg.append("circle").attr("cx", x(s.exposed.p50)).attr("cy", y(s.priv)).attr("r", r(s.n)).attr("fill", s.shortage ? cssv("--s2") : cssv("--s1")).attr("fill-opacity", .78).attr("stroke", cssv("--surface")).attr("stroke-width", 2)
       .on("mousemove", e => showTip(e, `<b>${s.name}</b><br>${"lekarzy"}: ${k(s.n)}<br>${"objętych"}: ${pct(s.exposed.p50,0)} (${pct(s.exposed.p5,0)}–${pct(s.exposed.p95,0)})<br>${"przez godziny"}: ${pct(s.hours,0)} · ${"przez pieniądze"}: ${pct(s.pay,0)}<br>${"utrata godzin 2028"}: ${pct(s.loss.p50)}`)).on("mouseleave", hideTip);
-    if (top.has(s.name) && w > 420) { const right = x(s.exposed.p50) > w*.7; svg.append("text").attr("x", x(s.exposed.p50) + (right ? -1 : 1)*(r(s.n)+4)).attr("y", y(s.priv)+4).attr("text-anchor", right ? "end" : "start").attr("font-size", 11).attr("fill", cssv("--ink")).text(s.name.split(" ")[0]); }
+  });
+  // labels for every bubble: greedy placement around the bubble, leader line when pushed away, never over another bubble or label
+  const LB = [], CIR = SP.map(s => ({x: x(s.exposed.p50), y: y(s.priv), r: r(s.n)}));
+  const hitC = (b, c) => { const nx = Math.max(b.x0, Math.min(c.x, b.x1)), ny = Math.max(b.y0, Math.min(c.y, b.y1)); return (nx - c.x) ** 2 + (ny - c.y) ** 2 < (c.r + 1) ** 2; };
+  const hitB = (a, b) => a.x0 < b.x1 + 2 && b.x0 < a.x1 + 2 && a.y0 < b.y1 + 1 && b.y0 < a.y1 + 1;
+  const fs = w < 500 ? 10.5 : 11;
+  SP.slice().sort((a, b) => b.n - a.n).forEach(s => {
+    const c = {x: x(s.exposed.p50), y: y(s.priv), r: r(s.n)}, lw = tw(s.name, fs), lh = 13;
+    let best = null;
+    for (const d of [4, 14, 26, 40, 56, 74]) {
+      for (const a of [0, 180, -30, 30, 210, 150, -90, 90, -60, 60, 240, 120]) {
+        const t = a * Math.PI / 180, ax = c.x + Math.cos(t) * (c.r + d), ay = c.y - Math.sin(t) * (c.r + d);
+        const cx = Math.cos(t) > .3 ? ax + lw / 2 : Math.cos(t) < -.3 ? ax - lw / 2 : ax, cy = Math.sin(t) > .3 ? ay - lh / 2 : Math.sin(t) < -.3 ? ay + lh / 2 : ay;
+        const b = {x0: cx - lw / 2, x1: cx + lw / 2, y0: cy - lh / 2, y1: cy + lh / 2};
+        if (b.x0 < m.l + 2 || b.x1 > w - 2 || b.y0 < m.t + 14 || b.y1 > h - m.b - 2) continue;
+        if (CIR.some(o => hitC(b, o)) || LB.some(o => hitB(b, o))) continue;
+        best = {b, d, ax, ay}; break;
+      }
+      if (best) break;
+    }
+    if (!best) return;
+    LB.push(best.b);
+    const cx = (best.b.x0 + best.b.x1) / 2, cy = (best.b.y0 + best.b.y1) / 2;
+    if (best.d > 4) { const t = Math.atan2(cy - c.y, cx - c.x); svg.append("line").attr("x1", c.x + Math.cos(t) * (c.r + 1)).attr("y1", c.y + Math.sin(t) * (c.r + 1))
+      .attr("x2", Math.max(best.b.x0, Math.min(c.x, best.b.x1))).attr("y2", Math.max(best.b.y0, Math.min(c.y, best.b.y1))).attr("stroke", cssv("--ink3")).attr("stroke-width", .8).attr("pointer-events", "none"); }
+    svg.append("text").attr("x", cx).attr("y", cy + 4).attr("text-anchor", "middle").attr("font-size", fs).attr("fill", cssv("--ink")).attr("pointer-events", "none")
+      .attr("font-weight", top.has(s.name) ? 600 : 400).text(s.name);
   });
   const lg = svg.append("g").attr("transform", `translate(${m.l+8},${h-m.b-36})`);
   [["specjalności deficytowe", cssv("--s2")], ["inne", cssv("--s1")]].forEach(([t,c],i) => { lg.append("circle").attr("cx",5).attr("cy",i*16).attr("r",5).attr("fill",c); lg.append("text").attr("x",14).attr("y",i*16+4).attr("font-size",11).text(t); });
