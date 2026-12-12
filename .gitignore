@@ -8,3 +8,6 @@ data/raw/dash/*
 datasets/*
 !datasets/README.md
 !datasets/INDEX.csv
+_work/
+datasets.zip
+data/raw/web/
