@@ -93,11 +93,6 @@ DD["fact"] = fact
 # sanity: breakdown rows follow runs.csv rows (same seed order) — national loss ≈ weighted specialty loss
 assert len(DD["bd"]["spec"]) == len(runs)
 
-def _pl(o):  # keep only the Polish variant of {uk, en, pl} labels
-    if isinstance(o, dict):
-        return {"pl": o["pl"]} if set(o) == {"uk", "en", "pl"} else {k_: _pl(v) for k_, v in o.items()}
-    return [_pl(v) for v in o] if isinstance(o, list) else o
-DD = _pl(DD)
 data_js = "/* Limity dla medyków, dashboard data: 2000 model runs, frozen %s */\nwindow.DD = %s;\n" % (
     mc["meta"]["date"], json.dumps(DD, ensure_ascii=False, separators=(",", ":")))
 app = (ROOT / "web/dash-app.js").read_text()
@@ -107,22 +102,24 @@ mlcss = (ROOT / "web/ml.css").read_text()
 D3 = '<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
-TITLE = '<title>Limity dla medyków · dashboard</title>'
-PICK = "window.PMP_LANG='pl';"
+TITLE = '<title data-uk="Ліміти для медиків · дашборд" data-en="Limits for medics · dashboard" data-pl="Limity dla medyków · dashboard">Limity dla medyków · dashboard</title>'
+PICK = ("(function(){var L=['uk','en','pl'],q=new URLSearchParams(location.search).get('lang'),s=null,pk=false;"
+        "try{s=localStorage.getItem('pmp-lang');pk=sessionStorage.getItem('pmp-lang-picked')==='1'}catch(e){}"
+        "var l=L.indexOf(q)>=0?q:(pk&&L.indexOf(s)>=0?s:'pl');window.PMP_LANG=l;document.documentElement.lang=l;})();")
 
 
 def page(head, data_tag, lang_tag, app_tag, article_href):
     return f"""<!doctype html>
-<html lang="pl">
+<html lang="pl" data-langs="uk en pl" data-lang-default="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {TITLE}
-<meta name="claude:search" content="Interactive dashboard for a Monte Carlo microsimulation of Poland's 2026 law capping medics' hours and pay: filter 2,000 model runs by behaviour, legal reading and key assumptions; see lost NFZ hours, affected doctors, waiting times, money, specialties and voivodeships, with sensitivity analysis. In Polish.">
+<meta name="claude:search" content="Interactive dashboard for a Monte Carlo microsimulation of Poland's 2026 law capping medics' hours and pay: filter 2,000 model runs by behaviour, legal reading and key assumptions; see lost NFZ hours, affected doctors, waiting times, money, specialties and voivodeships, with sensitivity analysis. In Polish, Ukrainian and English.">
 {FONTS}
 {head}
 </head>
-<body>
+<body data-lang-reload>
 <div id="dashRoot" data-article="{article_href}"></div>
 <div class="ml-tip" id="mlTip"></div>
 {D3}
@@ -138,7 +135,7 @@ def page(head, data_tag, lang_tag, app_tag, article_href):
 # single self-contained file
 allcss = "\n".join((ASSETS / f).read_text() for f in ("tokens.css", "style.css")) + "\n" + mlcss + "\n" + css
 solo = page(f"<style>\n{allcss}\nhtml,body{{background:#fff;color-scheme:light}}\n</style>", f"<script>{data_js}</script>",
-            "", f"<script>{app}</script>", "index.html")
+            f"<script>{(ASSETS / 'lang.js').read_text()}</script>", f"<script>{app}</script>", "index.html")
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/dashboard.html").write_text(solo)
 print("ok", len(data_js) // 1024, "KB data,", len(solo) // 1024, "KB standalone")

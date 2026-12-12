@@ -1,4 +1,4 @@
-"""Assemble the article: results JSON + registry + sources → docs/index.html (one self-contained file)."""
+"""Assemble the article: results JSON + registry + sources → docs/index.html (one self-contained file, UK / EN / PL, Polish by default)."""
 import base64, json, sys, warnings
 from pathlib import Path
 import numpy as np
@@ -192,29 +192,44 @@ DL = dict(shared=shared, **{l: texts(l) for l in LANGS})
 for l in LANGS:
     leftover = [x["t"] for x in DL[l]["sources"] if l != "uk" and any("Ѐ" <= ch <= "ӿ" for ch in x["t"])]
     assert not leftover, (l, leftover)
-DL = dict(shared=shared, pl=DL["pl"])  # the page is Polish only
 
 ASSETS = Path(__file__).resolve().parent / "assets"
-V = "20261212p"
-bodies = {"pl": (ROOT / "web/body.pl.html").read_text()}
+bodies = {"uk": (ROOT / "web/body.html").read_text(), "en": (ROOT / "web/body.en.html").read_text(), "pl": (ROOT / "web/body.pl.html").read_text()}
 app = (ROOT / "web/app.js").read_text()
 css = (ROOT / "web/ml.css").read_text()
-PICK = "window.PMP_LANG='pl';window.D=Object.assign({},DL.shared,DL.pl);D.law=Object.assign({},DL.shared.law,{timeline:DL.pl.timeline});"
+# labels inside the shared model data are Ukrainian; en/pl get them swapped at load time (one copy of the data)
+def tmap(l):
+    m = dict(I.SPEC[l])
+    m.update({P.PRIORS[k][3]: I.PRIOR[l][k] for k in P.PRIORS if k in I.PRIOR[l]})
+    m.update({P.BEHAVIOUR_MODELS[k]["label"]: I.BEH[l][k] for k in I.BEH[l]})
+    m.update({P.POPULATIONS[k]["label"]: I.POP[l][k] for k in I.POP[l]})
+    m.update({mc["validation"]["persons_over_100k"]["ref"]: dict(
+                  pl="AOTMiT (szacunek prezesa agencji): 2,8–5,6 tys.; NIL: 200–250", en="AOTMiT (agency head's estimate): 2.8–5.6k; NIL: 200–250")[l],
+              mc["validation"]["survey_intent"]["ref"]: dict(
+                  pl="NIL CAP 11.2025, n=631: skrócić godziny 45%, do prywatnego 38%, odejść z publicznego 22%",
+                  en="NIL CAP 11.2025, n=631: cut hours 45%, move to private 38%, leave the public sector 22%")[l],
+              nurses["note"]: dict(
+                  pl="Szacunek tylko limitu godzin; stawka pielęgniarki (~50–90 zł/godz.) nie osiąga 1/20 płacy minimalnej, a miesięczny pułap 79 200 zł jest nieosiągalny.",
+                  en="Estimate of the hours cap only; a nurse's rate (~50–90 zł/h) does not reach 1/20 of the minimum wage, and the 79,200 zł monthly cap is out of reach.")[l]})
+    return dict(sorted(m.items(), key=lambda kv: -len(kv[0])))
+TMAP = {l: tmap(l) for l in ("en", "pl")}
+import re as _re
+_sh = json.dumps(shared, ensure_ascii=False, default=float)
+for l, m in TMAP.items():
+    t = _sh
+    for a_, b_ in m.items(): t = t.replace(json.dumps(a_, ensure_ascii=False)[1:-1], json.dumps(b_, ensure_ascii=False)[1:-1])
+    left = sorted(set(_re.findall(r"[А-Яа-яІіЇїЄєҐґ][^\"]{0,40}", t)))
+    assert not left, (l, left[:8])
+PICK = ("(function(){var L=['uk','en','pl'],q=new URLSearchParams(location.search).get('lang'),s=null,pk=false;"
+        "try{s=localStorage.getItem('pmp-lang');pk=sessionStorage.getItem('pmp-lang-picked')==='1'}catch(e){}"
+        "var l=L.indexOf(q)>=0?q:(pk&&L.indexOf(s)>=0?s:'pl');window.PMP_LANG=l;"
+        "var M=DL.tmap[l];if(M){var K=Object.keys(M);var f=function(v){if(typeof v==='string'){for(var i=0;i<K.length;i++)if(v.indexOf(K[i])>=0)v=v.split(K[i]).join(M[K[i]]);return v}"
+        "if(Array.isArray(v)){for(var j=0;j<v.length;j++)v[j]=f(v[j]);return v}if(v&&typeof v==='object'){for(var k in v)v[k]=f(v[k]);return v}return v};f(DL.shared);}"
+        "window.D=Object.assign({},DL.shared,DL[l]);D.law=Object.assign({},DL.shared.law,{timeline:DL[l].timeline});"
+        "if(l!=='pl'){var t=document.getElementById('ml-'+l);if(t)document.getElementById('mlPage').innerHTML=t.innerHTML;}"
+        "document.documentElement.lang=l;})();")
+DL["tmap"] = TMAP
 data_js = "window.DL = " + json.dumps(DL, ensure_ascii=False, default=float) + ";\n"
-# Polish only: replace the Ukrainian labels that remain inside the shared model data
-PLMAP = dict(I.SPEC["pl"])
-PLMAP.update({P.PRIORS[k][3]: I.PRIOR["pl"][k] for k in P.PRIORS if k in I.PRIOR["pl"]})
-PLMAP.update({P.BEHAVIOUR_MODELS[k]["label"]: I.BEH["pl"][k] for k in I.BEH["pl"]})
-PLMAP.update({P.POPULATIONS[k]["label"]: I.POP["pl"][k] for k in I.POP["pl"]})
-PLMAP.update({
-    mc["validation"]["persons_over_100k"]["ref"]: "AOTMiT (szacunek prezesa agencji): 2,8–5,6 tys.; NIL: 200–250",
-    mc["validation"]["survey_intent"]["ref"]: "NIL CAP 11.2025, n=631: skrócić godziny 45%, do prywatnego 38%, odejść z publicznego 22%",
-    nurses["note"]: "Szacunek tylko limitu godzin; stawka pielęgniarki (~50–90 zł/godz.) nie osiąga 1/20 płacy minimalnej, a miesięczny pułap 79 200 zł jest nieosiągalny.",
-})
-for k_ in sorted(PLMAP, key=len, reverse=True):
-    data_js = data_js.replace(json.dumps(k_, ensure_ascii=False)[1:-1], json.dumps(PLMAP[k_], ensure_ascii=False)[1:-1])
-_left = sorted(set(__import__("re").findall(r"[А-Яа-яІіЇїЄєҐґ][^\"]{0,40}", data_js)))
-assert not _left, _left[:10]
 IDS = ["s0","why","s1","s2","s3","s4","s5","s6","pat","dash","s7","s8","s9","s10","disc","calc","reg","src"]
 def top(l):
     c = I.CHROME[l]
@@ -226,21 +241,21 @@ def body(l, hero, ins):
         .replace("<!--IMG2-->", f'<img class="ml-img" src="{ins}" alt="{c["ins_alt"]}" loading="lazy">')
 D3 = '<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>'
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
-TITLE = '<title>Limity dla medyków · wersja robocza</title>'
+TITLE = '<title data-uk="Ліміти для медиків · чернетка" data-en="Limits for medics · draft" data-pl="Limity dla medyków · wersja robocza">Limity dla medyków · wersja robocza</title>'
 
 def page_html(hero, ins, head_extra, data_tag, lang_tag, app_tag):
-    tpl = ""
+    tpl = "".join(f'<template id="ml-{l}">{body(l, hero, ins)}</template>\n' for l in ("uk", "en"))
     return f"""<!doctype html>
-<html lang="pl">
+<html lang="pl" data-langs="uk en pl" data-lang-default="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {TITLE}
-<meta name="claude:search" content="Interactive research article on Poland's 2026 law capping medics' working hours and pay. A Monte Carlo microsimulation of 141,000 synthetic doctors shows who is affected, how many NFZ hours may be lost by specialty and region, with charts, a forecast table and a personal calculator. Text in Polish.">
+<meta name="claude:search" content="Interactive research article on Poland's 2026 law capping medics' working hours and pay. A Monte Carlo microsimulation of 141,000 synthetic doctors shows who is affected, how many NFZ hours may be lost by specialty and region, with charts, a forecast table and a personal calculator. Switchable Ukrainian, English and Polish text.">
 {FONTS}
 {head_extra}
 </head>
-<body>
+<body data-lang-reload>
 <div class="page" id="mlPage">
 {body("pl", hero, ins)}
 </div>
@@ -254,14 +269,15 @@ def page_html(hero, ins, head_extra, data_tag, lang_tag, app_tag):
 </html>
 """
 
-# single self-contained file (repo / artifact)
+# 2) standalone single file (repo / artifact)
 def emb(name):
     return "data:image/jpeg;base64," + base64.b64encode((ROOT / "web/img" / name).read_bytes()).decode()
 allcss = "\n".join((ASSETS / f).read_text() for f in ("tokens.css", "style.css", "threebody.css")) + "\n" + css
+langjs = (ASSETS / "lang.js").read_text()
 IMGS = "<script>(function(){var I={'ML-HERO':'%s','ML-INS':'%s'};document.querySelectorAll('img').forEach(function(m){var k=m.getAttribute('src');if(I[k])m.src=I[k];});})();</script>" % (emb("hero.jpg"), emb("insert.jpg"))
 solo = page_html("ML-HERO", "ML-INS",
                  f"<style>\n{allcss}\nhtml,body{{background:#fff;color-scheme:light}}\n.page{{margin-left:0}}\n#dash-csv{{display:none}}\n</style>",
-                 f"<script>{data_js}</script>", "", IMGS + f"\n<script>{app}</script>")
+                 f"<script>{data_js}</script>", f"<script>{langjs}</script>", IMGS + f"\n<script>{app}</script>")
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs/index.html").write_text(solo)
 print("ok", len(solo) // 1024, "KB docs/index.html")

@@ -9,6 +9,8 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 
 Stan danych: 30.11–12.12.2026. Wersja robocza.
 
+Języki stron: polski (domyślnie), ukraiński i angielski — przełącznik UK / EN / PL w nagłówku albo `?lang=uk|en|pl` w adresie. PDF jest po polsku.
+
 ## Wyniki w skrócie
 
 Mediana i przedział 5–95% z 2000 przebiegów Monte Carlo (po 15 000 syntetycznych lekarzy):
@@ -64,4 +66,4 @@ Pełna lista z linkami jest na końcu artykułu i w `datasets/README.md`. Najwa�
 
 Dane źródłowe należą do ich wydawców. Teksty prasowe nie są tu kopiowane — tylko linkowane.
 
-Uwaga: w kodzie Pythona zostały ukraińskie etykiety — to klucze warstwy tłumaczeń (polskie wersje są w `web/i18n_data.py`). Na stronach i w danych w `datasets/` wszystko jest po polsku.
+Uwaga: w kodzie Pythona zostały ukraińskie etykiety — to klucze warstwy tłumaczeń (wersje polskie i angielskie są w `web/i18n_data.py`, teksty artykułu w `web/body.pl.html`, `web/body.html`, `web/body.en.html`). Dane w `datasets/` są po polsku.
