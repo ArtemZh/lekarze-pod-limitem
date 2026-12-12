@@ -1,0 +1,205 @@
+{
+ "date": "2026-12-12",
+ "source": "RPWDL 2.0, individual physician practices, active ledgers, export 2026-12-12; CRL zestawienie nr 4 (30.11.2026)",
+ "scale_k": 2.2418,
+ "specialties": {
+  "Анестезіологія та інтенсивна терапія": {
+   "crl_total": 7760,
+   "office": 449,
+   "inside_only_codes": 4288,
+   "office_share": 0.057860824742268044,
+   "prior": 0.3,
+   "priv": 0.13,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Внутрішні хвороби": {
+   "crl_total": 29958,
+   "office": 6141,
+   "inside_only_codes": 11504,
+   "office_share": 0.20498698177448427,
+   "prior": 0.35,
+   "priv": 0.46,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Кардіологія": {
+   "crl_total": 5924,
+   "office": 1501,
+   "inside_only_codes": 2987,
+   "office_share": 0.25337609723160026,
+   "prior": 0.55,
+   "priv": 0.568,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Хірургія загальна й онкологічна": {
+   "crl_total": 12462,
+   "office": 2425,
+   "inside_only_codes": 4906,
+   "office_share": 0.19459155833734554,
+   "prior": 0.4,
+   "priv": 0.436,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Ортопедія і травматологія": {
+   "crl_total": 4822,
+   "office": 828,
+   "inside_only_codes": 2085,
+   "office_share": 0.17171298216507674,
+   "prior": 0.65,
+   "priv": 0.385,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Акушерство і гінекологія": {
+   "crl_total": 8806,
+   "office": 3611,
+   "inside_only_codes": 3425,
+   "office_share": 0.4100613218260277,
+   "prior": 0.7,
+   "priv": 0.919,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Педіатрія": {
+   "crl_total": 15609,
+   "office": 2908,
+   "inside_only_codes": 5833,
+   "office_share": 0.1863027740406176,
+   "prior": 0.45,
+   "priv": 0.418,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Неонатологія": {
+   "crl_total": 1809,
+   "office": 213,
+   "inside_only_codes": 828,
+   "office_share": 0.11774461028192372,
+   "prior": 0.1,
+   "priv": 0.264,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Сімейна медицина": {
+   "crl_total": 12556,
+   "office": 1620,
+   "inside_only_codes": 4097,
+   "office_share": 0.12902198152277797,
+   "prior": 0.35,
+   "priv": 0.289,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Невідкладна медицина": {
+   "crl_total": 1220,
+   "office": 85,
+   "inside_only_codes": 620,
+   "office_share": 0.06967213114754098,
+   "prior": 0.1,
+   "priv": 0.156,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Радіологія і ядерна медицина": {
+   "crl_total": 5181,
+   "office": 376,
+   "inside_only_codes": 2390,
+   "office_share": 0.07257286238177958,
+   "prior": 0.6,
+   "priv": 0.6,
+   "source": "prior (E)"
+  },
+  "Офтальмологія": {
+   "crl_total": 5089,
+   "office": 1913,
+   "inside_only_codes": 2373,
+   "office_share": 0.37590882295146394,
+   "prior": 0.85,
+   "priv": 0.843,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Психіатрія": {
+   "crl_total": 5626,
+   "office": 2012,
+   "inside_only_codes": 2353,
+   "office_share": 0.3576253110558123,
+   "prior": 0.65,
+   "priv": 0.802,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Неврологія": {
+   "crl_total": 5227,
+   "office": 1576,
+   "inside_only_codes": 2426,
+   "office_share": 0.3015113832026019,
+   "prior": 0.5,
+   "priv": 0.676,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Онкологія і гематологія": {
+   "crl_total": 3089,
+   "office": 313,
+   "inside_only_codes": 1295,
+   "office_share": 0.10132729038523794,
+   "prior": 0.25,
+   "priv": 0.227,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Отоларингологія": {
+   "crl_total": 4057,
+   "office": 531,
+   "inside_only_codes": 1075,
+   "office_share": 0.13088489031303918,
+   "prior": 0.7,
+   "priv": 0.293,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Дерматологія": {
+   "crl_total": 2727,
+   "office": 1094,
+   "inside_only_codes": 1206,
+   "office_share": 0.40117345067840116,
+   "prior": 0.9,
+   "priv": 0.899,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Урологія": {
+   "crl_total": 1663,
+   "office": 602,
+   "inside_only_codes": 862,
+   "office_share": 0.3619963920625376,
+   "prior": 0.6,
+   "priv": 0.812,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Високоспеціалізована хірургія": {
+   "crl_total": 1710,
+   "office": 267,
+   "inside_only_codes": 807,
+   "office_share": 0.156140350877193,
+   "prior": 0.3,
+   "priv": 0.35,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Патоморфологія й лабораторія": {
+   "crl_total": 1178,
+   "office": 132,
+   "inside_only_codes": 424,
+   "office_share": 0.11205432937181664,
+   "prior": 0.4,
+   "priv": 0.4,
+   "source": "prior (E)"
+  },
+  "Геріатрія": {
+   "crl_total": 603,
+   "office": 81,
+   "inside_only_codes": 225,
+   "office_share": 0.13432835820895522,
+   "prior": 0.3,
+   "priv": 0.301,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  },
+  "Інші консервативні": {
+   "crl_total": 22785,
+   "office": 4376,
+   "inside_only_codes": 8251,
+   "office_share": 0.19205617730963354,
+   "prior": 0.55,
+   "priv": 0.431,
+   "source": "RPWDL (B), level scaled to prior mean (E)"
+  }
+ }
+}

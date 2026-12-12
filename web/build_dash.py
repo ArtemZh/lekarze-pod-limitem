@@ -90,6 +90,13 @@ for p in dj["pairs"]:
     fact[spec_names.index(p["spec"])] = dict(lvl=p["level"], kids=p["children"], pat=pat, weak=bool(p["weak"]),
         r=[[round(rows[v]["docs"]), round(rows[v]["patients"]) if pat else None, vpop[v][1] if p["children"] else vpop[v][0]] for v in vnames])
 DD["fact"] = fact
+# private chains: change in operating profit 2028 per run (model/private_market.py, same run order)
+pmk = json.load(open(ROOT / "results/private_market.json"))
+assert len(pmk["runs_2028_market"]) == len(runs)
+DD["o"]["pm_market"] = sig(pmk["runs_2028_market"])
+for pl in pmk["players"]:
+    DD["o"]["pm_" + pl["id"]] = sig(pl["runs_2028_profit"])
+DD["pm"] = [dict(id=pl["id"], name=pl["name"]) for pl in pmk["players"]]
 # sanity: breakdown rows follow runs.csv rows (same seed order) — national loss ≈ weighted specialty loss
 assert len(DD["bd"]["spec"]) == len(runs)
 

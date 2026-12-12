@@ -75,8 +75,8 @@
 #map svg{display:block;max-width:100%}
 /* 06·2 dashboard */
 .ml-dash-ctl{gap:10px 14px}
-.ml-dash-sel{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
-.ml-dash-sel select{font:500 13px var(--sans);padding:6px 8px;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--ground);color:var(--ink);min-height:32px;max-width:min(78vw,360px)}
+.ml-dash-sel{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;font-size:12.5px;color:var(--ink-2)}
+.ml-dash-sel select{font:500 13px var(--sans);padding:6px 8px;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--ground);color:var(--ink);min-height:32px;max-width:min(78vw,360px);min-width:0;flex:1 1 auto}
 .ml-dash .ml-seg button:disabled{opacity:.45;cursor:default}
 .ml-dash .ml-two{margin-top:12px}
 .ml-dash .dm-reg{cursor:pointer;stroke:var(--ground);stroke-width:1.5}

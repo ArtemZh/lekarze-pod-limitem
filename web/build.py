@@ -81,12 +81,13 @@ registry = [
     dict(id="ASS-SPEC-01", key=None, text="Лікар належить одній спеціальності; для внутрішніх хвороб, педіатрії, хірургії вага звання знижена (друге звання)", range="0,55–0,85", grade="E"),
     dict(id="ASS-HRS-01", key=None, text="«Типовий тиждень 55 год» з Deloitte трактуємо як медіану", range="—", grade="C/E"),
     dict(id="ASS-JOB-01", key=None, text="Основний договір майже завжди з NFZ (95 %), додаткові — залежно від приватного ринку спеціальності", range="—", grade="E"),
-    dict(id="ASS-SP-PRIV", key=None, text="Індекс приватного ринку й ставки за спеціальностями", range="0,1–0,9", grade="E"),
+    dict(id="ASS-SP-PRIV", key=None, text="Індекс приватного ринку за спеціальностями: розподіл — з реєстру практик RPWDL (частка з власним кабінетом), рівень — як у попередній оцінці; ставки за спеціальностями — оцінка", range="0,13–0,92", grade="B/E"),
     dict(id="ASS-BEH", key=None, text="Три поведінкові моделі (A/B/C), вибір між ними рівноймовірний", range="A / B / C", grade="E"),
     dict(id="ASS-POP-TAIL", key=None, text="Форма хвоста годин: log-t з df 60 / 8 / 4", range="3 варіанти", grade="E"),
     dict(id="ASS-NUR-01", key=None, text="Медсестри: розподіл годин проведено через дві точки NIPiP (≥50 год — 26,3 %, ≥60 год — 10,2 %), хвіст — lognormal або log-t(4)", range="2 варіанти", grade="C/E"),
     dict(id="ASS-ALLOW", key=None, text="Частка лікарів, яким заклад може дати надбавку понад межу, — за спеціальністю", range="0,12–0,35", grade="E"),
     dict(id="ASS-JOB-02", key=None, text="Додаткові місця роботи — цивільно-правові договори", range="85 %", grade="E"),
+    dict(id="ASS-PRM-01", key=None, text="Приватні мережі: лікар отримує 40–60 % ціни прийому; мережі беруть свою частку ринку нових грошей × 0,6–1,4; маржа на додатковій виручці × 1–2 від середньої; на послугах NFZ, що зникають, втрачають 0–10 % маржі; нові гроші = менше з пропозиції лікарів і попиту пацієнтів", range="—", grade="E"),
     dict(id="ASS-UOP-01", key=None, text="Розкид оплати за трудовим договором: σ = 0,42 (AOTMiT: «трохи понад 2 %» мають понад 50 тис.)", range="0,42", grade="C"),
 ] + registry
 
@@ -134,6 +135,18 @@ sources = [
     dict(t="Kalb et al. (2018). What factors affect physicians' labour supply. Health Econ 27:e101–e119 — малі від'ємні еластичності", url="https://doi.org/10.1002/hec.3572"),
     dict(t="Rizzo, Blumenthal (1994). Physician labor supply: do income effects matter? J Health Econ 13:433–53", url="https://doi.org/10.1016/0167-6296(94)90012-4"),
     dict(t="García-Prado, González (2011). Whom do physicians work for? An analysis of dual practice. J Health Polit Policy Law 36:265–94", url="https://doi.org/10.1215/03616878-1222721"),
+    dict(t="RPWDL 2.0 (Rejestr Podmiotów Wykonujących Działalność Leczniczą): indywidualne praktyki lekarskie, aktywne księgi, eksport 12.12.2026 (dane.gov.pl, zbiór 728)", url="https://dane.gov.pl/pl/dataset/728"),
+    dict(t="NFZ: Informator o umowach, API — umowy 2025 sieci LUX MED, Medicover, PZU Zdrowie, Enel-Med, Diagnostyka (providerName)", url="https://api.nfz.gov.pl/app-umw-api/"),
+    dict(t="CBOS, Komunikat z badań 69/2025: Korzystanie ze świadczeń i ubezpieczeń zdrowotnych (n=971, VI 2025)", url="https://cbos.pl/PL/publikacje/raporty/open_file.php?id=7056"),
+    dict(t="Debaty Zdrowie, 03.11.2025: rynek prywatnych usług medycznych > 32 mld zł, +9,5% (PIU i PMR)", url="https://www.debaty-zdrowie.pl/polski-rynek-private-healthcare-wzrost-o-95-r-r-rekordowe-przychody-sieci-lux-med-i-enel-med/"),
+    dict(t="Akademia ESG: Grupa LUX MED, sprawozdanie zrównoważonego rozwoju 2025 (przychody 5,9 mld zł)", url="https://akademiaesg.pl/esg-lux-med/"),
+    dict(t="Medicover AB, Annual Report 2025", url="https://storage.mfn.se/b05e68fa-9240-44a1-b79b-ef6943ec3a9c/medicover-annual-report-2025.pdf"),
+    dict(t="Grupa PZU, Raport roczny 2025 (filar zdrowie)", url="https://raportroczny2025.pzu.pl/en/"),
+    dict(t="Bankier: Centrum Medyczne Enel-Med S.A., wyniki finansowe RR 2025", url="https://www.bankier.pl/wiadomosc/CENTRUM-MEDYCZNE-ENEL-MED-S-A-Wyniki-finansowe-RR-2025-9121378.html"),
+    dict(t="Parkiet: Diagnostyka, wyniki 2025", url="https://www.parkiet.com/medycyna-i-zdrowie/art44196821-slaby-czwarty-kwartal-diagnostyki-kurs-w-dol"),
+    dict(t="Eurofound PolicyWatch HU-2021-1: Hungary, new public health-care service contracts (95% of 110,000 signed)", url="https://static.eurofound.europa.eu/covid19db/cases/HU-2021-1_1243.html"),
+    dict(t="Heinrich Böll Stiftung, 29.03.2021: Hungary's healthcare law (survey of 7,700 doctors)", url="https://cz.boell.org/en/2021/03/29/hungarys-feudalistic-healthcare-law-triggers-4-000-healthcare-workers-leaving-one-day"),
+    dict(t="HSE: Medical Workforce Analysis Report 2024–2025 (POCC23 ~55% of consultants, XII 2024)", url="https://www.hse.ie/eng/staff/leadership-education-development/met/plan/medical-workforce-analysis-report-2024-2025.pdf"),
 ]
 method = """
 <p><b>Що це за модель.</b> Калібрована синтетична популяція плюс сценарна модель. Не реконструкція реальних лікарів: ми не знаємо, хто конкретно скільки працює. Ми знаємо опубліковані частки й медіани і будуємо сукупність, яка їх відтворює.</p>
@@ -143,7 +156,7 @@ method = """
 <p><b>Заклади.</b> Частина втрачених годин заміщується: 2027 — 0–30 %, 2028 — 10–50 %, 2030 — 20–70 %. Відступи Президента NFZ (до 25 % перевищень) лише в дефіцитних спеціальностях і лише у 2027.</p>
 <p><b>Невизначеність.</b> Латинський гіперкуб по 26 неперервних параметрах, рівномірні розподіли в межах реєстру, три популяції × три поведінкові моделі × два прочитання ліміту годин. Чутливість — PRCC і індекси Соболя на квадратичному емуляторі.</p>
 <p><b>Перевірка.</b> Калібрування ≠ передбачення. Калібрувальні цілі показані в розділі 02. Порівняння з оцінками, яких модель не використовувала: кількість лікарів з доходом NFZ понад 100 тис. (оцінка AOTMiT частково з того самого масиву, що й калібрувальні цілі) і наміри з опитування НІЛ (інша редакція закону, кілька відповідей).</p>
-<p><b>Що модель не вміє.</b> Не моделює нових випускників, міграцію, зміни закону, конкретні лікарні. Черги й онкологічні наслідки (розділ 06·1) — грубий ланцюжок «втрачені години → довше очікування → ризик», без перерозподілу черг між закладами: це верхня оцінка за цих припущень. Ставки й приватні індекси за спеціальностями — експертні оцінки.</p>
+<p><b>Що модель не вміє.</b> Не моделює нових випускників, міграцію, зміни закону, конкретні лікарні. Черги й онкологічні наслідки (розділ 06·1) — грубий ланцюжок «втрачені години → довше очікування → ризик», без перерозподілу черг між закладами: це верхня оцінка за цих припущень. Ставки за спеціальностями — експертні оцінки; індекс приватного ринку — з реєстру практик RPWDL. Прогноз для приватних мереж (розділ 07·1) рахується поверх прогонів і саму модель не змінює.</p>
 <p><b>Що ми взяли з порад ChatGPT.</b> Назву методу, три альтернативні популяції, контрфактичний сценарій, окремі бюджети, реєстр припущень з оцінками якості, зафіксований прогноз. Не взяли: числа, які він пропонував без джерел.</p>
 """
 timeline = [
@@ -186,7 +199,11 @@ def texts(lang):
 LANGS = ("uk", "en", "pl")
 geo = json.load(open(ROOT / "data/geo/woj-plane.json"))
 dash = json.load(open(ROOT / "results/dash.json")) if (ROOT / "results/dash.json").exists() else None
-shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash,
+pm = json.load(open(ROOT / "results/private_market.json"))
+pm = dict(pm, players=[{k: v for k, v in r.items() if not k.startswith("runs_")} for r in pm["players"]])
+pm.pop("runs_2028_market", None)
+pm["meta"] = {k: v for k, v in pm["meta"].items() if k != "priors"}
+shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash, pm=pm,
               law=dict(mw=law.min_wage, ft=law.ft_hours, hours_cap=law.hours_cap, hourly=law.hourly_base_cap))
 DL = dict(shared=shared, **{l: texts(l) for l in LANGS})
 for l in LANGS:
@@ -230,7 +247,7 @@ PICK = ("(function(){var L=['uk','en','pl'],q=new URLSearchParams(location.searc
         "document.documentElement.lang=l;})();")
 DL["tmap"] = TMAP
 data_js = "window.DL = " + json.dumps(DL, ensure_ascii=False, default=float) + ";\n"
-IDS = ["s0","why","s1","s2","s3","s4","s5","s6","pat","dash","s7","s8","s9","s10","disc","calc","reg","src"]
+IDS = ["s0","why","s1","s2","s3","s4","s5","s6","pat","dash","s7","priv","s8","s9","s10","disc","calc","reg","src"]
 def top(l):
     c = I.CHROME[l]
     toc = "".join(f'<a href="#{a}">{t}</a>' for a, t in zip(IDS, c["toc"]))

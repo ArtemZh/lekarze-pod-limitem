@@ -331,6 +331,53 @@ dotRange("voiv-dens", VV, r => r.pop_per_doc, r => r.name, v => fmt(v), cssv("--
   d3.select("#money").append("div").attr("class","ml-cap").html(tr(`Для масштабу: проєкт плану NFZ на 2027 — близько 237 млрд зл доходів. Від'ємне у закладів означає, що вони платять лікарям менше, навіть з урахуванням заміни. Але невиконані послуги не є «економією»: попит лишається і переходить у черги або в приватні кишені пацієнтів. ${tagE}`, `For scale: the the draft NFZ plan for 2027 has about 237 bn zł of revenue. A negative value for providers means they pay doctors less, even with replacement. But services not delivered are not "savings": demand remains and moves into queues or patients' own pockets. ${tagE}`, `Dla skali: projekt planu NFZ na 2027 to około 237 mld zł przychodów. Wartość ujemna u placówek oznacza, że płacą lekarzom mniej, nawet z uwzględnieniem zastępstw. Ale niewykonane świadczenia to nie „oszczędność”: popyt zostaje i przechodzi w kolejki lub do prywatnych kieszeni pacjentów. ${tagE}`));
 })();
 
+/* ---------- 07·1 private chains ---------- */
+(function(){
+  const PM = D.pm; if (!PM || !document.getElementById("pm-chart")) return;
+  const bn = v => (v/1000).toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" млрд зл"," bn zł"," mld zł");
+  const mk = PM.market["2028"];
+  document.getElementById("pm-m").textContent = bn(mk.new_private_mln.p50);
+  document.getElementById("pm-mr").textContent = `${bn(mk.new_private_mln.p5)} – ${bn(mk.new_private_mln.p95)}`;
+  document.getElementById("pm-ms").textContent = pct(mk.share_of_market.p50, 0);
+  document.getElementById("pm-bind").textContent = pct(PM.demand_binds_share, 0);
+  const P = PM.players, mln = v => fmt(v) + tr(" млн зл"," m zł"," mln zł");
+  const mg = r => r.op_margin != null ? pct(r.op_margin) : r.net_margin != null ? pct(r.net_margin) + tr(" (чиста)"," (net)"," (netto)") : "—";
+  document.getElementById("pm-tbl").innerHTML = `<thead><tr><th>${tr("Мережа","Chain","Sieć")}</th><th class="n">${tr("Виручка 2025","Revenue 2025","Przychody 2025")}</th><th class="n">${tr("Зростання","Growth","Wzrost")}</th><th class="n">${tr("Договори NFZ 2025","NFZ contracts 2025","Umowy NFZ 2025")}</th><th class="n">${tr("Частка NFZ","NFZ share","Udział NFZ")}</th><th class="n">${tr("Маржа","Margin","Marża")}</th><th>${tr("Джерело","Source","Źródło")}</th></tr></thead><tbody>${P.map(r=>`<tr><td>${r.name}</td><td class="n">${mln(r.revenue_mln)}</td><td class="n">${r.growth!=null?"+"+pct(r.growth,0):"—"}</td><td class="n">≥ ${mln(r.nfz_mln)}</td><td class="n">${pct(r.nfz_share)}</td><td class="n">${mg(r)}</td><td><a href="${r.url}" target="_blank" rel="noopener">${tr("звіт","report","raport")}</a></td></tr>`).join("")}</tbody>`;
+  let met = "d_profit", beh = "all";
+  const METS = [["d_profit", tr("Прибуток","Profit","Zysk")], ["net_rev", tr("Виручка","Revenue","Przychody")], ["profit_pct", tr("% до прибутку 2025","% of 2025 profit","% zysku 2025")]];
+  const BEHS = [["all", tr("Усі прогони","All runs","Wszystkie przebiegi")], ["A","A"], ["B","B"], ["C","C"]];
+  function seg(id, items, get, set){ const h = document.getElementById(id); h.innerHTML = "";
+    items.forEach(([k, lab]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = lab; b.setAttribute("aria-pressed", k === get());
+      if (k !== "all" && D.behLabels[k]) b.title = D.behLabels[k];
+      b.onclick = () => { set(k); h.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }; h.appendChild(b); }); }
+  seg("pm-met", METS, () => met, v => { met = v; }); seg("pm-beh", BEHS, () => beh, v => { beh = v; });
+  const base = r => r.revenue_mln * (r.margin_used || 0.055);
+  function q(r){ const y = r.years["2028"];
+    if (met === "profit_pct") { const s = beh === "all" ? y.d_profit : y.by_model[beh].d_profit, b = base(r); return {p5: s.p5/b, p50: s.p50/b, p95: s.p95/b}; }
+    return beh === "all" ? y[met] : y.by_model[beh][met]; }
+  const fv = v => met === "profit_pct" ? pct(v, 0) : fmt(v);
+  function draw(){
+    const host = d3.select("#pm-chart"); host.selectAll("svg").remove();
+    const w = W("pm-chart"), rowH = 48, m = {l: LM(P.map(r=>r.name), w, 12, .3), r: 20}, h = P.length*rowH + 30;
+    const svg = host.insert("svg", ":first-child").attr("width", w).attr("height", h);
+    const Q = P.map(q), x = d3.scaleLinear().domain(d3.extent(Q.flatMap(v => [v.p5, v.p95, 0]))).nice().range([m.l, w-m.r]);
+    svg.append("g").attr("class","ax").attr("transform",`translate(0,${h-22})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => met === "profit_pct" ? pct(v,0) : fmt(v)));
+    svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h-22).attr("stroke", cssv("--ink3"));
+    P.forEach((r, i) => { const v = Q[i], y = 8 + i*rowH;
+      svg.append("text").attr("x", 0).attr("y", y+14).attr("font-size", 12).text(r.name);
+      svg.append("rect").attr("x", Math.min(x(0), x(v.p50))).attr("width", Math.max(1, Math.abs(x(v.p50)-x(0)))).attr("y", y).attr("height", 18).attr("rx", 3).attr("fill", v.p50 < 0 ? cssv("--s8") : cssv("--s6"));
+      svg.append("line").attr("x1", x(v.p5)).attr("x2", x(v.p95)).attr("y1", y+26).attr("y2", y+26).attr("stroke", cssv("--ink3")).attr("stroke-width", 1.5);
+      svg.append("text").attr("x", 0).attr("y", y+31).attr("font-size", 11).attr("fill", cssv("--ink3")).text(`${fv(v.p50)} (${fv(v.p5)}…${fv(v.p95)})`);
+      const y2 = r.years["2028"];
+      svg.append("rect").attr("x",0).attr("y",y-4).attr("width",w).attr("height",rowH-4).attr("fill","transparent")
+        .on("mousemove", e => showTip(e, `<b>${r.name}</b><br>${tr("Нова приватна виручка","New private revenue","Nowe przychody prywatne")}: +${mln(y2.priv_rev.p50)}<br>${tr("Втрачено на NFZ","Lost on NFZ","Utracone w NFZ")}: ${mln(y2.nfz_rev.p50)}<br>${tr("Зміна прибутку","Profit change","Zmiana zysku")}: ${mln(y2.d_profit.p50)} (${pct(y2.profit_pct.p50,0)})<br>${tr("Медіана, 2028","Median, 2028","Mediana, 2028")}`)).on("mouseleave", hideTip);
+    });
+  }
+  draw();
+  d3.select("#pm-chart").append("div").attr("class","ml-cap").html(tr(`Наведіть на рядок, щоб побачити, скільки мережа отримує на приватному боці й скільки втрачає на NFZ. У 2027 ефект менший: закон діє лише частину року. ${tagE}`, `Hover over a row to see how much a chain gains on the private side and loses on the NFZ. In 2027 the effect is smaller: the law applies for only part of the year. ${tagE}`, `Najedź na wiersz, aby zobaczyć, ile sieć zyskuje po stronie prywatnej i ile traci w NFZ. W 2027 efekt jest mniejszy: ustawa działa tylko przez część roku. ${tagE}`));
+  addEventListener("resize", () => { clearTimeout(window._pmT); window._pmT = setTimeout(draw, 200); });
+})();
+
 /* ---------- 08 sensitivity ---------- */
 const PL = D.paramLabels;
 (function(){

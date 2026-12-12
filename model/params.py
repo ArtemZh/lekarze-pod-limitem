@@ -62,6 +62,13 @@ SPECIALTIES = {
     "Геріатрія": dict(crl=["Geriatria"], rate=0.95, priv=0.30, hosp=0.60, allow=0.10, exempt=True, shift=0.95),
     "Інші консервативні": dict(crl=["Endokrynologia", "Diabetologia", "Gastroenterologia", "Nefrologia", "Reumatologia", "Choroby płuc", "Alergologia", "Choroby zakaźne", "Rehabilitacja medyczna", "Medycyna pracy", "Medycyna paliatywna", "Balneologia i medycyna fizykalna", "Immunologia kliniczna", "Genetyka kliniczna", "Toksykologia kliniczna", "Transfuzjologia kliniczna", "Medycyna sportowa (cywilna)", "Seksuologia", "Endokrynologia i diabetologia dziecię...", "Gastroenterologia dziecięca", "Nefrologia dziecięca", "Choroby płuc dzieci", "Pediatria metaboliczna", "Medycyna tropikalna", "Medycyny morska i tropikalna", "Farmakologia kliniczna", "Medycyna sądowa", "Medycyna lotnicza"], rate=0.95, priv=0.55, hosp=0.45, allow=0.12, exempt=False, shift=0.95, weight=0.85),
 }
+# SRC-RPWDL: private-market index from the register of practices (model/private_index.py), replaces the 0–1 guess
+# above for 20 of 22 groups (radiology and pathology keep the guess); the old value stays as priv_prior.
+_PI = ROOT / "data" / "private_index_2026-12-12.json"
+if _PI.exists():
+    for _n, _r in json.loads(_PI.read_text())["specialties"].items():
+        SPECIALTIES[_n]["priv_prior"] = SPECIALTIES[_n]["priv"]
+        SPECIALTIES[_n]["priv"] = _r["priv"]
 NO_SPEC = "Без спеціалізації / в процесі"
 NO_SPEC_CFG = dict(rate=0.75, priv=0.25, hosp=0.75, allow=0.02, exempt=False, shift=1.10)
 

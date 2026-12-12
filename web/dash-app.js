@@ -64,6 +64,8 @@ const SENS_OUT = {net_loss_share_2028: tr("години", "hours", "godziny"), n
   net_loss_fte_2028: tr("етати", "FTE", "etaty"), onco_excess_deaths: tr("онкологія", "cancer", "onkologia")};
 const pname = key => DD.priors[key] ? L3(DD.priors[key].s) : (CATL[key] || key);
 
+(DD.pm || []).forEach(c => { OL["pm_" + c.id] = c.name + tr(": зміна прибутку, 2028", ": profit change, 2028", ": zmiana zysku, 2028"); OU["pm_" + c.id] = "mln"; });
+OL.pm_market = tr("Нові гроші приватного ринку, 2028", "New private-market money, 2028", "Nowe pieniądze rynku prywatnego, 2028"); OU.pm_market = "mln";
 /* ---------- derived arrays ---------- */
 const O = DD.o;
 ["absorb", "realloc", "exit_nfz", "exit_prof"].forEach(r => { O["share_" + r] = O["react_" + r].map((v, i) => v / O.n_exposed[i]); OU["share_" + r] = "pct"; OL["share_" + r] = OL["react_" + r]; });
@@ -72,7 +74,7 @@ DD.filters.forEach(key => { const p = DD.priors[key]; TER[key] = Int8Array.from(
 const ALL = d3.range(N);
 
 /* ---------- state ---------- */
-const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", pinSpec: null, pinVoiv: null, mapm: "docs", sens: "net_loss_share_2028", reg: "loss"};
+const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", pinSpec: null, pinVoiv: null, mapm: "docs", sens: "net_loss_share_2028", reg: "loss", money: "w"};
 DD.filters.forEach(key => ST.ter[key] = new Set());
 let SEL = ALL;
 function select(){
@@ -292,7 +294,7 @@ function viewEff(){
     panel("pSob", tr("Що найбільше рухає результат", "What moves the result most", "Co najbardziej zmienia wynik"), tr("Індекс Соболя: властивість моделі, не причина. Клік — до фільтра", "Sobol index: a model property, not a cause. Click — go to filter", "Indeks Sobola: właściwość modelu, nie przyczyna. Klik — do filtra"));
   document.getElementById("pReal").innerHTML = sub2("cReal", "", 4) + sub2("cReact", tr("Реакції зачеплених (частка)", "Reactions of the affected (share)", "Reakcje objętych (udział)"), 4);
   document.getElementById("pWait").innerHTML = sub2("cWait", "", 3) + `<div class="dp-onco"><div class="dp-c">${tr("Онкологія — лише діапазон (5 припущень)", "Cancer care — range only (5 assumptions)", "Onkologia — tylko zakres (5 założeń)")} ${badge.A} <button type="button" class="dh-link" data-open="onco">${tr("на чому стоїть", "what it rests on", "na czym to stoi")}</button></div><div class="dh-onco" id="cOnco"></div></div>`;
-  document.getElementById("pMoney").innerHTML = sub2("cWallet", "", 3) + sub2("cRich", tr("Дуже високі доходи з NFZ, лікарів", "Very high NFZ income, doctors", "Bardzo wysokie dochody z NFZ, lekarze"), 2.6);
+  document.getElementById("pMoney").innerHTML = (DD.pm ? `<div class="ml-controls dp-ctl">${seg("money", [["w", tr("Гаманці", "Wallets", "Portfele")], ["c", tr("Приватні мережі", "Private chains", "Sieci prywatne")]])}</div>` : "") + `<div class="dp-subs" id="pMoneyB"></div>`;
   document.getElementById("pSob").innerHTML = `<div class="ml-controls dp-ctl">${seg("sens", Object.keys(SENS_OUT).map(y => [y, SENS_OUT[y]]))}</div><div class="c" id="cSob"></div>`;
   drawFan(document.getElementById("pFan"));
   dotRows(document.getElementById("pCaps"), ["n_exposed", "n_exposed_hours", "n_exposed_pay", "n_both", "n_pct", "n_small_only"].map(k_ => rowS(k_)), k, {zero: true});
@@ -301,12 +303,24 @@ function viewEff(){
   document.getElementById("cOnco").innerHTML = ["onco_delay_weeks", "onco_excess_deaths", "onco_extra_cost_mln"].map(key => { const st = S(key), f = fmtOf(key); return `<div title="${esc(OL[key])}"><div class="lab">${OL[key]}</div><div class="v">${st.lo != null ? `${f(st.lo)} … ${f(st.hi)}` : "—"}</div></div>`; }).join("");
   const cw = document.getElementById("cWait"), bw = box(cw);
   histInto(d3.select(cw).html("").append("svg"), "wait_added_months_2028", bw.w, bw.h, true);
-  dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(k_ => rowS(k_)), mln, {zero: true});
-  dotRows(document.getElementById("cRich"), ["persons_over_79k_nfz", "persons_over_100k_nfz"].map(k_ => rowS(k_, {extra: tr("Для порівняння: AOTMiT 2,8–5,6 тис. осіб > 100 тис. зл, НІЛ 200–250, петиція ≥ 674", "For comparison: AOTMiT 2.8–5.6k people > 100k zł, NIL 200–250, petition ≥ 674", "Dla porównania: AOTMiT 2,8–5,6 tys. osób > 100 tys. zł, NIL 200–250, petycja ≥ 674")})), k, {zero: true});
+  drawMoney();
+  const mg = pane.querySelector('[data-group="money"]');
+  if (mg){ mg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ST.money)); mg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.money = b.dataset.v; mg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawMoney(); }); }
   const sg = pane.querySelector('[data-group="sens"]');
   sg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ST.sens));
   sg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.sens = b.dataset.v; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawSobol(document.getElementById("cSob")); });
   drawSobol(document.getElementById("cSob"));
+}
+function drawMoney(){
+  const host = document.getElementById("pMoneyB");
+  if (ST.money === "c" && DD.pm){
+    host.innerHTML = sub2("cChains", tr("Зміна операційного прибутку, 2028", "Change in operating profit, 2028", "Zmiana zysku operacyjnego, 2028"), 1);
+    dotRows(document.getElementById("cChains"), DD.pm.map(c => rowOf("pm_" + c.id, c.name, {extra: tr("Нова приватна виручка мінус втрати на договорах NFZ; частка ринку × 0,6–1,4. Розділ 07·1 статті", "New private revenue minus losses on NFZ contracts; market share × 0.6–1.4. Article section 07·1", "Nowe przychody prywatne minus straty na umowach NFZ; udział w rynku × 0,6–1,4. Rozdział 07·1 artykułu")})), mln, {zero: true});
+    return;
+  }
+  host.innerHTML = sub2("cWallet", "", 3) + sub2("cRich", tr("Дуже високі доходи з NFZ, лікарів", "Very high NFZ income, doctors", "Bardzo wysokie dochody z NFZ, lekarze"), 2.6);
+  dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(k_ => rowS(k_)), mln, {zero: true});
+  dotRows(document.getElementById("cRich"), ["persons_over_79k_nfz", "persons_over_100k_nfz"].map(k_ => rowS(k_, {extra: tr("Для порівняння: AOTMiT 2,8–5,6 тис. осіб > 100 тис. зл, НІЛ 200–250, петиція ≥ 674", "For comparison: AOTMiT 2.8–5.6k people > 100k zł, NIL 200–250, petition ≥ 674", "Dla porównania: AOTMiT 2,8–5,6 tys. osób > 100 tys. zł, NIL 200–250, petycja ≥ 674")})), k, {zero: true});
 }
 function drawFan(el){
   const {w, h} = box(el), m = {l: 44, r: 12, t: 8, b: 22};

@@ -17,21 +17,25 @@ Mediana i przedział 5–95% z 2000 przebiegów Monte Carlo (po 15 000 syntetycz
 
 | Wskaźnik | Mediana | 5–95% |
 |---|---|---|
-| Utrata godzin lekarzy w NFZ, 2028 | 5,1% | 3,0–9,0% |
+| Utrata godzin lekarzy w NFZ, 2028 | 5,0% | 2,9–8,9% |
 | Lekarze objęci co najmniej jednym limitem | 34 tys. | 25–41 tys. |
-| Utracone etaty, 2028 | 9,7 tys. | 5,6–16,7 tys. |
-| Dłuższa kolejka do specjalisty do końca 2028 | 0,6 mies. | 0,3–1,1 mies. |
-| Dodatkowe zgony na nowotwory (5 lat) | ok. 180 | 55–520 |
+| Utracone etaty, 2028 | 9,5 tys. | 5,4–16,4 tys. |
+| Dłuższa kolejka do specjalisty do końca 2028 | 0,6 mies. | 0,3–1,0 mies. |
+| Dodatkowe zgony na nowotwory (5 lat) | ok. 180 | 54–510 |
+| Nowe pieniądze w sektorze prywatnym, 2028 | 6,1 mld zł | 3,3–11,0 mld zł |
+| Zmiana zysku operacyjnego LUX MED, 2028 | +95 mln zł | +41–209 mln zł |
 
-„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. 25 z 26 parametrów to założenia autora (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie.
+„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. 25 z 26 parametrów to założenia autora (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
+
+Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sektora prywatnego i jak zmieni się zysk pięciu sieci (LUX MED, Medicover, PZU Zdrowie, Enel-Med, Diagnostyka). Nowe pieniądze to mniejsza z dwóch wielkości: ile godzin lekarze chcą sprzedać prywatnie i ile wizyt pacjenci są gotowi opłacić. W 76% przebiegów granicę wyznaczają pacjenci.
 
 ## Struktura
 
 | Folder | Zawartość |
 |---|---|
-| `model/` | Model: `legal.py` (reguły ustawy), `params.py` (parametry, zakresy, źródła), `simulate.py` (jeden przebieg), `run_mc.py` (2000 przebiegów, wrażliwość Sobola, zbieżność) |
-| `dash/` | Rozdział „Gdzie chorób dużo, a godzin mało”: pobieranie otwartych danych (NFZ, GUS BDL, KRN, MZ) i 15 par choroba → specjalność |
-| `data/` | Zrzuty danych źródłowych (druki Sejmu i Senatu, CRL, NIL, AOTMiT, granice województw). `data/raw/dash/` nie jest w repozytorium — adresy i sumy sha256 są w `MANIFEST.json` |
+| `model/` | Model: `legal.py` (reguły ustawy), `params.py` (parametry, zakresy, źródła), `simulate.py` (jeden przebieg), `run_mc.py` (2000 przebiegów, wrażliwość Sobola, zbieżność), `private_index.py` (indeks rynku prywatnego z RPWDL), `private_market.py` (sieci prywatne: przychody i zysk) |
+| `dash/` | Rozdział „Gdzie chorób dużo, a godzin mało”: pobieranie otwartych danych (NFZ, GUS BDL, KRN, MZ) i 15 par choroba → specjalność; `nfz_players.py` — umowy NFZ 2025 sieci prywatnych |
+| `data/` | Zrzuty danych źródłowych (druki Sejmu i Senatu, CRL, NIL, AOTMiT, granice województw). `data/raw/dash/` i `data/raw/rpwdl/` (dane osobowe z RPWDL — zapisujemy tylko zagregowane liczby) nie są w repozytorium — adresy i sumy sha256 są w `MANIFEST.json` |
 | `results/` | Wyniki modelu: `mc.json`, `runs.csv` (2000 × 73), `runs_breakdown.json` (specjalności i województwa w każdym przebiegu), `dash.json`, `nurses.json` |
 | `web/` | Tekst artykułu (`body.pl.html`), wykresy (`app.js`, `dash-app.js`), style, skrypty budowania |
 | `docs/` | Gotowe strony (GitHub Pages): `index.html` — artykuł, `dashboard.html` — dashboard |
@@ -44,7 +48,9 @@ Python 3.12+ oraz `numpy`, `pandas`, `scipy`, `SALib`, `pytest`.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install numpy pandas scipy SALib pytest
+.venv/bin/python -m model.private_index   # wymaga eksportu RPWDL w data/raw/rpwdl/ipl/
 .venv/bin/python -m model.run_mc          # 2000 przebiegów, ok. 1 min na 8 rdzeniach
+.venv/bin/python -m model.private_market  # sieci prywatne → results/private_market.json
 .venv/bin/python -m dash.build_json       # wymaga pobranych danych (dash/fetch.py)
 .venv/bin/python web/build.py             # → docs/index.html
 .venv/bin/python web/build_dash.py        # → docs/dashboard.html
@@ -62,7 +68,7 @@ Losowanie jest deterministyczne (Latin Hypercube, ziarno 2026): ponowne uruchomi
 
 ## Źródła
 
-Pełna lista z linkami jest na końcu artykułu i w `datasets/README.md`. Najważniejsze: druki Sejmu 3157, 3193, 3337, 3389; Centralny Rejestr Lekarzy (NIL); AOTMiT (wynagrodzenia, luty 2026); Deloitte 2026; raporty NIL (CAP 2025, 3XM, „Lekarz przyszłości”); NFZ i GUS przez dane.gov.pl i BDL; KRN; Barometr WHC.
+Pełna lista z linkami jest na końcu artykułu i w `datasets/README.md`. Najważniejsze: druki Sejmu 3157, 3193, 3337, 3389; Centralny Rejestr Lekarzy (NIL); AOTMiT (wynagrodzenia, luty 2026); Deloitte 2026; raporty NIL (CAP 2025, 3XM, „Lekarz przyszłości”); NFZ i GUS przez dane.gov.pl i BDL; KRN; Barometr WHC; RPWDL (praktyki lekarskie); CBOS 69/2025; sprawozdania LUX MED, Medicover, PZU, Enel-Med, Diagnostyka; Eurofound (Węgry 2021) i HSE (Irlandia, kontrakt POCC23).
 
 Dane źródłowe należą do ich wydawców. Teksty prasowe nie są tu kopiowane — tylko linkowane.
 

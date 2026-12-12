@@ -1,0 +1,122 @@
+{
+ "source": "NFZ API app-umw-api, agreements 2025, provider name contains brand; fetched 2026-12-12",
+ "players": {
+  "luxmed": {
+   "amount_2025": 732604005.59,
+   "n_agreements": 166,
+   "by_service": {
+    "Leczenie szpitalne": 416528611.75,
+    "Ambulatoryjna opieka specjalistyczna": 202325224.37,
+    "Profilaktyczne programy zdrowotne": 33051651.14,
+    "Podstawowa Opieka Zdrowotna": 26429382.99,
+    "Rehabilitacja lecznicza": 22571081.47,
+    "Programy pilotażowe": 11334668.25,
+    "Leczenie stomatologiczne": 9623986.42,
+    "Świadczenia pielęgnacyjne i opiekuńcze": 5007403.08,
+    "Opieka paliatywna i hospicyjna": 4106201.12,
+    "Świadczenia zdrowotne kontraktowane odrębnie": 840089.8,
+    "Opieka psychiatryczna i leczenie uzależnień": 785705.2,
+    "Zaopatrzenie w wyroby medyczne": 0.0
+   },
+   "providers": {
+    "LUX MED ONKOLOGIA SPÓŁKA Z O.O.": 391300302.17,
+    "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 180108613.45,
+    "CENTRUM MEDYCZNE LUXMED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 36062183.99,
+    "LUX MED SP. Z O.O.": 22056901.11,
+    "NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ LUX MED": 18057652.86,
+    "LUX MED": 13638891.65,
+    "LUX MED SPOŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 11117274.51,
+    "LUX MED SPÓLKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 10426010.91,
+    "LUX MED SZPITAL KRAKÓW SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 7675449.9,
+    "LUX MED ONKOLOGIA": 7526040.33,
+    "LUX MED SZPITAL GDAŃSK SPÓŁKA AKCYJNA": 7314773.94,
+    "LUX MEDICA": 4818415.57,
+    "LUXMED-UZDROWISKO NAŁĘCZÓW SP. Z O.O.": 4705370.23,
+    "NZOZ \"LUX-MED\" RENATA CELAREK SPÓŁKA JAWNA": 4522511.89,
+    "\"LUX MED CENTRUM OPIEKI I REHABILITACJI\" SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 3632537.83,
+    "LUX-MEDICA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 2448161.15,
+    "LUX MED - SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 2379214.56,
+    "HALLUX-MED": 1934519.14,
+    "LUXMEDICA MEDYCYNA RODZINNA": 1164817.16,
+    "\"LUX MED\" S.C.": 1011592.28,
+    "NZOZ   TRZEMESZEŃSKA   RODZINNO- SPECJALISTYCZNA   PRZYCHODNIA   LEKARSKA  \"LUXMED\"": 466004.5,
+    "PRZYCHODNIA LUXMED LEKARZE MAJCHER, TYMEC, GENEJA-KRÓL I PARTNERZY": 222672.46,
+    "LUX-MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 14094.0
+   }
+  },
+  "medicover": {
+   "amount_2025": 40673375.57,
+   "n_agreements": 29,
+   "by_service": {
+    "Leczenie szpitalne": 36042728.08,
+    "Ambulatoryjna opieka specjalistyczna": 4185530.16,
+    "Programy pilotażowe": 276486.36,
+    "Podstawowa Opieka Zdrowotna": 168630.97,
+    "Inne usługi realizowane w aptekach": 0.0,
+    "Zaopatrzenie w wyroby medyczne": 0.0
+   },
+   "providers": {
+    "MEDICOVER SP. Z O. O.": 38205836.94,
+    "MEDICOVER OPIEKA AMBULATORYJNA": 1270437.47,
+    "CENTRUM MEDYCZNE MEDICOVER WROCŁAW": 1038843.16,
+    "MEDICOVER SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 138898.0,
+    "MEDICOVER": 13200.0,
+    "MEDICOVER APTEKA": 4200.0,
+    "APTEKA MEDICOVER": 1600.0,
+    "MEDICOVER SP. Z O.O.": 360.0
+   }
+  },
+  "pzu": {
+   "amount_2025": 132143788.11,
+   "n_agreements": 61,
+   "by_service": {
+    "Ambulatoryjna opieka specjalistyczna": 98673013.03,
+    "Rehabilitacja lecznicza": 14010477.01,
+    "Leczenie szpitalne": 4729229.55,
+    "Podstawowa Opieka Zdrowotna": 4395607.38,
+    "Opieka psychiatryczna i leczenie uzależnień": 2893679.36,
+    "Świadczenia pielęgnacyjne i opiekuńcze": 2695053.62,
+    "Leczenie stomatologiczne": 2168680.36,
+    "Profilaktyczne programy zdrowotne": 1800188.6,
+    "Programy pilotażowe": 777859.2
+   },
+   "providers": {
+    "PZU ZDROWIE SPÓŁKA AKCYJNA": 99813170.07,
+    "PZU ZDROWIE S.A., PZU ZDROWIE S.A. ODDZIAŁ CENTRUM MEDYCZNE W RADOMIU": 32330618.04
+   }
+  },
+  "enelmed": {
+   "amount_2025": 58583166.27,
+   "n_agreements": 21,
+   "by_service": {
+    "Ambulatoryjna opieka specjalistyczna": 36202768.81,
+    "Leczenie szpitalne": 15277703.28,
+    "Profilaktyczne programy zdrowotne": 4236529.2,
+    "Programy pilotażowe": 1573897.38,
+    "Podstawowa Opieka Zdrowotna": 860954.22,
+    "Leczenie stomatologiczne": 431313.38,
+    "Zaopatrzenie w wyroby medyczne": 0.0
+   },
+   "providers": {
+    "CENTRUM MEDYCZNE ENEL-MED SPÓŁKA AKCYJNA": 51033577.25,
+    "CENTRUM MEDYCZNE ENEL-MED S.A.": 6149277.7,
+    "CENTRUM MEDYCZNE ENEL-MED": 1151514.9,
+    "CENTRUM MEDYCZNE ENEL-MED. S.A": 248796.42
+   }
+  },
+  "diagnostyka": {
+   "amount_2025": 67260394.68,
+   "n_agreements": 40,
+   "by_service": {
+    "Programy pilotażowe": 42786825.88,
+    "Profilaktyczne programy zdrowotne": 12146336.93,
+    "Świadczenia zdrowotne kontraktowane odrębnie": 11602702.92,
+    "Ambulatoryjna opieka specjalistyczna": 724528.95
+   },
+   "providers": {
+    "DIAGNOSTYKA SPÓŁKA AKCYJNA": 50807418.28,
+    "DIAGNOSTYKA S.A.": 16452976.4
+   }
+  }
+ }
+}

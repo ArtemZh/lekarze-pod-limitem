@@ -1,0 +1,27 @@
+{
+ "note": "Facts about the private chains, 2025 (zł). Revenue and margins from company reports or summaries of them; NFZ money from the NFZ API (data/private_players_nfz_2025.json, lower bound: entities with the brand in the name). Margins are operating margins; where not public, null.",
+ "market": {
+  "value_bn": 32.0, "growth": 0.095, "year": "2024/2025",
+  "src": "PIU + PMR via Debaty Zdrowie, 03.11.2025: private medical services market > 32 bn zł, +9.5 % y/y",
+  "url": "https://www.debaty-zdrowie.pl/polski-rynek-private-healthcare-wzrost-o-95-r-r-rekordowe-przychody-sieci-lux-med-i-enel-med/"
+ },
+ "cbos": {"specialist_nfz": 0.40, "specialist_private": 0.40, "n": 971, "dates": "5–15.06.2025",
+  "src": "CBOS, Komunikat z badań 69/2025, rys. 1", "url": "https://cbos.pl/PL/publikacje/raporty/open_file.php?id=7056"},
+ "players": [
+  {"id": "luxmed", "name": "LUX MED (Bupa)", "revenue_mln": 5900, "growth": 0.18, "op_margin": 0.06, "net_margin": 0.04, "sites": "300+ placówek, 16 szpitali",
+   "src": "Sprawozdanie zrównoważonego rozwoju Grupy LUX MED 2025 (via akademiaesg.pl); marże: zarząd, xyz.pl 03.02.2025 („powyżej 6 i 4 proc.”)",
+   "url": "https://akademiaesg.pl/esg-lux-med/"},
+  {"id": "medicover", "name": "Medicover", "revenue_mln": 2870, "growth": 0.188, "op_margin": 0.065, "net_margin": null, "sites": "przychodnie, szpitale, laboratoria",
+   "src": "Przychody Medicover w Polsce 2025 wg bizraport.pl (KRS); wzrost Polski +18,8 % i marża EBIT grupy 6,5 % (155,7 / 2378 mln EUR): Medicover AB, raport roczny 2025",
+   "url": "https://storage.mfn.se/b05e68fa-9240-44a1-b79b-ef6943ec3a9c/medicover-annual-report-2025.pdf"},
+  {"id": "pzu", "name": "PZU Zdrowie", "revenue_mln": 2200, "growth": 0.144, "op_margin": null, "net_margin": null, "sites": "130 placówek własnych",
+   "src": "Grupa PZU, raport roczny 2025: przychody filaru zdrowie blisko 2,2 mld zł (+14,4 %), łącznie z ubezpieczeniami i abonamentami",
+   "url": "https://raportroczny2025.pzu.pl/en/"},
+  {"id": "enelmed", "name": "Enel-Med", "revenue_mln": 854.3, "growth": 0.161, "op_margin": 0.028, "net_margin": 0.015, "sites": "przychodnie, szpital",
+   "src": "Centrum Medyczne Enel-Med S.A., raport roczny 2025 (23.04.2026): przychody 854,3 mln zł, EBIT 23,8 mln zł, zysk netto 12,9 mln zł",
+   "url": "https://www.bankier.pl/wiadomosc/CENTRUM-MEDYCZNE-ENEL-MED-S-A-Wyniki-finansowe-RR-2025-9121378.html"},
+  {"id": "diagnostyka", "name": "Diagnostyka", "revenue_mln": 2400, "growth": 0.24, "op_margin": null, "ebitda_margin": 0.243, "net_margin": 0.109, "sites": "laboratoria i punkty pobrań",
+   "src": "Diagnostyka S.A., wyniki 2025: przychody > 2,4 mld zł (+24 %), recurring EBITDA 586,4 mln zł (24,3 %), zysk netto 261,8 mln zł (Parkiet, Quartr)",
+   "url": "https://www.parkiet.com/medycyna-i-zdrowie/art44196821-slaby-czwarty-kwartal-diagnostyki-kurs-w-dol"}
+ ]
+}
