@@ -97,7 +97,7 @@ body{background:var(--ground)}
 .dp-ctl .dh-seg button{font-size:11.5px;padding:2px 4px}
 .dp-onco{display:flex;flex-direction:column;gap:4px}
 .dp-onco .dh-link{margin-left:auto;font-size:11.5px}
-.dp-voiv .dp-two{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:6px}
+.dp-voiv .dp-two{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;margin-top:6px}
 .dh-onco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:repeating-linear-gradient(135deg,var(--paper) 0 8px,var(--ground) 8px 16px);border-radius:var(--r-sm);padding:6px}
 .dh-onco>div{min-width:0}
 .dh-onco .lab{font-size:11px;line-height:1.25;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -132,3 +132,16 @@ body{background:var(--ground)}
 .dh-fit .dh-panels.reg>.dp{min-height:0}
 .dh-top .langsw{position:static;margin:0}
 .dp-h .dh-seg button{white-space:nowrap}
+.dp-b{position:relative}
+.dp-col{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
+.dh-card{background:var(--paper);border:1px solid var(--rule-2);border-left:3px solid var(--s1);border-radius:var(--r-sm);box-shadow:0 4px 14px rgba(20,24,32,.12);padding:8px 10px;font-size:12px;line-height:1.35;color:var(--ink-2)}
+.dp-col>.c{flex:1;min-height:0;min-width:0}
+.dh-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.dh-card-h b{font:600 13px var(--sans);color:var(--ink)}
+.dh-x{background:none;border:0;cursor:pointer;color:var(--ink-3);font-size:13px;min-width:24px;min-height:24px}
+.dh-x:hover{color:var(--ink)}
+.dh-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.dh-card dt{color:var(--ink-3)}
+.dh-card dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.dh-card dd span{font-weight:500;color:var(--ink-3)}
+.dh-card p{margin:4px 0 0;font-size:11.5px;color:var(--ink-3)}

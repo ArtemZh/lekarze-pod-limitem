@@ -72,7 +72,7 @@ DD.filters.forEach(key => { const p = DD.priors[key]; TER[key] = Int8Array.from(
 const ALL = d3.range(N);
 
 /* ---------- state ---------- */
-const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", sens: "net_loss_share_2028", reg: "loss"};
+const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", pinSpec: null, pinVoiv: null, sens: "net_loss_share_2028", reg: "loss"};
 DD.filters.forEach(key => ST.ter[key] = new Set());
 let SEL = ALL;
 function select(){
@@ -246,7 +246,7 @@ function histInto(svg, key, w, h, axis){
 }
 /* dot + whisker rows; row height fits the box (20–28 px) */
 function dotRows(el, rows, f, opts = {}){
-  const {w, h} = box(el), n = rows.length, rh = Math.max(17, Math.min(28, (h - 22) / n)), px = rh < 22 ? 11 : 12;
+  el.innerHTML = ""; const {w, h} = box(el), n = rows.length, rh = Math.max(17, Math.min(28, (h - 22) / n)), px = rh < 22 ? 11 : 12;
   const labW = Math.min(Math.max(...rows.map(r => tw(r.label, px))) + 14, w * (opts.cap || .45));
   const H = n * rh + 22, x0 = labW, x1 = w - 10;
   const vals = rows.flatMap(r => [r.lo, r.hi, r.mid, r.all].filter(v => v != null));
@@ -256,12 +256,14 @@ function dotRows(el, rows, f, opts = {}){
   svg.append("g").attr("transform", `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((x1 - x0) / 80))).tickFormat(f).tickSize(-(H - 20))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
   if (opts.zero && dom[0] < 0) svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", H - 20).attr("stroke", "var(--ink-3)");
   const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", (r, i) => `translate(0,${i * rh + rh / 2})`);
-  g.append("text").attr("x", x0 - 8).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", px).text(r => fit(r.label, labW - 12, px));
+  g.filter(r => r.pin).append("rect").attr("x", 0).attr("y", -rh / 2 + 1).attr("width", w).attr("height", rh - 2).attr("rx", 4).attr("fill", "var(--c-blue-s)");
+  g.append("text").attr("x", x0 - 8).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", px).attr("font-weight", r => r.pin ? 700 : null).text(r => fit(r.label, labW - 12, px));
   g.filter(r => r.lo != null).append("line").attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)).attr("stroke", "var(--s1)").attr("stroke-width", 2).attr("stroke-linecap", "round").attr("opacity", r => r.pale ? .55 : 1);
   g.filter(r => r.all != null).append("path").attr("d", d3.symbol(d3.symbolDiamond, 40)()).attr("transform", r => `translate(${x(r.all)},0)`).attr("fill", "var(--ink-3)");
   g.filter(r => r.mid != null).append("circle").attr("cx", r => x(r.mid)).attr("r", 4.5).attr("fill", r => r.bad ? "var(--neutral)" : "var(--s1)").attr("stroke", "var(--ground)").attr("stroke-width", 2);
-  g.append("rect").attr("x", 0).attr("y", -rh / 2).attr("width", w).attr("height", rh).attr("fill", "transparent")
-    .on("mousemove", (e, r) => showTip(e, `<b>${esc(r.tipLabel || r.label)}</b><br>${"mediana wybranych"}: ${r.mid != null ? f(r.mid) : "—"}<br>${r.lo != null ? `${ivName(r.st)}: ${f(r.lo)} … ${f(r.hi)}<br>` : ""}${r.all != null ? `◆ ${"wszystkie przebiegi"}: ${f(r.all)}` : ""}${r.extra ? "<br>" + r.extra : ""}`)).on("mouseout", hideTip);
+  g.append("rect").attr("x", 0).attr("y", -rh / 2).attr("width", w).attr("height", rh).attr("fill", "transparent").style("cursor", opts.onClick ? "pointer" : null)
+    .on("click", (e, r) => { if (opts.onClick){ hideTip(); opts.onClick(r); } })
+    .on("mousemove", (e, r) => showTip(e, `<b>${esc(r.tipLabel || r.label)}</b><br>${"mediana wybranych"}: ${r.mid != null ? f(r.mid) : "—"}<br>${r.lo != null ? `${ivName(r.st)}: ${f(r.lo)} … ${f(r.hi)}<br>` : ""}${r.all != null ? `◆ ${"wszystkie przebiegi"}: ${f(r.all)}` : ""}${r.extra ? "<br>" + r.extra : ""}${opts.onClick ? `<br><i>${"klik — przypnij kartę"}</i>` : ""}`)).on("mouseout", hideTip);
 }
 const rowOf = (key, label, extra = {}) => { const st = S(key), a = SA(key); return Object.assign({label: label || OL[key], tipLabel: OL[key], st, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad"}, extra); };
 const sub2 = (id, cap, flex, kind = "") => `<div class="dp-sub" style="flex:${flex}">${cap ? `<div class="dp-c">${cap} ${kind ? badge[kind] : ""}</div>` : ""}<div class="c" id="${id}"></div></div>`;
@@ -358,17 +360,30 @@ function flashFilter(nm){
 }
 
 /* ---------- view: specialties and regions ---------- */
+function card(title, rows, notes, kind){
+  return `<div class="dh-card" data-card="${kind}" role="status"><div class="dh-card-h"><b>${esc(title)}</b><button type="button" class="dh-x" data-unpin="${kind}" aria-label="${"Zamknij"}">✕</button></div>
+    <dl>${rows.filter(Boolean).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>${notes.map(n => `<p>${n}</p>`).join("")}</div>`;
+}
 function colStats(mat, j, scale){ const s = stat(SEL.map(i => mat[i][j] / scale)); const a = stat(mat.map(r => r[j] / scale)); return {s, a}; }
 function viewReg(){
   pane.className = "dh-panels reg";
   pane.innerHTML = panel("pSpec", "Utrata godzin NFZ według specjalności, 2028", "23 grupy; * wyłączenie z ¼ etatu, ▲ niedobór. Różnice wynikają z autorskich współczynników", "E") +
     `<div class="dp dp-voiv"><div class="dp-h"><span class="dp-t">${"Województwa"}</span>${badge.A}<span class="dp-sp"></span>${seg("reg", [["loss", "utrata godzin"], ["wait", "dłuższa kolejka"]])}</div>
      <div class="dp-s">${"Różnice daje jedno założenie i szum; przedziały się nakładają, więc lista alfabetyczna, bez rankingu"}</div>
-     <div class="dp-two"><div class="c" id="cMap"></div><div class="c" id="cVoiv"></div></div></div>`;
+     <div class="dp-two"><div class="c" id="cMap"></div><div class="dp-col"><div class="c" id="cVoiv"></div><div id="vCard"></div></div></div></div>`;
   const sp = DD.spec.map((s, j) => { const {s: st, a} = colStats(DD.bd.spec, j, 1e4); const fl = (s.exempt ? " *" : "") + (s.shortage ? " ▲" : "");
-    return {label: L3(s.n) + fl, tipLabel: L3(s.n), st, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", extra: `${"lekarzy"}: ${k(s.docs)}`}; });
+    return {j, label: L3(s.n) + fl, tipLabel: L3(s.n), st, a, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", pin: ST.pinSpec === j, extra: `${"lekarzy"}: ${k(s.docs)}`}; });
   sp.sort((a, b) => (b.mid ?? b.all) - (a.mid ?? a.all));
-  dotRows(document.getElementById("pSpec"), sp, v => pct(v, 0), {zero: true, cap: .5});
+  const pS = document.getElementById("pSpec");
+  pS.innerHTML = `<div class="c" id="cSpec"></div><div id="sCard"></div>`;
+  const pr = sp.find(r => r.pin), sc = document.getElementById("sCard");
+  if (pr){ const s = DD.spec[pr.j], f = v => pct(v, 1);
+    sc.innerHTML = card(L3(s.n), [
+      ["mediana wybranych", `${pr.mid != null ? f(pr.mid) : "—"}${pr.lo != null ? ` <span>(${f(pr.lo)} … ${f(pr.hi)})</span>` : ""} · ◆ ${f(pr.a.mid)}`],
+      ["lekarzy w grupie", k(s.docs)],
+    ], [[s.exempt ? "* wyłączenie: minimum ¼ etatu nie obowiązuje" : "", s.shortage ? "▲ specjalność deficytowa" : "", "◆ wszystkie przebiegi. Różnice między grupami wynikają z autorskich współczynników, nie z danych."].filter(Boolean).join(" · ")], "spec"); }
+  dotRows(document.getElementById("cSpec"), sp, v => pct(v, 0), {zero: true, cap: .5, onClick: r => { ST.pinSpec = ST.pinSpec === r.j ? null : r.j; viewReg(); }});
+
   const segEl = pane.querySelector('[data-group="reg"]');
   segEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ST.reg));
   segEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.reg = b.dataset.v; segEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawRegion(); });
@@ -377,8 +392,18 @@ function viewReg(){
 function drawRegion(){
   const wait = ST.reg === "wait", mat = wait ? DD.bd.vwait : DD.bd.voiv, sc = wait ? 1e3 : 1e4, f = wait ? mo : v => pct(v, 1);
   const vs = DD.voiv.map((v, j) => { const {s, a} = colStats(mat, j, sc); return {name: v.name, ppd: v.ppd, s, a}; });
-  const rows = vs.slice().sort((a, b) => a.name.localeCompare(b.name, "pl")).map(v => ({label: v.name, st: v.s, mid: v.s.n ? v.s.mid : null, lo: v.s.lo, hi: v.s.hi, all: v.a.mid, bad: v.s.lvl === "bad", extra: `${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`}));
-  dotRows(document.getElementById("cVoiv"), rows, f, {zero: true, cap: .5});
+  const pinV = name => { ST.pinVoiv = ST.pinVoiv === name ? null : name; drawRegion(); };
+  const vc = document.getElementById("vCard"), pv = vs.find(v => v.name === ST.pinVoiv);
+  if (pv){ const j = DD.voiv.findIndex(v => v.name === pv.name), L = colStats(DD.bd.voiv, j, 1e4), W = colStats(DD.bd.vwait, j, 1e3), fl = v => pct(v, 1);
+    const line = (st, a, ff) => `${st.n ? ff(st.mid) : "—"}${st.lo != null ? ` <span>(${ff(st.lo)} … ${ff(st.hi)})</span>` : ""} · ◆ ${ff(a.mid)}`;
+    vc.innerHTML = card(pv.name, [
+      ["utrata godzin NFZ, 2028", line(L.s, L.a, fl)],
+      ["dłuższa kolejka, 2028", line(W.s, W.a, mo)],
+      ["mieszkańców na lekarza", nf.format(pv.ppd)],
+    ], ["Liczba: mediana wybranych przebiegów, w nawiasie przedział, ◆ wszystkie. Różnica regionalna to założenie modelu."], "voiv");
+  } else vc.innerHTML = "";
+  const rows = vs.slice().sort((a, b) => a.name.localeCompare(b.name, "pl")).map(v => ({name: v.name, pin: v.name === ST.pinVoiv, label: v.name, st: v.s, mid: v.s.n ? v.s.mid : null, lo: v.s.lo, hi: v.s.hi, all: v.a.mid, bad: v.s.lvl === "bad", extra: `${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`}));
+  dotRows(document.getElementById("cVoiv"), rows, f, {zero: true, cap: .5, onClick: r => pinV(r.name)});
   const el = document.getElementById("cMap"), {w, h} = box(el);
   const by = Object.fromEntries(vs.map(v => [v.name, v])), vals = vs.map(v => v.s.n ? v.s.mid : v.a.mid);
   const col = d3.scaleQuantize().domain(d3.extent(vals)).range(["--q1", "--q2", "--q3", "--q4", "--q5", "--q6"].map(c => `var(${c})`));
@@ -386,8 +411,11 @@ function drawRegion(){
   const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
   svg.append("g").selectAll("path").data(DD.geo.features).join("path").attr("d", path)
     .attr("fill", ft => { const v = by[ft.properties.name]; return v ? col(v.s.n ? v.s.mid : v.a.mid) : "var(--paper-2)"; })
-    .attr("stroke", "var(--ground)").attr("stroke-width", 1.5)
+    .attr("stroke", "var(--ground)").attr("stroke-width", 1.5).style("cursor", "pointer")
+    .on("click", (e, ft) => { hideTip(); if (by[ft.properties.name]) pinV(ft.properties.name); })
     .on("mousemove", (e, ft) => { const v = by[ft.properties.name]; if (!v) return; showTip(e, `<b>${esc(v.name)}</b><br>${"mediana wybranych"}: ${v.s.n ? f(v.s.mid) : "—"}<br>${v.s.lo != null ? `${ivName(v.s)}: ${f(v.s.lo)} … ${f(v.s.hi)}<br>` : ""}${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`); }).on("mouseout", hideTip);
+  const pf = DD.geo.features.find(ft => ft.properties.name === ST.pinVoiv);
+  if (pf) svg.append("path").attr("d", path(pf)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.5).attr("pointer-events", "none");
   const dom = col.domain(), lw = Math.min(w - 8, 280), sw = lw / 6;
   const lg = svg.append("g").attr("transform", `translate(4,${h - 24})`);
   col.range().forEach((c, i) => lg.append("rect").attr("x", i * sw).attr("width", sw - 2).attr("height", 8).attr("rx", 2).attr("fill", c));
@@ -446,7 +474,9 @@ document.querySelector(".dh-views").addEventListener("click", e => { const b = e
 document.getElementById("dhHelp").addEventListener("click", () => openModal());
 document.getElementById("dhClose").addEventListener("click", () => modal.close ? modal.close() : modal.removeAttribute("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
-pane.addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openModal(o.dataset.open); });
+pane.addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openModal(o.dataset.open);
+  const u = e.target.closest("[data-unpin]"); if (u){ if (u.dataset.unpin === "spec") ST.pinSpec = null; else ST.pinVoiv = null; viewReg(); } });
+addEventListener("keydown", e => { if (e.key !== "Escape" || modal.open || ST.view !== "reg" || (ST.pinSpec == null && ST.pinVoiv == null)) return; ST.pinSpec = null; ST.pinVoiv = null; viewReg(); });
 const h0 = location.hash.slice(1); ST.view = h0 === "reg" ? "reg" : "eff"; if (h0 === "trust") setTimeout(() => openModal(), 0);
 document.body.classList.toggle("dh-fit", FIT());
 buildSide(); update();
