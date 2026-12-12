@@ -72,7 +72,7 @@ DD.filters.forEach(key => { const p = DD.priors[key]; TER[key] = Int8Array.from(
 const ALL = d3.range(N);
 
 /* ---------- state ---------- */
-const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", pinSpec: null, pinVoiv: null, sens: "net_loss_share_2028", reg: "loss"};
+const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", pinSpec: null, pinVoiv: null, mapm: "docs", sens: "net_loss_share_2028", reg: "loss"};
 DD.filters.forEach(key => ST.ter[key] = new Set());
 let SEL = ALL;
 function select(){
@@ -367,11 +367,11 @@ function card(title, rows, notes, kind){
 function colStats(mat, j, scale){ const s = stat(SEL.map(i => mat[i][j] / scale)); const a = stat(mat.map(r => r[j] / scale)); return {s, a}; }
 function viewReg(){
   pane.className = "dh-panels reg";
-  pane.innerHTML = panel("pSpec", "Utrata godzin NFZ według specjalności, 2028", "23 grupy; * wyłączenie z ¼ etatu, ▲ niedobór. Różnice wynikają z autorskich współczynników", "E") +
+  pane.innerHTML = panel("pSpec", "Utrata godzin NFZ według specjalności, 2028", "◧ klik — mapa lekarzy wg danych MZ; * wyłączenie z ¼ etatu; ▲ niedobór", "E") +
     `<div class="dp dp-voiv"><div class="dp-h"><span class="dp-t">${"Województwa"}</span>${badge.A}<span class="dp-sp"></span>${seg("reg", [["loss", "utrata godzin"], ["wait", "dłuższa kolejka"]])}</div>
      <div class="dp-s">${"Różnice daje jedno założenie i szum; przedziały się nakładają, więc lista alfabetyczna, bez rankingu"}</div>
-     <div class="dp-two"><div class="c" id="cMap"></div><div class="dp-col"><div class="c" id="cVoiv"></div><div id="vCard"></div></div></div></div>`;
-  const sp = DD.spec.map((s, j) => { const {s: st, a} = colStats(DD.bd.spec, j, 1e4); const fl = (s.exempt ? " *" : "") + (s.shortage ? " ▲" : "");
+     <div class="dp-two"><div class="dp-col"><div class="dh-mh" id="mapHead"></div><div class="c" id="cMap"></div></div><div class="dp-col"><div class="c" id="cVoiv"></div><div id="vCard"></div></div></div></div>`;
+  const sp = DD.spec.map((s, j) => { const {s: st, a} = colStats(DD.bd.spec, j, 1e4); const fl = (s.exempt ? " *" : "") + (s.shortage ? " ▲" : "") + ((DD.fact || {})[j] ? " ◧" : "");
     return {j, label: L3(s.n) + fl, tipLabel: L3(s.n), st, a, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", pin: ST.pinSpec === j, extra: `${"lekarzy"}: ${k(s.docs)}`}; });
   sp.sort((a, b) => (b.mid ?? b.all) - (a.mid ?? a.all));
   const pS = document.getElementById("pSpec");
@@ -393,6 +393,23 @@ function drawRegion(){
   const wait = ST.reg === "wait", mat = wait ? DD.bd.vwait : DD.bd.voiv, sc = wait ? 1e3 : 1e4, f = wait ? mo : v => pct(v, 1);
   const vs = DD.voiv.map((v, j) => { const {s, a} = colStats(mat, j, sc); return {name: v.name, ppd: v.ppd, s, a}; });
   const pinV = name => { ST.pinVoiv = ST.pinVoiv === name ? null : name; drawRegion(); };
+  const FA = ST.pinSpec != null ? (DD.fact || {})[ST.pinSpec] : null, mh = document.getElementById("mapHead");
+  if (FA && !FA.pat) ST.mapm = "docs";
+  const sname = ST.pinSpec != null ? L3(DD.spec[ST.pinSpec].n) : "";
+  const per = FA && FA.kids ? "na 100 tys. dzieci" : "na 100 tys. mieszkańców";
+  const FV = FA ? Object.fromEntries(DD.voiv.map((v, j) => { const [d, pt, pp] = FA.r[j]; return [v.name, {d, pt, pp, d100: d / pp * 1e5, load: pt != null && d ? pt / d : null}]; })) : null;
+  const srcTxt = FA ? (FA.lvl === "A" ? "biuletyn MZ 2026 × Centralny Rejestr Lekarzy" : "Mapy potrzeb zdrowotnych MZ 2025 × CRL") : "";
+  if (FA) mh.innerHTML = `<div class="dp-c">${esc(sname)} ${badge.F}<button type="button" class="dh-link" data-unpin="spec">${"pokaż model"}</button></div>
+    ${seg("mapm", [["docs", "lekarzy " + per], ["load", "pacjentów na lekarza"]])}
+    <div class="dh-fs">${srcTxt}${FA.pat ? "; pacjenci NFZ 2025 wg rozpoznań" : ""}${FA.weak ? " · rozpoznania i specjalność pasują luźno" : ""}</div>`;
+  else mh.innerHTML = ST.pinSpec != null
+    ? `<div class="dp-c">${esc(sname)}: ${"brak danych regionalnych — mapa pokazuje model"} ${badge.A}</div>`
+    : `<div class="dp-c">${"Mapa: model"} ${badge.A}<span class="dh-fs">${"Klik w specjalność po lewej — jej lekarze wg danych MZ"}</span></div>`;
+  const ms = mh.querySelector('[data-group="mapm"]');
+  if (ms){ ms.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.v === ST.mapm); if (b.dataset.v === "load" && !FA.pat){ b.disabled = true; b.title = "Brak danych o pacjentach dla tej dziedziny"; } });
+    ms.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; ST.mapm = b.dataset.v; drawRegion(); }); }
+  const fm = FA ? (ST.mapm === "load" ? v => nf.format(Math.round(v)) : v => fx(v, 1)) : f;
+  const mval = v => FA ? (ST.mapm === "load" ? FV[v.name].load : FV[v.name].d100) : (v.s.n ? v.s.mid : v.a.mid);
   const vc = document.getElementById("vCard"), pv = vs.find(v => v.name === ST.pinVoiv);
   if (pv){ const j = DD.voiv.findIndex(v => v.name === pv.name), L = colStats(DD.bd.voiv, j, 1e4), W = colStats(DD.bd.vwait, j, 1e3), fl = v => pct(v, 1);
     const line = (st, a, ff) => `${st.n ? ff(st.mid) : "—"}${st.lo != null ? ` <span>(${ff(st.lo)} … ${ff(st.hi)})</span>` : ""} · ◆ ${ff(a.mid)}`;
@@ -400,26 +417,30 @@ function drawRegion(){
       ["utrata godzin NFZ, 2028", line(L.s, L.a, fl)],
       ["dłuższa kolejka, 2028", line(W.s, W.a, mo)],
       ["mieszkańców na lekarza", nf.format(pv.ppd)],
+      FV ? [`${esc(sname)}: ${"lekarzy"}`, `${nf.format(FV[pv.name].d)} <span>(${fx(FV[pv.name].d100, 1)} ${per})</span>`] : null,
+      FV && FV[pv.name].load != null ? ["pacjentów NFZ na lekarza", nf.format(Math.round(FV[pv.name].load))] : null,
     ], ["Liczba: mediana wybranych przebiegów, w nawiasie przedział, ◆ wszystkie. Różnica regionalna to założenie modelu."], "voiv");
   } else vc.innerHTML = "";
   const rows = vs.slice().sort((a, b) => a.name.localeCompare(b.name, "pl")).map(v => ({name: v.name, pin: v.name === ST.pinVoiv, label: v.name, st: v.s, mid: v.s.n ? v.s.mid : null, lo: v.s.lo, hi: v.s.hi, all: v.a.mid, bad: v.s.lvl === "bad", extra: `${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`}));
   dotRows(document.getElementById("cVoiv"), rows, f, {zero: true, cap: .5, onClick: r => pinV(r.name)});
-  const el = document.getElementById("cMap"), {w, h} = box(el);
-  const by = Object.fromEntries(vs.map(v => [v.name, v])), vals = vs.map(v => v.s.n ? v.s.mid : v.a.mid);
+  const el = document.getElementById("cMap"); el.innerHTML = ""; const {w, h} = box(el);
+  const by = Object.fromEntries(vs.map(v => [v.name, v])), vals = vs.map(mval);
   const col = d3.scaleQuantize().domain(d3.extent(vals)).range(["--q1", "--q2", "--q3", "--q4", "--q5", "--q6"].map(c => `var(${c})`));
   const proj = d3.geoIdentity().reflectY(true).fitExtent([[4, 4], [w - 4, h - 30]], DD.geo), path = d3.geoPath(proj);
   const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
   svg.append("g").selectAll("path").data(DD.geo.features).join("path").attr("d", path)
-    .attr("fill", ft => { const v = by[ft.properties.name]; return v ? col(v.s.n ? v.s.mid : v.a.mid) : "var(--paper-2)"; })
+    .attr("fill", ft => { const v = by[ft.properties.name]; return v ? col(mval(v)) : "var(--paper-2)"; })
     .attr("stroke", "var(--ground)").attr("stroke-width", 1.5).style("cursor", "pointer")
     .on("click", (e, ft) => { hideTip(); if (by[ft.properties.name]) pinV(ft.properties.name); })
-    .on("mousemove", (e, ft) => { const v = by[ft.properties.name]; if (!v) return; showTip(e, `<b>${esc(v.name)}</b><br>${"mediana wybranych"}: ${v.s.n ? f(v.s.mid) : "—"}<br>${v.s.lo != null ? `${ivName(v.s)}: ${f(v.s.lo)} … ${f(v.s.hi)}<br>` : ""}${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`); }).on("mouseout", hideTip);
+    .on("mousemove", (e, ft) => { const v = by[ft.properties.name]; if (!v) return; const q = FV && FV[v.name];
+      if (q) return showTip(e, `<b>${esc(v.name)}</b> · ${esc(sname)}<br>${"lekarzy"}: ${nf.format(q.d)} (${fx(q.d100, 1)} ${per})${q.load != null ? `<br>${"pacjentów NFZ"}: ${nf.format(q.pt)} · ${nf.format(Math.round(q.load))} ${"na lekarza"}` : ""}<br>${"model"}: ${v.s.n ? f(v.s.mid) : "—"} · ${"klik — karta"}`);
+      showTip(e, `<b>${esc(v.name)}</b><br>${"mediana wybranych"}: ${v.s.n ? f(v.s.mid) : "—"}<br>${v.s.lo != null ? `${ivName(v.s)}: ${f(v.s.lo)} … ${f(v.s.hi)}<br>` : ""}${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`); }).on("mouseout", hideTip);
   const pf = DD.geo.features.find(ft => ft.properties.name === ST.pinVoiv);
   if (pf) svg.append("path").attr("d", path(pf)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.5).attr("pointer-events", "none");
   const dom = col.domain(), lw = Math.min(w - 8, 280), sw = lw / 6;
   const lg = svg.append("g").attr("transform", `translate(4,${h - 24})`);
   col.range().forEach((c, i) => lg.append("rect").attr("x", i * sw).attr("width", sw - 2).attr("height", 8).attr("rx", 2).attr("fill", c));
-  [[0, dom[0], "start"], [lw, dom[1], "end"]].forEach(([xx, v, a]) => lg.append("text").attr("x", xx).attr("y", 21).attr("font-size", 11).attr("text-anchor", a).text(f(v)));
+  [[0, dom[0], "start"], [lw, dom[1], "end"]].forEach(([xx, v, a]) => lg.append("text").attr("x", xx).attr("y", 21).attr("font-size", 11).attr("text-anchor", a).text(fm(v)));
 }
 
 /* ---------- "how to read · method" dialog ---------- */

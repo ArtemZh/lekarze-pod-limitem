@@ -145,3 +145,10 @@ body{background:var(--ground)}
 .dh-card dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .dh-card dd span{font-weight:500;color:var(--ink-3)}
 .dh-card p{margin:4px 0 0;font-size:11.5px;color:var(--ink-3)}
+.dh-mh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dh-mh .dh-seg{width:auto}
+.dh-mh .dh-seg button{white-space:nowrap;padding:2px 10px}
+.dh-mh .dh-seg button:disabled{opacity:.45;cursor:not-allowed}
+.dh-mh .dp-c{flex-wrap:wrap;white-space:normal}
+.dh-mh .dp-c .dh-fs{font-weight:400}
+.dh-mh .dh-link{margin-left:auto;font-size:11.5px}

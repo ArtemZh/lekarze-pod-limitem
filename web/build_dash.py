@@ -79,6 +79,17 @@ DD = dict(
     filters=FILTERS,
     val=dict(p100=mc["validation"]["persons_over_100k"]["model"]),
 )
+# regional facts per specialty: doctors by voivodeship (MZ bulletin / MZ needs maps x CRL), NFZ patients 2025 by ICD
+dj = json.load(open(ROOT / "results/dash.json")); vnames = [v["name"] for v in voiv]
+vpop = {v["id"]: (v["pop"], v["kids"]) for v in dj["voiv"]}
+fact = {}
+for p in dj["pairs"]:
+    if p["spec"] not in spec_names or spec_names.index(p["spec"]) in fact:
+        continue
+    rows = {r["v"]: r for r in p["rows"]}; pat = not p["no_patients"] and not p["children"]
+    fact[spec_names.index(p["spec"])] = dict(lvl=p["level"], kids=p["children"], pat=pat, weak=bool(p["weak"]),
+        r=[[round(rows[v]["docs"]), round(rows[v]["patients"]) if pat else None, vpop[v][1] if p["children"] else vpop[v][0]] for v in vnames])
+DD["fact"] = fact
 # sanity: breakdown rows follow runs.csv rows (same seed order) — national loss ≈ weighted specialty loss
 assert len(DD["bd"]["spec"]) == len(runs)
 
