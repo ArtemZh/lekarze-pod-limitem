@@ -18,7 +18,7 @@ SCALARS = ["net_loss_share_2027", "net_loss_share_2028", "net_loss_share_2029", 
            "gross_loss_share", "gross_loss_fte", "net_loss_fte_2028", "n_exposed", "n_exposed_hours",
            "n_exposed_pay", "n_both", "n_pct", "n_small", "n_small_only", "n_definite", "react_absorb", "react_realloc",
            "react_exit_nfz", "react_exit_prof", "persons_over_100k_nfz", "persons_over_79k_nfz",
-           "share_over_336h", "doctor_nfz_income_mln", "doctor_private_income_mln", "provider_cost_mln_2028",
+           "share_over_336h", "doctor_nfz_income_mln", "doctor_private_income_mln", "lost_services_value_mln", "provider_cost_mln_2028",
            "n_exposed_nominal", "n_avoid_allowance", "n_noncompliant_2028", "wait_added_months_2028", "wait_added_share",
            "onco_delay_weeks", "onco_excess_deaths", "onco_extra_cost_mln", "n_changing_2028"]
 

@@ -17,17 +17,17 @@ Mediana i przedział 5–95% z 2000 przebiegów Monte Carlo (po 15 000 syntetycz
 
 | Wskaźnik | Mediana | 5–95% |
 |---|---|---|
-| Utrata godzin lekarzy w NFZ, 2028 | 5,0% | 2,9–8,9% |
+| Utrata godzin lekarzy w NFZ, 2028 | 5,1% | 2,9–8,9% |
 | Lekarze objęci co najmniej jednym limitem | 34 tys. | 25–41 tys. |
-| Utracone etaty, 2028 | 9,5 tys. | 5,4–16,4 tys. |
-| Dłuższa kolejka do specjalisty do końca 2028 | 0,6 mies. | 0,3–1,0 mies. |
-| Dodatkowe zgony na nowotwory (5 lat) | ok. 180 | 54–510 |
-| Nowe pieniądze w sektorze prywatnym, 2028 | 6,1 mld zł | 3,3–11,0 mld zł |
-| Zmiana zysku operacyjnego LUX MED, 2028 | +95 mln zł | +41–209 mln zł |
+| Utracone etaty, 2028 | 9,5 tys. | 5,5–16,5 tys. |
+| Dłuższa kolejka do specjalisty do końca 2028 | 0,6 mies. | 0,3–1,1 mies. |
+| Dodatkowe zgony na nowotwory (5 lat) | ok. 180 | 55–520 |
+| Nowe pieniądze w sektorze prywatnym, 2028 | 3,3 mld zł | 1,5–6,8 mld zł |
+| Zmiana zysku operacyjnego LUX MED, 2028 | +45 mln zł | +17–108 mln zł |
 
 „Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. 25 z 26 parametrów to założenia autora (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
 
-Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sektora prywatnego i jak zmieni się zysk pięciu sieci (LUX MED, Medicover, PZU Zdrowie, Enel-Med, Diagnostyka). Nowe pieniądze to mniejsza z dwóch wielkości: ile godzin lekarze chcą sprzedać prywatnie i ile wizyt pacjenci są gotowi opłacić. W 76% przebiegów granicę wyznaczają pacjenci.
+Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sektora prywatnego i jak zmieni się zysk czterech sieci (LUX MED, Medicover, PZU Zdrowie, Enel-Med; Diagnostyka — tylko w tabeli, bo laboratoria nie sprzedają godzin lekarzy). Nowe pieniądze to mniejsza z dwóch wielkości: ile godzin lekarze chcą sprzedać prywatnie i ile wizyt pacjenci są gotowi opłacić (część świadczeń NFZ, które znikną po zastępstwach). We wszystkich przebiegach granicę wyznaczają pacjenci.
 
 ## Struktura
 

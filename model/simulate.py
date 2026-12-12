@@ -253,6 +253,9 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     # money, per year, mln zł (steady state, before replacement)
     out["doctor_nfz_income_mln"] = float(rs["d_nfz_income"].sum() * scale * 12 / 1e6)
     out["doctor_private_income_mln"] = float(rs["priv_income"].sum() * scale * 12 / 1e6)
+    # value of NFZ services that disappear (lost hours after providers' replacement, valued at the doctor's NFZ hourly
+    # rate; steady state, before non-compliance); the pay cut for the same work is not a lost service
+    out["lost_services_value_mln"] = float((gross * (1 - R[2028]) * pop["rate"]).sum() * scale * 12 / 1e6)
     repl_cost = gross.sum() * (1 - 0) * theta["replacement_2028"] * (8 * 4950 / (2008 / 12))
     out["provider_cost_mln_2028"] = float((rs["d_nfz_income"].sum() + repl_cost) * scale * 12 / 1e6)
     # by specialty and region (2028 net)

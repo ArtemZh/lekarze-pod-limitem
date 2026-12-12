@@ -6,11 +6,12 @@ draws the extra unknowns below (Latin hypercube, fixed seed) and spreads the mon
 Per run r and chain c (zł per year):
   new private revenue in the market  M = min(supply, demand)
      supply = doctor_private_income / doc_share                    (doctors get doc_share of the price)
-     demand = lost NFZ doctor pay * private_switch / doc_share       (patients who go private instead of waiting)
-  chain's part                        P_c = M * share_c * capture                     (share_c = revenue_c / market)
-  NFZ revenue lost                    N_c = nfz_c * net_loss_share_year
+     demand = lost NFZ services * private_switch / doc_share         (patients who go private instead of waiting;
+              lost services = lost hours after replacement at the NFZ hourly rate, not the pay cut for the same work)
+  chain's part                        P_c = M * share_c * capture                     (share_c = (revenue_c - nfz_c) / market; 0 for labs)
+  NFZ revenue lost                    N_c = nfz_c * net_loss_share_year (already has months and non-compliance)
   profit change                       dPi_c = P_c * margin_c * marg_mult - N_c * nfz_margin
-Year factors: 2027 = months_active/12 * (1 - noncompliance_2027) and the 2027 loss share; 2028 = (1 - noncompliance_2028).
+Year factors for M: 2027 = months_active/12 * (1 - noncompliance_2027); 2028 = (1 - noncompliance_2028).
 
 Priors (all E, the author's assumptions):
   doc_share   0.40–0.60  share of a private visit price paid to the doctor
@@ -52,9 +53,10 @@ def compute(df=None, facts=None, nfz=None, seed=2027):
     loss = {2027: df["net_loss_share_2027"], 2028: df["net_loss_share_2028"]}
     # supply: what doctors earn on hours moved to private, grossed up to the price patients pay
     supply = df["doctor_private_income_mln"] / th["doc_share"]
-    # demand: patients who leave the longer NFZ queue for a private visit (private_switch of the lost NFZ services,
-    # valued at the doctors' lost NFZ pay grossed up the same way); money moves only if both sides are there
-    demand = (-df["doctor_nfz_income_mln"]) * df["private_switch"] / th["doc_share"]
+    # demand: patients who leave the longer NFZ queue for a private visit: private_switch of the NFZ services that
+    # disappear (lost hours after replacement, at the NFZ hourly rate; the pay cut for the same work is not a lost
+    # service), grossed up the same way; money moves only if both sides are there
+    demand = df["lost_services_value_mln"] * df["private_switch"] / th["doc_share"]
     M = np.minimum(supply, demand)  # mln zł per year, steady state
     out_bind = float((demand < supply).mean())
     out = dict(meta=dict(n_runs=n, seed=seed, priors={k: list(v) for k, v in PRIORS.items()}, market_mln=market),
@@ -65,18 +67,19 @@ def compute(df=None, facts=None, nfz=None, seed=2027):
     out["demand_binds_share"] = out_bind
     by_model = df["behaviour_model"].to_numpy()
     for p in facts["players"]:
-        share = p["revenue_mln"] / market
+        nfz_mln = nfz[p["id"]]["amount_2025"] / 1e6
+        visits = p.get("sells_visits", True)  # laboratories do not sell doctors' hours
+        share = (p["revenue_mln"] - nfz_mln) / market if visits else 0.0  # private revenue only: the 32 bn market is private
         base_m = p.get("op_margin") or p.get("net_margin")
         margin = np.full(n, base_m) if base_m else th["unknown_margin"]
-        nfz_mln = nfz[p["id"]]["amount_2025"] / 1e6
         row = dict(id=p["id"], name=p["name"], revenue_mln=p["revenue_mln"], growth=p.get("growth"),
                    op_margin=p.get("op_margin"), net_margin=p.get("net_margin"), margin_used=base_m,
                    nfz_mln=round(nfz_mln, 1), nfz_share=nfz_mln / p["revenue_mln"], market_share=share,
-                   sites=p.get("sites"), src=p["src"], url=p["url"], years={})
+                   sites=p.get("sites"), src=p["src"], url=p["url"], note=p.get("note"), in_forecast=visits, years={})
         base_profit = p["revenue_mln"] * (base_m or 0.055)
         for y in (2027, 2028):
             priv = M * yf[y] * share * th["capture"]
-            lost = nfz_mln * loss[y] * yf[y]
+            lost = nfz_mln * loss[y]  # net_loss_share already includes the months in force and non-compliance
             dprof = priv * margin * th["marg_mult"] - lost * th["nfz_margin"]
             net_rev = priv - lost
             d = dict(priv_rev=q(priv), nfz_rev=q(-lost), net_rev=q(net_rev), d_profit=q(dprof),
@@ -87,8 +90,8 @@ def compute(df=None, facts=None, nfz=None, seed=2027):
         out["players"].append(row)
         # per-run 2028 values for the dashboard cross-filter (rounded, mln zł)
         row["runs_2028_profit"] = np.round(M * yf[2028] * share * th["capture"] * margin * th["marg_mult"]
-                                           - nfz_mln * loss[2028] * yf[2028] * th["nfz_margin"], 2).tolist()
-        row["runs_2028_rev"] = np.round(M * yf[2028] * share * th["capture"] - nfz_mln * loss[2028] * yf[2028], 1).tolist()
+                                           - nfz_mln * loss[2028] * th["nfz_margin"], 2).tolist()
+        row["runs_2028_rev"] = np.round(M * yf[2028] * share * th["capture"] - nfz_mln * loss[2028], 1).tolist()
     out["runs_2028_market"] = np.round(M * yf[2028], 1).tolist()
     return out
 

@@ -17,6 +17,7 @@ Usage: .venv/bin/python -m model.private_index   (needs data/raw/rpwdl/ipl/*.csv
 Only counts are written; no names or licence numbers leave data/raw.
 """
 import csv, json
+import re
 from collections import defaultdict
 from . import params as P
 
@@ -25,12 +26,47 @@ OUT = P.ROOT / "data" / "private_index_2026-12-12.json"
 KEEP_PRIOR = {"Радіологія і ядерна медицина", "Патоморфологія й лабораторія"}
 
 
+# "Dziedzina medycyny" in RPWDL is free text: degree marks, genitive case, word order and old names vary.
+_SYN = {
+    "otolaryngologia": "otorynolaryngologia", "laryngologia": "otorynolaryngologia",
+    "ortopedia i traumatologia": "ortopedia i traumatologia narządu ruchu",
+    "chirurgia urazowo-ortopedyczna": "ortopedia i traumatologia narządu ruchu",
+    "ginekologia i położnictwo": "położnictwo i ginekologia",
+    "anestezjologia i reanimacja": "anestezjologia i intensywna terapia", "anestezjologia": "anestezjologia i intensywna terapia",
+    "radiodiagnostyka": "radiologia i diagnostyka obrazowa",
+    "neurochirurgia i neurotraumatologia": "neurochirurgia",
+    "chemioterapia nowotworów": "onkologia kliniczna", "foniatria": "audiologia i foniatria",
+    "dermatologia": "dermatologia i wenerologia", "gruźlica i choroby płuc": "choroby płuc",
+}
+_WORD = {"chorób": "choroby", "położnictwa": "położnictwo", "płuc": "płuc", "narządu": "narządu", "ruchu": "ruchu"}
+
+
+def _word(w):
+    if w in _WORD:
+        return _WORD[w]
+    for a, b in (("ii", "ia"), ("ki", "ka"), ("yny", "yna"), ("nej", "na"), ("wej", "wa"), ("ych", "e"), ("ej", "a")):
+        if w.endswith(a) and len(w) > len(a) + 3:
+            return w[: -len(a)] + b
+    return w
+
+
+def norm(name):
+    """Lower case, no degree marks like "(II st.)", genitive -> nominative, known synonyms."""
+    n = re.sub(r"\s*\([^)]*\)", "", name.lower()).replace("...", "").strip()
+    n = " ".join(n.split())
+    if n in _SYN:
+        return _SYN[n]
+    n = " ".join(_word(w) for w in n.split())
+    return _SYN.get(n, n)
+
+
 def _match(field, crl_names):
+    f = norm(field)
     for c in crl_names:
         if c.endswith("..."):
-            if field.startswith(c[:-3]):
+            if f.startswith(norm(c[:-3])):
                 return True
-        elif field == c:
+        elif f == norm(c):
             return True
     return False
 
@@ -45,12 +81,17 @@ def build():
         if r["Zawód opis"] != "lekarz" or r["Data zak. dzialalnosci"] != "NULL":
             continue
         pwz, book = r["Numer prawa wykonywania zawodu"], r["Numer ksiegi"]
+        if not pwz or pwz == "NULL":
+            continue
         for f in [x.strip() for x in r["Dziedzina medycyny"].split(",") if x.strip()]:
             if book in office:
                 off_by_field[f].add(pwz)
             if book in inside:
                 in_by_field[f].add(pwz)
     titles = P.crl_titles()
+    all_crl = [c for cfg in P.SPECIALTIES.values() for c in cfg["crl"]]
+    unmatched = sum(len(v) for f, v in off_by_field.items() if not _match(f, all_crl))
+    matched = sum(len(v) for f, v in off_by_field.items() if _match(f, all_crl))
     rows = {}
     for name, cfg in P.SPECIALTIES.items():
         tot = sum(titles.get(f, 0) for f in cfg["crl"])
@@ -65,7 +106,8 @@ def build():
         r["priv"] = round(r["prior"] if n in KEEP_PRIOR else min(0.95, r["office_share"] * k), 3)
         r["source"] = "prior (E)" if n in KEEP_PRIOR else "RPWDL (B), level scaled to prior mean (E)"
     out = dict(date="2026-12-12", source="RPWDL 2.0, individual physician practices, active ledgers, export 2026-12-12; "
-               "CRL zestawienie nr 4 (30.11.2026)", scale_k=round(k, 4), specialties=rows)
+               "CRL zestawienie nr 4 (30.11.2026)", scale_k=round(k, 4),
+               office_fields_unmatched_share=round(unmatched / max(unmatched + matched, 1), 4), specialties=rows)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     return out
 

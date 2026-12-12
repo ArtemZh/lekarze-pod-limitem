@@ -22,6 +22,12 @@ PLAYERS = {
 }
 
 
+# names that contain the brand but belong to unrelated small firms (checked by hand, 12.12.2026; a NIP/REGON
+# whitelist would be stricter): LUX MEDICA / HALLUX-MED, the Lublin "Centrum Medyczne LUXMED", civil and general
+# partnerships and family practices that use "Lux-Med" in their name
+EXCLUDE = ["MEDICA", "HALLUX", "CENTRUM MEDYCZNE LUXMED", "S.C.", "SPÓŁKA JAWNA", "PARTNERZY", "TRZEMESZE", "LUX-MED SPÓŁKA"]
+
+
 def agreements(name, branch):
     p = CACHE / f"{name.replace(' ', '_')}_{branch}.json"
     if p.exists():
@@ -46,6 +52,8 @@ def main():
             for b in range(1, 17):
                 for a in agreements(nm, f"{b:02d}"):
                     key = a["code"] + a["branch"]
+                    if any(x in a["provider-name"].upper() for x in EXCLUDE):
+                        continue
                     if key in seen:
                         continue
                     seen.add(key)
@@ -57,7 +65,7 @@ def main():
                         providers=dict(sorted(((k, round(v, 2)) for k, v in providers.items()), key=lambda kv: -kv[1])))
         print(pid, round(total / 1e6, 1), "mln zł,", len(seen), "agreements", flush=True)
     (R / "data/private_players_nfz_2025.json").write_text(json.dumps(
-        dict(source="NFZ API app-umw-api, agreements 2025, provider name contains brand; fetched 2026-12-12",
+        dict(source="NFZ API app-umw-api, agreements 2025, provider name contains brand, unrelated look-alikes excluded (EXCLUDE); fetched 2026-12-12",
              players=res), ensure_ascii=False, indent=1))
 
 

@@ -1,19 +1,18 @@
 {
- "source": "NFZ API app-umw-api, agreements 2025, provider name contains brand; fetched 2026-12-12",
+ "source": "NFZ API app-umw-api, agreements 2025, provider name contains brand, unrelated look-alikes excluded (EXCLUDE); fetched 2026-12-12",
  "players": {
   "luxmed": {
-   "amount_2025": 732604005.59,
-   "n_agreements": 166,
+   "amount_2025": 679939033.45,
+   "n_agreements": 138,
    "by_service": {
     "Leczenie szpitalne": 416528611.75,
-    "Ambulatoryjna opieka specjalistyczna": 202325224.37,
-    "Profilaktyczne programy zdrowotne": 33051651.14,
-    "Podstawowa Opieka Zdrowotna": 26429382.99,
-    "Rehabilitacja lecznicza": 22571081.47,
-    "Programy pilotażowe": 11334668.25,
-    "Leczenie stomatologiczne": 9623986.42,
-    "Świadczenia pielęgnacyjne i opiekuńcze": 5007403.08,
-    "Opieka paliatywna i hospicyjna": 4106201.12,
+    "Ambulatoryjna opieka specjalistyczna": 181214219.13,
+    "Profilaktyczne programy zdrowotne": 26473061.48,
+    "Podstawowa Opieka Zdrowotna": 22349274.32,
+    "Rehabilitacja lecznicza": 12573895.47,
+    "Leczenie stomatologiczne": 9091632.19,
+    "Programy pilotażowe": 6086733.31,
+    "Świadczenia pielęgnacyjne i opiekuńcze": 3995810.8,
     "Świadczenia zdrowotne kontraktowane odrębnie": 840089.8,
     "Opieka psychiatryczna i leczenie uzależnień": 785705.2,
     "Zaopatrzenie w wyroby medyczne": 0.0
@@ -21,7 +20,6 @@
    "providers": {
     "LUX MED ONKOLOGIA SPÓŁKA Z O.O.": 391300302.17,
     "LUX MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 180108613.45,
-    "CENTRUM MEDYCZNE LUXMED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 36062183.99,
     "LUX MED SP. Z O.O.": 22056901.11,
     "NIEPUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ LUX MED": 18057652.86,
     "LUX MED": 13638891.65,
@@ -30,18 +28,9 @@
     "LUX MED SZPITAL KRAKÓW SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 7675449.9,
     "LUX MED ONKOLOGIA": 7526040.33,
     "LUX MED SZPITAL GDAŃSK SPÓŁKA AKCYJNA": 7314773.94,
-    "LUX MEDICA": 4818415.57,
     "LUXMED-UZDROWISKO NAŁĘCZÓW SP. Z O.O.": 4705370.23,
-    "NZOZ \"LUX-MED\" RENATA CELAREK SPÓŁKA JAWNA": 4522511.89,
     "\"LUX MED CENTRUM OPIEKI I REHABILITACJI\" SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 3632537.83,
-    "LUX-MEDICA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 2448161.15,
-    "LUX MED - SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 2379214.56,
-    "HALLUX-MED": 1934519.14,
-    "LUXMEDICA MEDYCYNA RODZINNA": 1164817.16,
-    "\"LUX MED\" S.C.": 1011592.28,
-    "NZOZ   TRZEMESZEŃSKA   RODZINNO- SPECJALISTYCZNA   PRZYCHODNIA   LEKARSKA  \"LUXMED\"": 466004.5,
-    "PRZYCHODNIA LUXMED LEKARZE MAJCHER, TYMEC, GENEJA-KRÓL I PARTNERZY": 222672.46,
-    "LUX-MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 14094.0
+    "LUX MED - SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": 2379214.56
    }
   },
   "medicover": {

@@ -315,7 +315,7 @@ function drawMoney(){
   const host = document.getElementById("pMoneyB");
   if (ST.money === "c" && DD.pm){
     host.innerHTML = sub2("cChains", tr("Зміна операційного прибутку, 2028", "Change in operating profit, 2028", "Zmiana zysku operacyjnego, 2028"), 1);
-    dotRows(document.getElementById("cChains"), DD.pm.map(c => rowOf("pm_" + c.id, c.name, {extra: tr("Нова приватна виручка мінус втрати на договорах NFZ; частка ринку × 0,6–1,4. Розділ 07·1 статті", "New private revenue minus losses on NFZ contracts; market share × 0.6–1.4. Article section 07·1", "Nowe przychody prywatne minus straty na umowach NFZ; udział w rynku × 0,6–1,4. Rozdział 07·1 artykułu")})), mln, {zero: true});
+    dotRows(document.getElementById("cChains"), DD.pm.map(c => rowOf("pm_" + c.id, c.name, {extra: tr("Зміна операційного прибутку: маржа на новій приватній виручці мінус маржа, втрачена на договорах NFZ. Розділ 07·1 статті", "Change in operating profit: margin on new private revenue minus margin lost on NFZ contracts. Article section 07·1", "Zmiana zysku operacyjnego: marża na nowych przychodach prywatnych minus marża utracona na umowach NFZ. Rozdział 07·1 artykułu")})), mln, {zero: true});
     return;
   }
   host.innerHTML = sub2("cWallet", "", 3) + sub2("cRich", tr("Дуже високі доходи з NFZ, лікарів", "Very high NFZ income, doctors", "Bardzo wysokie dochody z NFZ, lekarze"), 2.6);

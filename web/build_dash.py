@@ -94,9 +94,9 @@ DD["fact"] = fact
 pmk = json.load(open(ROOT / "results/private_market.json"))
 assert len(pmk["runs_2028_market"]) == len(runs)
 DD["o"]["pm_market"] = sig(pmk["runs_2028_market"])
-for pl in pmk["players"]:
+for pl in [x for x in pmk["players"] if x.get("in_forecast", True)]:
     DD["o"]["pm_" + pl["id"]] = sig(pl["runs_2028_profit"])
-DD["pm"] = [dict(id=pl["id"], name=pl["name"]) for pl in pmk["players"]]
+DD["pm"] = [dict(id=pl["id"], name=pl["name"]) for pl in pmk["players"] if pl.get("in_forecast", True)]
 # sanity: breakdown rows follow runs.csv rows (same seed order) — national loss ≈ weighted specialty loss
 assert len(DD["bd"]["spec"]) == len(runs)
 

@@ -87,7 +87,7 @@ registry = [
     dict(id="ASS-NUR-01", key=None, text="Медсестри: розподіл годин проведено через дві точки NIPiP (≥50 год — 26,3 %, ≥60 год — 10,2 %), хвіст — lognormal або log-t(4)", range="2 варіанти", grade="C/E"),
     dict(id="ASS-ALLOW", key=None, text="Частка лікарів, яким заклад може дати надбавку понад межу, — за спеціальністю", range="0,12–0,35", grade="E"),
     dict(id="ASS-JOB-02", key=None, text="Додаткові місця роботи — цивільно-правові договори", range="85 %", grade="E"),
-    dict(id="ASS-PRM-01", key=None, text="Приватні мережі: лікар отримує 40–60 % ціни прийому; мережі беруть свою частку ринку нових грошей × 0,6–1,4; маржа на додатковій виручці × 1–2 від середньої; на послугах NFZ, що зникають, втрачають 0–10 % маржі; нові гроші = менше з пропозиції лікарів і попиту пацієнтів", range="—", grade="E"),
+    dict(id="ASS-PRM-01", key=None, text="Приватні мережі: лікар отримує 40–60 % ціни прийому; мережі беруть свою частку ринку нових грошей × 0,6–1,4; маржа на додатковій виручці × 1–2 від середньої; на послугах NFZ, що зникають, втрачають 0–10 % маржі; нові гроші = менше з пропозиції лікарів і попиту пацієнтів; попит — частка послуг NFZ, що зникли після заміщення (без зниження оплати); частка ринку — від приватної виручки (без NFZ); лабораторії не враховано", range="—", grade="E"),
     dict(id="ASS-UOP-01", key=None, text="Розкид оплати за трудовим договором: σ = 0,42 (AOTMiT: «трохи понад 2 %» мають понад 50 тис.)", range="0,42", grade="C"),
 ] + registry
 
@@ -200,7 +200,7 @@ LANGS = ("uk", "en", "pl")
 geo = json.load(open(ROOT / "data/geo/woj-plane.json"))
 dash = json.load(open(ROOT / "results/dash.json")) if (ROOT / "results/dash.json").exists() else None
 pm = json.load(open(ROOT / "results/private_market.json"))
-pm = dict(pm, players=[{k: v for k, v in r.items() if not k.startswith("runs_")} for r in pm["players"]])
+pm = dict(pm, players=[{k: v for k, v in r.items() if not k.startswith("runs_") and k != "note"} for r in pm["players"]])  # notes: app.js, per language
 pm.pop("runs_2028_market", None)
 pm["meta"] = {k: v for k, v in pm["meta"].items() if k != "priors"}
 shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash, pm=pm,
