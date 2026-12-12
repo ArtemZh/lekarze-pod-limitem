@@ -398,83 +398,138 @@ section{margin-bottom:var(--sp-xl);scroll-margin-top:76px}
 
 /* Limity dla medyków: dashboard styles on top of tokens/style/ml.css. */
 body{background:var(--ground)}
-#dashRoot{max-width:1360px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.dh-top{max-width:900px;margin-bottom:18px}
-.dh-back{font:500 13px var(--sans);color:var(--ink-2);text-decoration:none}
+#dashRoot{box-sizing:border-box;padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+/* one screen: header · filters | tiles · view bar · panels */
+.dh-fit #dashRoot{height:100vh;overflow:hidden;padding-block:12px;grid-template-columns:336px minmax(0,1fr);grid-template-rows:44px 112px 32px minmax(0,1fr);grid-template-areas:"top top" "side tiles" "side vbar" "side pan";column-gap:16px}
+.dh-fit .dh-top{grid-area:top}.dh-fit .dh-side{grid-area:side}.dh-fit .dh-tiles{grid-area:tiles}.dh-fit .dh-vbar{grid-area:vbar}.dh-fit .dh-panels{grid-area:pan}
+@media(max-height:900px){.dh-fit #dashRoot{padding-block:10px;row-gap:10px;grid-template-columns:312px minmax(0,1fr);grid-template-rows:40px 96px 30px minmax(0,1fr)}}
+
+.dh-top{display:flex;align-items:center;gap:16px;min-width:0;border-bottom:1px solid var(--rule)}
+.dh-back{font:500 13px var(--sans);color:var(--ink-2);text-decoration:none;white-space:nowrap}
 .dh-back:hover{color:var(--ink);text-decoration:underline}
-.dh-top h1{font:700 clamp(24px,3.2vw,34px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink);margin:10px 0 8px;text-wrap:balance}
-.dh-lede{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:72ch;margin:0 0 8px}
-.dh-legend{font-size:12.5px;color:var(--ink-3);margin:0}
-.dh-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
-.dh-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:14px}
-.dh-main{min-width:0}
-.dh-block{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:12px}
-.dh-h{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.dh-f{display:flex;flex-direction:column;gap:5px;border-radius:var(--r-sm);padding:4px;margin:-4px}
+.dh-top h1{font:700 18px/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink);margin:0;white-space:nowrap}
+.dh-subt{font:500 12px var(--mono);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.dh-legend{display:flex;gap:6px;white-space:nowrap}
+.dh-help{white-space:nowrap}
+
+.dh-side{min-height:0;overflow-y:auto;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.dh-block{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--rule);padding-top:8px}
+.dh-h{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.dh-tog{background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:24px}
+.dh-tog::before{content:"▸";font-size:11px}
+.dh-onco-g.open .dh-tog::before{content:"▾"}
+.dh-onco-g:not(.open) .dh-params{display:none}
+.dh-params{display:flex;flex-direction:column;gap:4px}
+.dh-f{border-radius:var(--r-sm);padding:2px 4px;margin:-2px -4px}
 .dh-f.flash{animation:dhflash 1.6s ease-out}
 @keyframes dhflash{0%,40%{background:var(--c-blue-s)}100%{background:transparent}}
-.dh-fl{font:600 13px/1.3 var(--sans);color:var(--ink)}
+.dh-p{display:flex;flex-direction:column;gap:2px}
+.dh-row{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:8px}
+.dh-fl{font:600 12px/1.25 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help}
 .dh-fs{font-size:11.5px;line-height:1.4;color:var(--ink-3)}
-.dh-i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--rule-2);font:600 10px var(--mono);color:var(--ink-3);cursor:help;vertical-align:1px}
-.dh-mh{width:100%;display:block}
 .dh-seg{display:flex;width:100%}
-.dh-seg button{flex:1;padding:6px 4px;min-height:30px}
+.dh-seg button{flex:1;padding:2px 4px;min-height:24px;font-size:12px;position:relative;overflow:hidden}
 .dh-seg button[aria-pressed="true"]{background:var(--c-blue-s);color:#1d3f86;font-weight:600}
-.dh-presets{display:flex;flex-direction:column;gap:6px}
-.dh-presets .ml-btn{text-align:left;min-height:32px}
+.dh-ter .fill{position:absolute;left:0;bottom:0;height:3px;background:var(--s1);opacity:.5;pointer-events:none}
+.dh-ter span{position:relative}
+.dh-presets{display:flex;flex-wrap:wrap;gap:4px}
+.dh-presets .ml-btn{min-height:26px;padding:3px 9px;font-size:12px}
 .dh-presets .ml-btn[aria-pressed="true"]{background:var(--c-blue-s);border-color:var(--s1);color:#1d3f86;font-weight:600}
-.dh-chk{display:flex;gap:8px;align-items:flex-start;font:500 13px/1.35 var(--sans);color:var(--ink);cursor:pointer}
-.dh-chk input{margin-top:2px;width:16px;height:16px}
-.dh-reset{align-self:flex-start}
-.dh-count{display:flex;flex-direction:column;gap:6px}
-.dh-cn{font-size:13px;color:var(--ink-2)}
-.dh-cn b{font:700 26px var(--sans);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dh-chk{display:flex;gap:8px;align-items:center;font:500 12px/1.3 var(--sans);color:var(--ink);cursor:pointer}
+.dh-chk input{width:16px;height:16px;margin:0}
+.dh-chk em{font-style:normal;color:var(--ink-3)}
+.dh-count{display:flex;flex-direction:column;gap:5px}
+.dh-cn{font-size:13px;color:var(--ink-2);display:flex;align-items:baseline;gap:6px}
+.dh-cn b{font:700 24px var(--sans);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dh-link{margin-left:auto;background:none;border:0;padding:0;font:500 12px var(--sans);color:var(--ink-2);text-decoration:underline;cursor:pointer}
 .dh-cbar{height:6px;border-radius:3px;background:var(--paper-2);overflow:hidden}
 .dh-cbar i{display:block;height:100%;background:var(--s1);border-radius:3px}
 .dh-cs{font-size:12px;color:var(--ink-2)}
 .dh-cs.few span{color:var(--warn)}
 .dh-cs.bad{color:var(--gone)}
-.dh-tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;margin-bottom:12px}
-.dh-tabs button{font:500 14px var(--sans);color:var(--ink-2);background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;cursor:pointer;white-space:nowrap;min-height:40px}
-.dh-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--act);font-weight:600}
-.dh-tabs button:focus-visible,.dh-side button:focus-visible{outline:2px solid var(--act);outline-offset:1px}
-.dh-note{font-size:13px;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-sm);padding:8px 12px;margin-bottom:12px}
-.dh-note.few{border-left:3px solid var(--warn)}
-.dh-note.bad{border-left:3px solid var(--gone);color:var(--ink)}
-.dh-tiles{margin-top:0}
-.dh-tile .big{font-size:28px}
+.dh-side button:focus-visible,.dh-views button:focus-visible{outline:2px solid var(--act);outline-offset:1px}
+
+.dh-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:0}
+.dh-tile{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:8px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper);padding:10px 12px;min-height:0;overflow:hidden}
+.dh-tile .tl{min-width:0;display:flex;flex-direction:column;gap:2px}
+.dh-tile .lab{font:500 12px/1.3 var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-tile .big{font:700 26px/1.1 var(--sans);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .dh-tile.bad .big{color:var(--ink-3)}
-.dh-tile .lab{margin:0 0 6px}
-.dh-delta{font:500 11.5px var(--mono);color:var(--ink-2);margin-top:3px}
-.dh-th{width:100%;display:block;margin-top:8px}
-.dh-assume,.dh-assume-fig{background:repeating-linear-gradient(135deg,var(--paper) 0 8px,var(--ground) 8px 16px)}
-.dh-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);margin:4px 0 2px}
-.dh-key span{display:inline-flex;align-items:center;gap:6px}
+.dh-tile .rng{font:500 11px var(--mono);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-tile .dlt{font:500 11px var(--mono);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-th{width:100%;height:100%;display:block;min-height:0}
+@media(max-height:900px){.dh-tile .big{font-size:22px}.dh-tile{padding:8px 10px}}
+
+.dh-vbar{display:flex;align-items:center;gap:16px;min-width:0}
+.dh-views{flex:none}
+.dh-views button{min-height:28px;padding:3px 14px;font-size:13px}
+.dh-views button[aria-pressed="true"]{background:var(--c-blue-s);color:#1d3f86;font-weight:600}
+.dh-key{flex:1 1 0;display:flex;flex-wrap:nowrap;gap:14px;font-size:12px;color:var(--ink-2);overflow:hidden;min-width:0}
+.dh-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .dh-key i{display:inline-block}
 .dh-key .dot{width:10px;height:10px;border-radius:50%;background:var(--s1);box-shadow:-9px 0 0 -3px var(--s1),9px 0 0 -3px var(--s1);margin:0 8px}
 .dh-key .dia{width:8px;height:8px;background:var(--ink-3);transform:rotate(45deg)}
 .dh-key .sq{width:12px;height:10px;border-radius:2px}
 .dh-key .sq.s{background:var(--s1)}
 .dh-key .sq.a{background:var(--neutral)}
-.dh-key .ln{width:2px;height:12px;background:var(--ink)}
+.dh-warn{margin-left:auto;font:600 12px var(--sans);color:var(--ink-2);white-space:nowrap;border-left:3px solid var(--warn);padding-left:8px}
+
+.dh-panels{display:grid;gap:12px;min-height:0}
+.dh-panels.eff{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:340px}
+.dh-panels.reg{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+.dh-fit .dh-panels.eff{grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+.dh-fit .dh-panels.reg{grid-template-columns:minmax(0,520fr) minmax(0,812fr);grid-template-rows:minmax(0,1fr)}
+.dp{display:flex;flex-direction:column;gap:2px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--paper);padding:8px 12px 6px;min-height:0;min-width:0;overflow:hidden}
+.dp-h{display:flex;align-items:center;gap:8px;min-width:0}
+.dp-t{font:600 13px/1.25 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-sp{flex:1}
+.dp-h .dh-seg{width:auto}
+.dp-h .dh-seg button{padding:2px 10px}
+.dp-s{font-size:11.5px;line-height:1.3;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.dp-b>svg{display:block}
+.dp-sub{display:flex;flex-direction:column;min-height:0}
+.dp-c{font:600 11.5px var(--sans);color:var(--ink-2);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.dp-b .c{flex:1;min-height:0;min-width:0}
+.dp-ctl{margin:0 0 4px}
+.dp-ctl .dh-seg button{font-size:11.5px;padding:2px 4px}
+.dp-onco{display:flex;flex-direction:column;gap:4px}
+.dp-onco .dh-link{margin-left:auto;font-size:11.5px}
+.dp-voiv .dp-two{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:6px}
+.dh-onco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:repeating-linear-gradient(135deg,var(--paper) 0 8px,var(--ground) 8px 16px);border-radius:var(--r-sm);padding:6px}
+.dh-onco>div{min-width:0}
+.dh-onco .lab{font-size:11px;line-height:1.25;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dh-onco .v{font:600 12.5px/1.25 var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+.dh-modal{width:min(960px,92vw);max-height:86vh;border:1px solid var(--rule-2);border-radius:var(--r-md);background:var(--paper);color:var(--ink);padding:0}
+.dh-modal::backdrop{background:rgba(20,24,32,.45)}
+.dh-modal[open]{display:flex;flex-direction:column}
+.dh-mhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.dh-mbody{overflow-y:auto;padding:4px 20px 20px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.dh-mbody h3{font:600 15px var(--sans);color:var(--ink);margin:18px 0 6px}
+.dh-mbody p{margin:0 0 8px;max-width:80ch}
 .dh-chain{margin:6px 0 12px;padding-left:20px;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .dh-chain li{margin:2px 0}
 .dh-r{font:500 11.5px var(--mono);color:var(--ink-3);white-space:nowrap}
-.dh-onco{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.dh-onco>div{border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--ground);padding:10px 12px;min-width:0}
-.dh-onco .lab{font-size:12.5px;color:var(--ink-2)}
-.dh-onco .v{font:600 17px var(--sans);color:var(--ink-2);margin:4px 0 2px;font-variant-numeric:tabular-nums}
-.dh-onco .rng{font:500 11px var(--mono);color:var(--ink-3)}
 .dh-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 .dh-tbl th{font:600 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);text-align:left;border-bottom:1px solid var(--rule-2);padding:6px 8px}
 .dh-tbl td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top;color:var(--ink)}
 .dh-tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.dh-foot{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--ink-2);max-width:90ch}
-.dh-foot p{margin:0 0 8px}
 @media(max-width:900px){
-  .dh-grid{grid-template-columns:1fr}
-  .dh-side{position:static;max-height:none}
+  .dh-top{flex-wrap:wrap;gap:6px 12px;padding-bottom:8px}
+  .dh-top h1{white-space:normal}
+  .dh-subt{white-space:normal;flex-basis:100%}
+  .dh-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dh-tile{grid-template-columns:1fr}.dh-th{height:50px}
+  .dh-vbar{flex-wrap:wrap}.dh-warn{margin-left:0}
+  .dh-panels.eff{grid-template-columns:1fr}
+  .dh-key{flex-wrap:wrap}
 }
+@media(min-width:901px){.dh-panels.reg{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+.dh-panels.reg>.dp{min-height:640px}
+.dh-fit .dh-panels.reg>.dp{min-height:0}
+.dh-top .langsw{position:static;margin:0}
+.dp-h .dh-seg button{white-space:nowrap}
 
 html,body{background:#fff;color-scheme:light}
 </style>
@@ -562,7 +617,7 @@ DD.filters.forEach(key => { const p = DD.priors[key]; TER[key] = Int8Array.from(
 const ALL = d3.range(N);
 
 /* ---------- state ---------- */
-const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, tab: "over", sens: "net_loss_share_2028", reg: "loss"};
+const ST = {beh: new Set(), pop: new Set(), scope: new Set(), ter: {}, calib: false, view: "eff", sens: "net_loss_share_2028", reg: "loss"};
 DD.filters.forEach(key => ST.ter[key] = new Set());
 let SEL = ALL;
 function select(){
@@ -594,43 +649,40 @@ const ivTxt = (st, f) => st.lo == null ? "—" : `${f(st.lo)} … ${f(st.hi)}`;
 const ivName = st => st.lvl === "ok" ? "5–95% przebiegów" : st.lvl === "few" ? "25–75% przebiegów (mało przebiegów)" : "brak przedziału: za mało przebiegów";
 
 /* ---------- tooltip ---------- */
-function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 280) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 280) + "px"; const th = tip.offsetHeight || 80; tip.style.top = (e.clientY + 14 + th > innerHeight - 8 ? Math.max(8, e.clientY - th - 10) : e.clientY + 14) + "px"; }
 const hideTip = () => { tip.style.opacity = 0; };
 const _cv = document.createElement("canvas").getContext("2d");
 const tw = (t, px = 12) => { _cv.font = `${px}px Inter, sans-serif`; return _cv.measureText(t).width; };
 const fit = (t, max, px = 12) => { if (tw(t, px) <= max) return t; while (t.length > 3 && tw(t + "…", px) > max) t = t.slice(0, -1); return t + "…"; };
 
-/* ---------- shell ---------- */
-const TABS = [["over", "Przegląd"], ["docs", "Lekarze"],
-  ["pat", "Pacjenci i pieniądze"], ["reg", "Specjalności i regiony"],
-  ["trust", "Zaufanie do modelu"]];
-const badge = {F: `<span class="badge fact">${"fakt"}</span>`, E: `<span class="badge est">${"szacunek modelu"}</span>`, A: `<span class="badge disp">${"założenie"}</span>`};
+/* ---------- shell: one screen (header · filters | tiles · view bar · 6 panels) ---------- */
+const badge = {F: `<span class="badge fact">${"fakt"}</span>`, E: `<span class="badge est">${"szacunek"}</span>`, A: `<span class="badge disp">${"założenie"}</span>`};
+const VIEWS = [["eff", "Skutki"], ["reg", "Specjalności i regiony"]];
 const art = root.dataset.article;
 root.innerHTML = `
 <header class="dh-top">
-  <a class="dh-back" href="${art}">← ${"Artykuł „Limity dla medyków”"}</a>
+  <a class="dh-back" href="${art}">← ${"Artykuł"}</a>
   <h1>${"Co pokaże model przy innych założeniach"}</h1>
-  <p class="dh-lede">${`Mikrosymulacja polskiej ustawy o limitach godzin i wynagrodzeń lekarzy: ${nf.format(N)} przebiegów po ${nf.format(DD.agents)} syntetycznych lekarzy. Każdy przebieg to jedna kombinacja nieznanych założeń. Filtry po lewej wybierają przebiegi, a wykresy pokazują, co z nich wynika.`}</p>
-  <p class="dh-legend">${badge.F} ${"dane z rejestrów i raportów"} · ${badge.E} ${"liczba z przedziałem"} · ${badge.A} ${"przyjęte przez autora, nie zmierzone"}</p>
+  <span class="dh-subt">${nf.format(N)} ${"przebiegów"} × ${nf.format(DD.agents)} ${"syntetycznych lekarzy"} · ${"dane z"} ${esc(DD.date.split("-").reverse().join("."))}</span>
+  <span class="dh-legend">${badge.F}${badge.E}${badge.A}</span>
+  <button type="button" class="ml-btn dh-help" id="dhHelp">${"Jak czytać · metoda"}</button>
 </header>
-<div class="dh-grid">
-  <aside class="dh-side" id="dhSide" aria-label="${"Filtry"}"></aside>
-  <main class="dh-main">
-    <nav class="dh-tabs" role="tablist">${TABS.map(([id, t]) => `<button role="tab" id="tab-${id}" aria-controls="pane" data-tab="${id}">${t}</button>`).join("")}</nav>
-    <div id="dhNote" class="dh-note" role="status"></div>
-    <section id="pane" role="tabpanel"></section>
-    <footer class="dh-foot">
-      <p><b>${"Jak czytać."}</b> ${"„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo: zakresy ustalił autor, równomiernie. Węższy przedział po filtrowaniu oznacza, że ustaliliście część założeń, a nie że model stał się pewniejszy."}</p>
-      <p>${"Przedziały: 200+ przebiegów — 5–95%; 50–199 — tylko 25–75%; poniżej 50 — bez przedziału."} ${"Dane modelu zamrożone"} ${esc(DD.date.split("-").reverse().join("."))}.</p>
-    </footer>
-  </main>
-</div>`;
-const side = document.getElementById("dhSide"), pane = document.getElementById("pane"), note = document.getElementById("dhNote");
+<aside class="dh-side" id="dhSide" aria-label="${"Filtry"}"></aside>
+<div class="dh-tiles" id="dhTiles"></div>
+<div class="dh-vbar">
+  <div class="ml-seg dh-views" role="tablist">${VIEWS.map(([id, t]) => `<button type="button" role="tab" data-view="${id}">${t}</button>`).join("")}</div>
+  <div class="dh-key"><span><i class="sq s"></i>${"wybrane przebiegi"}</span><span><i class="sq a"></i>${"wszystkie"}</span><span><i class="dot"></i>${"mediana i przedział"}</span><span><i class="dia"></i>${"mediana wszystkich"}</span></div>
+  <div class="dh-warn">${"Udział przebiegów ≠ prawdopodobieństwo"}</div>
+</div>
+<section class="dh-panels" id="pane"></section>
+<dialog class="dh-modal" id="dhModal"><div class="dh-mhead"><b>${"Jak czytać · metoda"}</b><button type="button" class="ml-btn" id="dhClose">${"Zamknij"} ✕</button></div><div class="dh-mbody" id="dhMbody"></div></dialog>`;
+const side = document.getElementById("dhSide"), pane = document.getElementById("pane"), modal = document.getElementById("dhModal");
+const FIT = () => innerWidth >= 1200 && innerHeight >= 700;
 
 /* ---------- sidebar ---------- */
 const PRESETS = [
-  {id: "all", t: "Wszystkie przebiegi", f: {}},
-  {id: "slowB", t: "Wolne zastępstwa + przeniesienie do prywatnego", f: {beh: ["B"], ter: {replacement_2028: [0]}}},
+  {id: "all", t: "Wszystkie", f: {}},
+  {id: "slowB", t: "Wolne zastępstwa + prywatne", f: {beh: ["B"], ter: {replacement_2028: [0]}}},
   {id: "strict", t: "Ścisła kontrola", f: {ter: {noncompliance_2028: [0], allowance_uptake: [0]}}},
   {id: "exit", t: "Masowe wyjście z NFZ", f: {beh: ["C"], ter: {exitnfz_drop: [2]}}},
   {id: "opt", t: "Optymistyczny", f: {ter: {replacement_2028: [2], react_sev_half: [2]}}},
@@ -640,155 +692,171 @@ function applyPreset(p){
   DD.filters.forEach(key => ST.ter[key] = new Set((p.f.ter || {})[key] || []));
   update();
 }
-function seg(group, items){
-  return `<div class="ml-seg dh-seg" data-group="${group}">${items.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join("")}</div>`;
+function seg(group, items, extra = ""){
+  return `<div class="ml-seg dh-seg" data-group="${group}" ${extra}>${items.map(([v, t, ti]) => `<button type="button" data-v="${v}" aria-pressed="false"${ti ? ` title="${esc(ti)}"` : ""}>${t}</button>`).join("")}</div>`;
 }
 function affects(key){
   return Object.keys(SENS_OUT).filter(y => { const s = DD.sens[y]; const j = s.names.indexOf(key); return j >= 0 && s.S1[j] >= 0.03; }).map(y => SENS_OUT[y]);
 }
+function paramRow(key){
+  const p = DD.priors[key], th = [0, 1, 2].map(t => p.lo + (p.hi - p.lo) * t / 3), rng = t => `${fx(th[t], 2)}–${fx(t < 2 ? th[t + 1] : p.hi, 2)}`;
+  const aff = affects(key);
+  const tipTxt = `${esc(L3(p.l))}<br>${"Zakres"}: ${fx(p.lo, 2)}–${fx(p.hi, 2)} · ${"klasa"} ${p.g}<br>${aff.length ? "Wyraźnie wpływa na: " + aff.join(", ") : "Prawie nie wpływa na główne wyniki"}`;
+  return `<div class="dh-f dh-p" id="f-${key}"><div class="dh-fl" data-tip="${tipTxt}">${esc(pname(key))}</div>
+    <div class="ml-seg dh-seg dh-ter" data-group="ter" data-key="${key}">${[0, 1, 2].map(t => `<button type="button" data-v="${t}" aria-pressed="false" title="${rng(t)}"><i class="fill"></i><span>${TERL[t]}</span></button>`).join("")}</div></div>`;
+}
 function buildSide(){
-  const groups = [
-    ["Główne założenia", DD.filters.slice(0, 7)],
-    ["Dla onkologii", DD.filters.slice(7)],
-  ];
+  const main = DD.filters.slice(0, 7), onco = DD.filters.slice(7);
   side.innerHTML = `
   <div class="dh-count" id="dhCount"></div>
   <div class="dh-block"><div class="dh-h">${"Gotowe scenariusze"}</div>
     <div class="dh-presets">${PRESETS.map(p => `<button type="button" class="ml-btn" data-preset="${p.id}">${p.t}</button>`).join("")}</div></div>
   <div class="dh-block"><div class="dh-h">${"Scenariusze modelu"}</div>
-    <div class="dh-f" id="f-behaviour_model"><div class="dh-fl">${CATL.behaviour_model}</div>${seg("beh", ["A", "B", "C"].map(x => [x, x]))}
-      <div class="dh-fs">${["A", "B", "C"].map(x => `${x}: ${esc(L3(DD.beh[x]))}`).join("<br>")}</div></div>
-    <div class="dh-f" id="f-population"><div class="dh-fl">${CATL.population}</div>${seg("pop", ["l", "m", "h"].map(x => [x, POPL[x]]))}
-      <div class="dh-fs">${"Ilu lekarzy pracuje bardzo dużo godzin. To nie „mało czy dużo lekarzy”."}</div></div>
-    <div class="dh-f" id="f-hours_scope_all"><div class="dh-fl">${CATL.hours_scope_all}</div>${seg("scope", [["1", SCOPEL["1"]], ["0", SCOPEL["0"]]])}
-      <div class="dh-fs">${"Niepewność prawna co do wykładni ustawy, 50/50."}</div></div>
+    <div class="dh-f dh-row" id="f-behaviour_model"><div class="dh-fl" data-tip="${esc(CATL.behaviour_model)}<br>${["A", "B", "C"].map(x => `${x}: ${esc(L3(DD.beh[x]))}`).join("<br>")}">${"Zachowanie"}</div>${seg("beh", ["A", "B", "C"].map(x => [x, x, L3(DD.beh[x])]))}</div>
+    <div class="dh-f dh-row" id="f-population"><div class="dh-fl" data-tip="${esc(CATL.population)}: ${"ilu lekarzy pracuje bardzo dużo godzin; to nie „mało czy dużo lekarzy”"}">${"Ogon godzin"}</div>${seg("pop", ["l", "m", "h"].map(x => [x, POPL[x]]))}</div>
+    <div class="dh-f dh-row" id="f-hours_scope_all"><div class="dh-fl" data-tip="${esc(CATL.hours_scope_all)}: ${"niepewność prawna, 50/50"}">${"Prywatne w limicie"}</div>${seg("scope", [["1", SCOPEL["1"]], ["0", SCOPEL["0"]]])}</div>
   </div>
-  ${groups.map(([h, keys]) => `<div class="dh-block"><div class="dh-h">${h} ${badge.A}</div>${keys.map(key => {
-    const p = DD.priors[key], th = [0, 1, 2].map(t => p.lo + (p.hi - p.lo) * t / 3);
-    const rng = t => `${fx(th[t], 2)}–${fx(t < 2 ? th[t + 1] : p.hi, 2)}`;
-    const aff = affects(key);
-    return `<div class="dh-f" id="f-${key}"><div class="dh-fl" title="${esc(L3(p.l))}">${esc(pname(key))} <span class="dh-i" data-tip="${esc(L3(p.l))}<br>${"Zakres"}: ${fx(p.lo, 2)}–${fx(p.hi, 2)} · ${"klasa"} ${p.g}">i</span></div>
-      <svg class="dh-mh" data-key="${key}" height="26" aria-hidden="true"></svg>
-      <div class="ml-seg dh-seg dh-ter" data-group="ter" data-key="${key}">${[0, 1, 2].map(t => `<button type="button" data-v="${t}" aria-pressed="false" title="${rng(t)}">${TERL[t]}</button>`).join("")}</div>
-      <div class="dh-fs">${aff.length ? "Wyraźnie wpływa na: " + aff.join(", ") : "Prawie nie wpływa na główne wyniki"}</div></div>`;
-  }).join("")}</div>`).join("")}
-  <div class="dh-block"><label class="dh-chk"><input type="checkbox" id="fCalib"> ${"Tylko dobrze skalibrowane przebiegi"}</label>
-    <div class="dh-fs">${"Odrzuca przebiegi, w których model gorzej odtwarza dane Deloitte, AOTMiT i NIL (błąd > 0,05). Test odporności."}</div></div>
-  <button type="button" class="ml-btn dh-reset" id="fReset">${"Wyczyść filtry"}</button>`;
+  <div class="dh-block"><div class="dh-h">${"Założenia"} ${badge.A}</div><div class="dh-params">${main.map(paramRow).join("")}</div></div>
+  <div class="dh-block dh-onco-g${innerHeight >= 900 ? " open" : ""}" id="oncoG"><button type="button" class="dh-h dh-tog" id="oncoTog">${"Dla onkologii"} (${onco.length})</button><div class="dh-params">${onco.map(paramRow).join("")}</div></div>
+  <div class="dh-block"><label class="dh-chk"><input type="checkbox" id="fCalib"> <span>${"Tylko dobrze skalibrowane"} <em id="calNote"></em></span></label></div>`;
   side.addEventListener("click", e => {
+    if (e.target.closest("#oncoTog")){ document.getElementById("oncoG").classList.toggle("open"); return; }
+    if (e.target.closest("#fReset")){ applyPreset(PRESETS[0]); return; }
     const pb = e.target.closest("[data-preset]"); if (pb){ applyPreset(PRESETS.find(p => p.id === pb.dataset.preset)); return; }
-    if (e.target.id === "fReset"){ applyPreset(PRESETS[0]); return; }
     const b = e.target.closest(".dh-seg button"); if (!b) return;
     ST.preset = null;
-    const g = b.parentElement.dataset.group, v = b.dataset.v;
-    const set = g === "ter" ? ST.ter[b.parentElement.dataset.key] : ST[g];
-    const val = g === "ter" ? +v : v;
+    const g = b.parentElement.dataset.group, set = g === "ter" ? ST.ter[b.parentElement.dataset.key] : ST[g], val = g === "ter" ? +b.dataset.v : b.dataset.v;
     set.has(val) ? set.delete(val) : set.add(val);
     update();
   });
   document.getElementById("fCalib").addEventListener("change", e => { ST.preset = null; ST.calib = e.target.checked; update(); });
-  side.addEventListener("mousemove", e => { const i = e.target.closest(".dh-i"); if (i) showTip(e, i.dataset.tip); });
-  side.addEventListener("mouseout", e => { if (e.target.closest(".dh-i")) hideTip(); });
+  side.addEventListener("mousemove", e => { const i = e.target.closest("[data-tip]"); if (i) showTip(e, i.dataset.tip); });
+  side.addEventListener("mouseout", e => { if (e.target.closest("[data-tip]")) hideTip(); });
 }
 function syncSide(){
   side.querySelectorAll(".dh-seg").forEach(s => {
     const g = s.dataset.group, set = g === "ter" ? ST.ter[s.dataset.key] : ST[g];
     s.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", set.has(g === "ter" ? +b.dataset.v : b.dataset.v)));
   });
-  document.getElementById("fCalib").checked = ST.calib;
   side.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset === (ST.preset || (nFilters() ? "" : "all"))));
+  document.getElementById("fCalib").checked = ST.calib;
   const n = SEL.length, lvl = n >= 200 ? "ok" : n >= 50 ? "few" : "bad";
-  const msg = {ok: "wystarczy na przedział 5–95%",
-    few: "mało: pokazano tylko 25–75%",
-    bad: "za mało na wnioski — usuń filtr"}[lvl];
-  document.getElementById("dhCount").innerHTML = `<div class="dh-cn"><b>${nf.format(n)}</b> ${"z"} ${nf.format(N)} ${"przebiegów"}</div>
+  const msg = {ok: "przedział 5–95%", few: "mało: tylko 25–75%", bad: "za mało — usuń filtr"}[lvl];
+  document.getElementById("dhCount").innerHTML = `<div class="dh-cn"><b>${nf.format(n)}</b> ${"z"} ${nf.format(N)} ${"przebiegów"}${nFilters() ? `<button type="button" class="dh-link" id="fReset">${"wyczyść"}</button>` : ""}</div>
     <div class="dh-cbar"><i style="width:${n / N * 100}%"></i></div><div class="dh-cs ${lvl}"><span aria-hidden="true">${{ok: "●", few: "◐", bad: "○"}[lvl]}</span> ${msg}</div>`;
-  // mini histograms over each parameter: all runs grey, selected runs blue
-  const selSet = new Uint8Array(N); SEL.forEach(i => selSet[i] = 1);
-  side.querySelectorAll(".dh-mh").forEach(svg => {
-    const key = svg.dataset.key, p = DD.priors[key], w = svg.clientWidth || 240, h = 26, nb = 24;
-    const all = new Array(nb).fill(0), sel = new Array(nb).fill(0);
-    DD.p[key].forEach((v, i) => { const b = Math.max(0, Math.min(nb - 1, Math.floor((v - p.lo) / (p.hi - p.lo) * nb))); all[b]++; if (selSet[i]) sel[b]++; });
-    const mx = d3.max(all), bw = w / nb;
-    svg.innerHTML = all.map((c, b) => `<rect x="${b * bw + 1}" y="${h - c / mx * h}" width="${bw - 2}" height="${c / mx * h}" fill="var(--neutral)"/>`).join("") +
-      sel.map((c, b) => c ? `<rect x="${b * bw + 1}" y="${h - c / mx * h}" width="${bw - 2}" height="${c / mx * h}" fill="var(--s1)"/>` : "").join("") +
-      [1, 2].map(t => `<line x1="${w * t / 3}" x2="${w * t / 3}" y1="0" y2="${h}" stroke="var(--rule-2)" stroke-dasharray="2 2"/>`).join("");
+  // tercile buttons: fill = share of that tercile's runs that pass the other filters
+  DD.filters.forEach(key => {
+    const save = ST.ter[key]; ST.ter[key] = new Set(); select(); ST.ter[key] = save;
+    const cnt = [0, 0, 0]; SEL.forEach(i => cnt[TER[key][i]]++);
+    const tot = [0, 0, 0]; TER[key].forEach(t => tot[t]++);
+    side.querySelectorAll(`.dh-ter[data-key="${key}"] .fill`).forEach((f, t) => f.style.width = (tot[t] ? cnt[t] / tot[t] * 100 : 0) + "%");
   });
+  select();
+  const bad = SEL.filter(i => DD.calib[i] > .05).length;
+  document.getElementById("calNote").textContent = ST.calib ? "" : `(${"odrzuci"} ${SEL.length ? pct(bad / SEL.length, 0) : "0%"})`;
 }
 
-/* ---------- chart primitives ---------- */
-const Wd = el => Math.max(260, el.clientWidth);
+/* ---------- chart primitives (sizes come from the panel body) ---------- */
+const box = el => ({w: Math.max(200, el.clientWidth), h: Math.max(90, el.clientHeight)});
 function axisStyle(g){ g.attr("class", "ax"); g.select(".domain").remove(); }
+const panel = (id, ttl, sub, kind = "", cls = "") => `<div class="dp ${cls}"><div class="dp-h"><span class="dp-t">${ttl}</span>${kind ? badge[kind] : ""}</div>${sub ? `<div class="dp-s" title="${esc(sub.replace(/<[^>]+>/g, ""))}">${sub}</div>` : ""}<div class="dp-b" id="${id}"></div></div>`;
 
-/* tile: median + interval + reference to all runs + mini histogram */
-function tile(key, label, kind = "E", extra = ""){
-  const f = fmtOf(key), st = S(key), a = SA(key), filt = SEL.length < N;
-  const d = st.n ? st.mid - a.mid : 0;
-  const delta = filt && st.n ? `<div class="dh-delta">${"wszystkie"}: ${f(a.mid)} · ${"różnica"} ${d >= 0 ? "+" : "−"}${OU[key] === "pct" ? fx(Math.abs(d) * 100, 1) + " pp" : f(Math.abs(d)).replace(/^[+−]/, "")}</div>` : "";
-  return `<div class="ml-tile dh-tile ${st.lvl}${kind === "A" ? " dh-assume" : ""}"><div class="lab">${label} ${badge[kind]}</div>
-    <div class="big">${st.n ? (st.lvl === "bad" ? "≈ " : "") + f(st.mid) : "—"}</div>
-    <div class="rng">${ivTxt(st, f)} · ${ivName(st)}</div>${delta}
-    <svg class="dh-th" data-key="${key}" height="38" aria-hidden="true"></svg>${extra}</div>`;
+function tile(key, label){
+  const f = fmtOf(key), st = S(key), a = SA(key), filt = SEL.length < N, d = st.n ? st.mid - a.mid : 0;
+  const delta = filt && st.n ? `${"wszystkie"}: ${f(a.mid)} · ${d >= 0 ? "+" : "−"}${OU[key] === "pct" ? fx(Math.abs(d) * 100, 1) + " pp" : f(Math.abs(d)).replace(/^[+−]/, "")}` : `${"mediana wszystkich przebiegów"}`;
+  return `<div class="dh-tile ${st.lvl}"><div class="tl"><div class="lab" title="${esc(label)}">${label}</div><div class="big">${st.n ? (st.lvl === "bad" ? "≈ " : "") + f(st.mid) : "—"}</div>
+    <div class="rng">${ivTxt(st, f)}</div><div class="dlt">${delta}</div></div><svg class="dh-th" data-key="${key}" aria-hidden="true"></svg></div>`;
 }
-function drawTileHists(){
-  pane.querySelectorAll(".dh-th").forEach(svg => histInto(d3.select(svg), svg.dataset.key, svg.clientWidth || 220, 38, false));
+function drawTiles(){
+  const el = document.getElementById("dhTiles");
+  el.innerHTML = tile("net_loss_share_2028", OL.net_loss_share_2028) + tile("n_exposed", OL.n_exposed) + tile("wait_added_months_2028", OL.wait_added_months_2028) + tile("provider_cost_mln_2028", OL.provider_cost_mln_2028);
+  el.querySelectorAll(".dh-th").forEach(svg => histInto(d3.select(svg), svg.dataset.key, svg.clientWidth || 120, svg.clientHeight || 60, false));
 }
-/* histogram: all runs (grey) and selected runs (blue) as shares of their own totals */
-function histInto(svg, key, w, h, axis, mark){
+function histInto(svg, key, w, h, axis){
   const f = fmtOf(key), vals = O[key], ext = d3.extent(vals);
-  const bins = d3.bin().domain(ext).thresholds(28);
+  const bins = d3.bin().domain(ext).thresholds(axis ? 28 : 20);
   const ba = bins(vals), bs = bins(pick(vals, SEL));
   const ya = ba.map(b => b.length / N), ys = bs.map(b => SEL.length ? b.length / SEL.length : 0);
   const mb = axis ? 18 : 0;
   const x = d3.scaleLinear().domain(ext).range([2, w - 2]), y = d3.scaleLinear().domain([0, d3.max(ya.concat(ys)) || 1]).range([h - mb, 2]);
   svg.attr("width", w).attr("height", h).selectAll("*").remove();
-  if (mark != null) svg.append("line").attr("x1", x(mark)).attr("x2", x(mark)).attr("y1", 0).attr("y2", h - mb).attr("stroke", "var(--ink-3)").attr("stroke-dasharray", "3 3");
   svg.append("g").selectAll("rect").data(ba).join("rect").attr("x", b => x(b.x0) + 1).attr("width", b => Math.max(1, x(b.x1) - x(b.x0) - 2))
     .attr("y", (b, i) => y(ya[i])).attr("height", (b, i) => y(0) - y(ya[i])).attr("fill", "var(--neutral)").attr("rx", 1);
   svg.append("g").selectAll("rect").data(bs).join("rect").attr("x", b => x(b.x0) + 2).attr("width", b => Math.max(1, x(b.x1) - x(b.x0) - 4))
     .attr("y", (b, i) => y(ys[i])).attr("height", (b, i) => y(0) - y(ys[i])).attr("fill", "var(--s1)").attr("rx", 1);
   if (SEL.length){ const m = d3.median(pick(vals, SEL)); svg.append("line").attr("x1", x(m)).attr("x2", x(m)).attr("y1", 0).attr("y2", h - mb).attr("stroke", "var(--ink)").attr("stroke-width", 2); }
-  if (axis) svg.append("g").attr("transform", `translate(0,${h - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 90))).tickFormat(f).tickSizeOuter(0)).call(axisStyle);
+  if (axis) svg.append("g").attr("transform", `translate(0,${h - mb})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(w / 80))).tickFormat(f).tickSizeOuter(0)).call(axisStyle);
   svg.append("g").selectAll("rect").data(ba).join("rect").attr("x", b => x(b.x0)).attr("width", b => Math.max(2, x(b.x1) - x(b.x0))).attr("y", 0).attr("height", h - mb).attr("fill", "transparent")
     .on("mousemove", (e, b) => { const i = ba.indexOf(b); showTip(e, `${f(b.x0)} … ${f(b.x1)}<br>${"wybrane przebiegi"}: ${pct(ys[i], 0)}<br>${"wszystkie przebiegi"}: ${pct(ya[i], 0)}`); }).on("mouseout", hideTip);
 }
-/* dot + whisker rows (one unit per chart) */
+/* dot + whisker rows; row height fits the box (20–28 px) */
 function dotRows(el, rows, f, opts = {}){
-  const w = Wd(el), rh = 28, labW = Math.min(Math.max(...rows.map(r => tw(r.label))) + 16, w * (opts.cap || .45));
-  const h = rows.length * rh + 26, x0 = labW, x1 = w - 12;
+  const {w, h} = box(el), n = rows.length, rh = Math.max(17, Math.min(28, (h - 22) / n)), px = rh < 22 ? 11 : 12;
+  const labW = Math.min(Math.max(...rows.map(r => tw(r.label, px))) + 14, w * (opts.cap || .45));
+  const H = n * rh + 22, x0 = labW, x1 = w - 10;
   const vals = rows.flatMap(r => [r.lo, r.hi, r.mid, r.all].filter(v => v != null));
   let dom = d3.extent(vals.concat(opts.zero ? [0] : [])); if (dom[0] === dom[1]) dom = [dom[0] - 1, dom[1] + 1];
-  const x = (opts.log ? d3.scaleLog().domain([Math.max(dom[0], opts.log), dom[1]]).clamp(true) : d3.scaleLinear().domain(dom)).range([x0, x1]).nice();
-  const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
-  svg.append("g").attr("class", "grid").attr("transform", `translate(0,${h - 22})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((x1 - x0) / 90)), opts.log ? "~s" : undefined).tickFormat(f).tickSize(-(h - 22))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
-  if (opts.zero && dom[0] < 0) svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h - 22).attr("stroke", "var(--ink-3)");
+  const x = d3.scaleLinear().domain(dom).range([x0, x1]).nice();
+  const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", H);
+  svg.append("g").attr("transform", `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((x1 - x0) / 80))).tickFormat(f).tickSize(-(H - 20))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
+  if (opts.zero && dom[0] < 0) svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", H - 20).attr("stroke", "var(--ink-3)");
   const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", (r, i) => `translate(0,${i * rh + rh / 2})`);
-  g.append("text").attr("x", x0 - 10).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", 12).text(r => fit(r.label, labW - 14));
+  g.append("text").attr("x", x0 - 8).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", px).text(r => fit(r.label, labW - 12, px));
   g.filter(r => r.lo != null).append("line").attr("x1", r => x(r.lo)).attr("x2", r => x(r.hi)).attr("stroke", "var(--s1)").attr("stroke-width", 2).attr("stroke-linecap", "round").attr("opacity", r => r.pale ? .55 : 1);
-  g.filter(r => r.all != null).append("path").attr("d", d3.symbol(d3.symbolDiamond, 46)()).attr("transform", r => `translate(${x(r.all)},0)`).attr("fill", "var(--ink-3)");
-  g.filter(r => r.mid != null).append("circle").attr("cx", r => x(r.mid)).attr("r", 5).attr("fill", r => r.bad ? "var(--neutral)" : "var(--s1)").attr("stroke", "var(--ground)").attr("stroke-width", 2).attr("opacity", r => r.pale ? .7 : 1);
+  g.filter(r => r.all != null).append("path").attr("d", d3.symbol(d3.symbolDiamond, 40)()).attr("transform", r => `translate(${x(r.all)},0)`).attr("fill", "var(--ink-3)");
+  g.filter(r => r.mid != null).append("circle").attr("cx", r => x(r.mid)).attr("r", 4.5).attr("fill", r => r.bad ? "var(--neutral)" : "var(--s1)").attr("stroke", "var(--ground)").attr("stroke-width", 2);
   g.append("rect").attr("x", 0).attr("y", -rh / 2).attr("width", w).attr("height", rh).attr("fill", "transparent")
     .on("mousemove", (e, r) => showTip(e, `<b>${esc(r.tipLabel || r.label)}</b><br>${"mediana wybranych"}: ${r.mid != null ? f(r.mid) : "—"}<br>${r.lo != null ? `${ivName(r.st)}: ${f(r.lo)} … ${f(r.hi)}<br>` : ""}${r.all != null ? `◆ ${"wszystkie przebiegi"}: ${f(r.all)}` : ""}${r.extra ? "<br>" + r.extra : ""}`)).on("mouseout", hideTip);
 }
-const rowOf = (key, label, extra = {}) => { const st = S(key), a = SA(key); return Object.assign({label: label || OL[key], st, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad"}, extra); };
-const keyLegend = () => `<div class="dh-key"><span><i class="dot"></i>${"mediana wybranych przebiegów i przedział"}</span><span><i class="dia"></i>${"mediana wszystkich 2000"}</span></div>`;
-const histLegend = () => `<div class="dh-key"><span><i class="sq s"></i>${"wybrane przebiegi"}</span><span><i class="sq a"></i>${"wszystkie przebiegi"}</span><span><i class="ln"></i>${"mediana wybranych"}</span></div>`;
-const fig = (id, ttl, sub, kind, body = "", pre = "") => `<div class="ml-fig"><div class="ml-ttl">${ttl} ${kind ? badge[kind] : ""}</div>${sub ? `<div class="ml-sub">${sub}</div>` : ""}${pre}<div id="${id}"></div>${body}</div>`;
+const rowOf = (key, label, extra = {}) => { const st = S(key), a = SA(key); return Object.assign({label: label || OL[key], tipLabel: OL[key], st, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad"}, extra); };
+const sub2 = (id, cap, flex, kind = "") => `<div class="dp-sub" style="flex:${flex}">${cap ? `<div class="dp-c">${cap} ${kind ? badge[kind] : ""}</div>` : ""}<div class="c" id="${id}"></div></div>`;
 
-/* ---------- tab: overview ---------- */
-function paneOver(){
-  pane.innerHTML = `<div class="ml-tiles dh-tiles">${tile("net_loss_share_2028", OL.net_loss_share_2028)}${tile("n_exposed", OL.n_exposed)}${tile("wait_added_months_2028", OL.wait_added_months_2028)}${tile("provider_cost_mln_2028", OL.provider_cost_mln_2028)}</div>
-  ${histLegend()}
-  ${fig("cFan", "Utrata godzin NFZ według lat", "Udział godzin lekarzy w NFZ, którego zabraknie po zastępstwach placówek. Niebieskie pasma: wybrane przebiegi; przerywana: 5–95% wszystkich.", "E")}
-  <p class="ml-cap">${"Wydatki placówek spadają, bo płaci się za mniej godzin: to nie oszczędność, lecz zapłata za pracę, której nie będzie."}</p>`;
-  drawTileHists(); drawFan();
+/* ---------- short labels for panel rows (full ones in tooltips) ---------- */
+const SH = {
+  n_exposed: "wszyscy objęci", n_exposed_hours: "limit godzin", n_exposed_pay: "limit płacy",
+  n_both: "oba limity", n_pct: "% od procedury", n_small_only: "tylko ¼ etatu",
+  n_exposed_nominal: "formalnie", n_avoid_allowance: "obchodzą dodatkami",
+  n_noncompliant_2028: "nie stosują się", n_changing_2028: "realnie zmieniają",
+  share_absorb: "przyjmują", share_realloc: "do prywatnego", share_exit_nfz: "częściowo z NFZ", share_exit_prof: "z zawodu",
+  doctor_nfz_income_mln: "lekarze: NFZ", doctor_private_income_mln: "lekarze: prywatnie", provider_cost_mln_2028: "placówki",
+  persons_over_79k_nfz: "> 79,2 tys. zł/mies.", persons_over_100k_nfz: "> 100 tys. zł/mies.",
+};
+const rowS = (key, extra) => rowOf(key, SH[key], extra);
+
+/* ---------- view: effects ---------- */
+function viewEff(){
+  pane.className = "dh-panels eff";
+  pane.innerHTML =
+    panel("pFan", "Utrata godzin NFZ według lat", "Niebieskie pasma: wybrane; przerywana: 5–95% wszystkich", "E") +
+    panel("pCaps", "Kogo obejmie i jakim limitem", "Lekarze; jedna osoba może podlegać kilku limitom", "E") +
+    panel("pReal", "Od formalnego do realnego", "Kto obejdzie ustawę i jak zareagują objęci w 2028", "A") +
+    panel("pWait", "Pacjenci: kolejka i onkologia", `${"Dłuższa kolejka do końca 2028; dziś średnio 4,2 mies. (WHC)"}`, "E") +
+    panel("pMoney", "Pieniądze: trzy portfele osobno", "Zmiana rocznie; nie sumujcie — pieniądze przechodzą między portfelami", "E") +
+    panel("pSob", "Co najbardziej zmienia wynik", "Indeks Sobola: właściwość modelu, nie przyczyna. Klik — do filtra");
+  document.getElementById("pReal").innerHTML = sub2("cReal", "", 4) + sub2("cReact", "Reakcje objętych (udział)", 4);
+  document.getElementById("pWait").innerHTML = sub2("cWait", "", 3) + `<div class="dp-onco"><div class="dp-c">${"Onkologia — tylko zakres (5 założeń)"} ${badge.A} <button type="button" class="dh-link" data-open="onco">${"na czym to stoi"}</button></div><div class="dh-onco" id="cOnco"></div></div>`;
+  document.getElementById("pMoney").innerHTML = sub2("cWallet", "", 3) + sub2("cRich", "Bardzo wysokie dochody z NFZ, lekarze", 2.6);
+  document.getElementById("pSob").innerHTML = `<div class="ml-controls dp-ctl">${seg("sens", Object.keys(SENS_OUT).map(y => [y, SENS_OUT[y]]))}</div><div class="c" id="cSob"></div>`;
+  drawFan(document.getElementById("pFan"));
+  dotRows(document.getElementById("pCaps"), ["n_exposed", "n_exposed_hours", "n_exposed_pay", "n_both", "n_pct", "n_small_only"].map(k_ => rowS(k_)), k, {zero: true});
+  dotRows(document.getElementById("cReal"), ["n_exposed_nominal", "n_avoid_allowance", "n_noncompliant_2028", "n_changing_2028"].map(k_ => rowS(k_, {pale: k_ !== "n_exposed_nominal"})), k, {zero: true});
+  dotRows(document.getElementById("cReact"), ["absorb", "realloc", "exit_nfz", "exit_prof"].map(r => rowS("share_" + r, {extra: "Ankieta NIL (XI 2025, n=631): skrócić godziny 45%, do prywatnego 38%, odejść z publicznego 22% — inne pytania, tylko punkt odniesienia"})), v => pct(v, 0), {zero: true});
+  document.getElementById("cOnco").innerHTML = ["onco_delay_weeks", "onco_excess_deaths", "onco_extra_cost_mln"].map(key => { const st = S(key), f = fmtOf(key); return `<div title="${esc(OL[key])}"><div class="lab">${OL[key]}</div><div class="v">${st.lo != null ? `${f(st.lo)} … ${f(st.hi)}` : "—"}</div></div>`; }).join("");
+  const cw = document.getElementById("cWait"), bw = box(cw);
+  histInto(d3.select(cw).html("").append("svg"), "wait_added_months_2028", bw.w, bw.h, true);
+  dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(k_ => rowS(k_)), mln, {zero: true});
+  dotRows(document.getElementById("cRich"), ["persons_over_79k_nfz", "persons_over_100k_nfz"].map(k_ => rowS(k_, {extra: "Dla porównania: AOTMiT 2,8–5,6 tys. osób > 100 tys. zł, NIL 200–250, petycja ≥ 674"})), k, {zero: true});
+  const sg = pane.querySelector('[data-group="sens"]');
+  sg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ST.sens));
+  sg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.sens = b.dataset.v; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawSobol(document.getElementById("cSob")); });
+  drawSobol(document.getElementById("cSob"));
 }
-function drawFan(){
-  const el = document.getElementById("cFan"), w = Wd(el), h = 250, m = {l: 52, r: 16, t: 12, b: 26};
+function drawFan(el){
+  const {w, h} = box(el), m = {l: 44, r: 12, t: 8, b: 22};
   const yrs = [2027, 2028, 2029, 2030], keys = yrs.map(y => "net_loss_share_" + y);
   const sel = keys.map(key => S(key)), all = keys.map(key => SA(key));
   const top = d3.max(all.map(a => a.q95).concat(sel.map(s => s.q95 || 0)));
-  const x = d3.scalePoint().domain(yrs).range([m.l + 20, w - m.r - 20]), y = d3.scaleLinear().domain([0, top * 1.05]).range([h - m.b, m.t]).nice();
+  const x = d3.scalePoint().domain(yrs).range([m.l + 16, w - m.r - 16]), y = d3.scaleLinear().domain([0, top * 1.05]).range([h - m.b, m.t]).nice();
   const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
   svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => pct(v, 0)).tickSize(-(w - m.l - m.r))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
   svg.append("g").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickSize(0)).call(axisStyle);
@@ -808,64 +876,56 @@ function drawFan(){
       const s = sel[i], a = all[i]; showTip(e, `<b>${yrs[i]}</b><br>${"wybrane"}: ${s.n ? pct(s.mid) : "—"}${s.lo != null ? ` (${pct(s.lo)} … ${pct(s.hi)})` : ""}<br>${"wszystkie"}: ${pct(a.mid)} (${pct(a.q5)} … ${pct(a.q95)})`); })
     .on("mouseout", () => { cross.attr("opacity", 0); hideTip(); });
 }
-
-/* ---------- tab: doctors ---------- */
-function paneDocs(){
-  pane.innerHTML = `${keyLegend()}
-  ${fig("cCaps", "Kogo obejmie i jakim limitem", "Liczba lekarzy. Jedna osoba może podlegać kilku limitom.", "E")}
-  ${fig("cReal", "Od formalnego do realnego", "Ilu lekarzy formalnie podlega limitom, ilu je obejdzie, a ilu naprawdę zmieni pracę w 2028.", "A")}
-  ${fig("cReact", "Jak zareagują objęci", "Udział objętych lekarzy. Zachowanie wynika z trzech modeli autora A/B/C — to założenie.", "A",
-    `<p class="ml-cap">${badge.F} ${"Ankieta NIL CAP, listopad 2025, n = 631: skrócić godziny — 45%, przejść do prywatnego — 38%, odejść z sektora publicznego — 22% (można było wybrać kilka odpowiedzi, pytania inne: punkt odniesienia, nie test)."}</p>`)}
-  ${fig("cRich", "Ilu lekarzy dostaje bardzo dużo z NFZ", "", "E",
-    `<p class="ml-cap">${badge.F} ${"Dla porównania: prezes AOTMiT szacował 2,8–5,6 tys. osób z dochodem ponad 100 tys. zł, NIL — 200–250; petycja fundacji „Można Lepiej!” — co najmniej 674 osoby."}</p>`)}`;
-  dotRows(document.getElementById("cCaps"), ["n_exposed", "n_exposed_hours", "n_exposed_pay", "n_both", "n_pct", "n_small_only"].map(key => rowOf(key)), k, {zero: true});
-  dotRows(document.getElementById("cReal"), ["n_exposed_nominal", "n_avoid_allowance", "n_noncompliant_2028", "n_changing_2028"].map(key => rowOf(key, null, {pale: key !== "n_exposed_nominal"})), k, {zero: true});
-  dotRows(document.getElementById("cReact"), ["absorb", "realloc", "exit_nfz", "exit_prof"].map(r => rowOf("share_" + r)), v => pct(v, 0), {zero: true});
-  dotRows(document.getElementById("cRich"), ["persons_over_79k_nfz", "persons_over_100k_nfz"].map(key => rowOf(key)), k, {zero: true});
+const isFilter = nm => DD.filters.includes(nm) || nm in CATL;
+function drawSobol(el){
+  const s = DD.sens[ST.sens], {w, h} = box(el);
+  const nRows = Math.max(4, Math.min(10, Math.floor((h - 20) / 22)));
+  const rows = s.names.map((nm, j) => ({nm, s1: Math.max(0, s.S1[j]), st: Math.max(0, s.ST[j])})).sort((a, b) => b.st - a.st).slice(0, nRows);
+  const rh = Math.min(26, (h - 20) / rows.length), px = rh < 22 ? 11 : 12;
+  const labW = Math.min(Math.max(...rows.map(r => tw(pname(r.nm), px))) + 26, w * .5), H = rows.length * rh + 20;
+  const x = d3.scaleLinear().domain([0, Math.max(.3, d3.max(rows, r => r.st))]).range([labW, w - 10]).nice();
+  const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", H);
+  svg.append("g").attr("transform", `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(4).tickFormat(v => fx(v, 1)).tickSize(-(H - 20))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
+  const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", (r, i) => `translate(0,${i * rh})`).style("cursor", r => isFilter(r.nm) ? "pointer" : "default");
+  g.append("text").attr("x", labW - 8).attr("y", rh / 2).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", px).text(r => fit(pname(r.nm), labW - 26, px) + (isFilter(r.nm) ? " ↗" : ""));
+  g.append("rect").attr("x", labW).attr("y", 3).attr("height", rh - 7).attr("width", r => x(r.st) - labW).attr("fill", "none").attr("stroke", "var(--s1)").attr("rx", 3);
+  g.append("rect").attr("x", labW).attr("y", 3).attr("height", rh - 7).attr("width", r => Math.max(0, x(r.s1) - labW)).attr("fill", "var(--s1)").attr("rx", 3);
+  g.append("rect").attr("x", 0).attr("width", w).attr("height", rh).attr("fill", "transparent")
+    .on("mousemove", (e, r) => showTip(e, `<b>${esc(pname(r.nm))}</b><br>${"samo"}: ${fx(r.s1, 2)} · ${"z interakcjami"}: ${fx(r.st, 2)}<br>R² ${"modelu zastępczego"} = ${fx(s.r2, 2)}${isFilter(r.nm) ? "<br>" + "klik — do filtra" : ""}`)).on("mouseout", hideTip)
+    .on("click", (e, r) => flashFilter(r.nm));
+}
+function flashFilter(nm){
+  const el = document.getElementById("f-" + nm); if (!el) return;
+  if (DD.filters.slice(7).includes(nm)) document.getElementById("oncoG").classList.add("open");
+  const r = el.getBoundingClientRect(), sr = side.getBoundingClientRect();
+  if (r.top < sr.top || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - sr.height / 2;
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
 
-/* ---------- tab: patients and money ---------- */
-const CHAIN = ["onco_transmit", "private_switch", "onco_hr4", "onco_curative_share", "onco_curative_surv"];
-function paneMoney(){
-  pane.innerHTML = `${histLegend()}
-  ${fig("cWait", OL.wait_added_months_2028, "O ile miesięcy wydłuża się średnia kolejka do specjalisty NFZ do końca 2028.", "E",
-    `<p class="ml-cap">${badge.F} ${"Dla porównania: średni czas oczekiwania to dziś 4,2 mies. (Barometr WHC, pomiary X–XI 2024)."}</p>`)}
-  <div class="ml-fig dh-assume-fig"><div class="ml-ttl">${"Onkologia: liczba na łańcuchu założeń"} ${badge.A}</div>
-    <div class="ml-sub">${"Każde ogniwo to założenie klasy E. Rozrzut między przebiegami jest bardzo duży, więc pokazujemy tylko zakres."}</div>
-    <ol class="dh-chain">${CHAIN.map(key => { const p = DD.priors[key]; return `<li>${esc(L3(p.l))} <span class="dh-r">${fx(p.lo, 2)}–${fx(p.hi, 2)}</span></li>`; }).join("")}</ol>
-    <div class="dh-onco">${["onco_delay_weeks", "onco_excess_deaths", "onco_extra_cost_mln"].map(key => { const st = S(key), f = fmtOf(key); return `<div><div class="lab">${OL[key]}</div><div class="v">${st.lo != null ? `${f(st.lo)} … ${f(st.hi)}` : "—"}</div><div class="rng">${ivName(st)}</div></div>`; }).join("")}</div></div>
-  ${fig("cWallet", "Pieniądze: trzy portfele osobno", "Zmiana rocznie wobec sytuacji bez ustawy. Nie sumujcie tych liczb: to różne portfele, część pieniędzy przechodzi z jednego do drugiego.", "E")}`;
-  const el = document.getElementById("cWait"), svg = d3.select(el).html("").append("svg");
-  histInto(svg, "wait_added_months_2028", Wd(el), 150, true);
-  dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(key => rowOf(key, key === "provider_cost_mln_2028" ? "placówki: wynagrodzenia lekarzy" : null)), mln, {zero: true});
-}
-
-/* ---------- tab: specialties and regions ---------- */
+/* ---------- view: specialties and regions ---------- */
 function colStats(mat, j, scale){ const s = stat(SEL.map(i => mat[i][j] / scale)); const a = stat(mat.map(r => r[j] / scale)); return {s, a}; }
-function paneReg(){
-  pane.innerHTML = `${keyLegend()}
-  ${fig("cSpec", "Utrata godzin NFZ według specjalności, 2028", "23 zagregowane grupy. Różnice wynikają z autorskich współczynników stawek, udziału prywatnego i szpitalnego.", "E")}
-  <div class="ml-fig"><div class="ml-ttl">${"Województwa"} ${badge.A}</div>
-    <div class="ml-sub">${"Różnice między województwami wynikają z jednego założenia (niedobór lekarzy → więcej godzin) i szumu. Przedziały mocno się nakładają, więc nie ma rankingu „gdzie gorzej”: lista jest alfabetyczna."}</div>
-    <div class="ml-controls">${seg("reg", [["loss", "utrata godzin"], ["wait", "dłuższa kolejka"]])}</div>
-    <div class="ml-two"><div id="cMap"></div><div id="cVoiv"></div></div></div>`;
-  const sp = DD.spec.map((s, j) => { const {s: st, a} = colStats(DD.bd.spec, j, 1e4); const fl = [s.exempt ? "wyłączenie" : "", s.shortage ? "niedobór" : ""].filter(Boolean).join(", ");
-    return {label: L3(s.n) + (fl ? ` · ${fl}` : ""), tipLabel: L3(s.n), st, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", extra: `${"lekarzy"}: ${k(s.docs * (1))}${fl ? " · " + fl : ""}`}; });
+function viewReg(){
+  pane.className = "dh-panels reg";
+  pane.innerHTML = panel("pSpec", "Utrata godzin NFZ według specjalności, 2028", "23 grupy; * wyłączenie z ¼ etatu, ▲ niedobór. Różnice wynikają z autorskich współczynników", "E") +
+    `<div class="dp dp-voiv"><div class="dp-h"><span class="dp-t">${"Województwa"}</span>${badge.A}<span class="dp-sp"></span>${seg("reg", [["loss", "utrata godzin"], ["wait", "dłuższa kolejka"]])}</div>
+     <div class="dp-s">${"Różnice daje jedno założenie i szum; przedziały się nakładają, więc lista alfabetyczna, bez rankingu"}</div>
+     <div class="dp-two"><div class="c" id="cMap"></div><div class="c" id="cVoiv"></div></div></div>`;
+  const sp = DD.spec.map((s, j) => { const {s: st, a} = colStats(DD.bd.spec, j, 1e4); const fl = (s.exempt ? " *" : "") + (s.shortage ? " ▲" : "");
+    return {label: L3(s.n) + fl, tipLabel: L3(s.n), st, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", extra: `${"lekarzy"}: ${k(s.docs)}`}; });
   sp.sort((a, b) => (b.mid ?? b.all) - (a.mid ?? a.all));
-  dotRows(document.getElementById("cSpec"), sp, v => pct(v, 0), {zero: true, cap: .5});
+  dotRows(document.getElementById("pSpec"), sp, v => pct(v, 0), {zero: true, cap: .5});
   const segEl = pane.querySelector('[data-group="reg"]');
   segEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ST.reg));
-  segEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.reg = b.dataset.v; paneReg(); });
+  segEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.reg = b.dataset.v; segEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawRegion(); });
   drawRegion();
 }
 function drawRegion(){
   const wait = ST.reg === "wait", mat = wait ? DD.bd.vwait : DD.bd.voiv, sc = wait ? 1e3 : 1e4, f = wait ? mo : v => pct(v, 1);
   const vs = DD.voiv.map((v, j) => { const {s, a} = colStats(mat, j, sc); return {name: v.name, ppd: v.ppd, s, a}; });
   const rows = vs.slice().sort((a, b) => a.name.localeCompare(b.name, "pl")).map(v => ({label: v.name, st: v.s, mid: v.s.n ? v.s.mid : null, lo: v.s.lo, hi: v.s.hi, all: v.a.mid, bad: v.s.lvl === "bad", extra: `${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`}));
-  dotRows(document.getElementById("cVoiv"), rows, f, {zero: true, cap: .55});
-  const el = document.getElementById("cMap"), w = Wd(el), h = Math.round(w * .92);
-  const by = Object.fromEntries(vs.map(v => [v.name, v]));
-  const vals = vs.map(v => v.s.n ? v.s.mid : v.a.mid);
+  dotRows(document.getElementById("cVoiv"), rows, f, {zero: true, cap: .5});
+  const el = document.getElementById("cMap"), {w, h} = box(el);
+  const by = Object.fromEntries(vs.map(v => [v.name, v])), vals = vs.map(v => v.s.n ? v.s.mid : v.a.mid);
   const col = d3.scaleQuantize().domain(d3.extent(vals)).range(["--q1", "--q2", "--q3", "--q4", "--q5", "--q6"].map(c => `var(${c})`));
   const proj = d3.geoIdentity().reflectY(true).fitExtent([[4, 4], [w - 4, h - 30]], DD.geo), path = d3.geoPath(proj);
   const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
@@ -873,92 +933,71 @@ function drawRegion(){
     .attr("fill", ft => { const v = by[ft.properties.name]; return v ? col(v.s.n ? v.s.mid : v.a.mid) : "var(--paper-2)"; })
     .attr("stroke", "var(--ground)").attr("stroke-width", 1.5)
     .on("mousemove", (e, ft) => { const v = by[ft.properties.name]; if (!v) return; showTip(e, `<b>${esc(v.name)}</b><br>${"mediana wybranych"}: ${v.s.n ? f(v.s.mid) : "—"}<br>${v.s.lo != null ? `${ivName(v.s)}: ${f(v.s.lo)} … ${f(v.s.hi)}<br>` : ""}${"mieszkańców na lekarza"}: ${nf.format(v.ppd)}`); }).on("mouseout", hideTip);
-  const th = col.thresholds(), dom = col.domain(), lw = Math.min(w - 8, 300), sw = lw / 6;
+  const dom = col.domain(), lw = Math.min(w - 8, 280), sw = lw / 6;
   const lg = svg.append("g").attr("transform", `translate(4,${h - 24})`);
   col.range().forEach((c, i) => lg.append("rect").attr("x", i * sw).attr("width", sw - 2).attr("height", 8).attr("rx", 2).attr("fill", c));
-  [dom[0]].concat(th.filter((t, i) => i % 2 === 1), [dom[1]]).forEach((t, i, arr) => lg.append("text").attr("x", Math.min(lw - 2, (i === 0 ? 0 : i === arr.length - 1 ? lw : (i * 2) * sw))).attr("y", 21).attr("font-size", 10.5).attr("text-anchor", i === 0 ? "start" : i === arr.length - 1 ? "end" : "middle").text(f(t)));
+  [[0, dom[0], "start"], [lw, dom[1], "end"]].forEach(([xx, v, a]) => lg.append("text").attr("x", xx).attr("y", 21).attr("font-size", 11).attr("text-anchor", a).text(f(v)));
 }
 
-/* ---------- tab: trust ---------- */
-function paneTrust(){
-  const outs = Object.keys(SENS_OUT);
-  pane.innerHTML = `${fig("cSob", "Co najbardziej zmienia wynik w modelu",
-    "Indeks Sobola: udział rozrzutu wyniku między przebiegami przypadający na założenie (pełny — samo, kontur — z interakcjami). Właściwość modelu, nie udowodniona przyczyna. Kliknięcie wiersza podświetla filtr po lewej.", "", "",
-    `<div class="ml-controls">${seg("sens", outs.map(y => [y, SENS_OUT[y]]))}</div>`)}
-  <div class="ml-two">${fig("cConv", "Czy wystarczy przebiegów", "Utrata godzin 2028 dla pierwszych N przebiegów: linie się wypłaszczają, więc 2000 wystarczy. To precyzja obliczeń, nie wiedza.", "")}
-  ${fig("cCal", "Kalibracja", "", "", `<p class="ml-cap" id="calTxt"></p>`)}</div>
-  ${fig("cReg", "Rejestr założeń", "Wszystkie 26 parametrów, ich zakresy i klasa wiarygodności. Posortowane według wpływu na wybrany wynik.", "A")}`;
-  const sg = pane.querySelector('[data-group="sens"]');
-  sg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === ST.sens));
-  sg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.sens = b.dataset.v; paneTrust(); });
-  drawSobol(); drawConv();
-  const bad = DD.calib.filter(v => v > .05).length, selBad = SEL.filter(i => DD.calib[i] > .05).length;
-  document.getElementById("calTxt").innerHTML = `${"Każdy przebieg najpierw dopasowuje syntetycznych lekarzy do danych Deloitte, AOTMiT i NIL."} ${"Gorzej skalibrowane (błąd > 0,05)"}: <b>${pct(bad / N, 0)}</b> ${"wszystkich przebiegów"}${SEL.length < N ? `, <b>${SEL.length ? pct(selBad / SEL.length, 0) : "—"}</b> ${"wybranych"}` : ""}. ${"Można je odrzucić przełącznikiem po lewej i sprawdzić, czy wniosek się zmieni."}`;
-  const s = DD.sens[ST.sens], order = Object.keys(DD.priors).map(key => ({key, s1: s.S1[s.names.indexOf(key)] || 0})).sort((a, b) => b.s1 - a.s1);
-  document.getElementById("cReg").innerHTML = `<div class="ml-scroll"><table class="dh-tbl"><thead><tr><th>${"Parametr"}</th><th>${"Zakres"}</th><th>${"Klasa"}</th><th>${"Wpływ"}</th><th>${"Filtr"}</th></tr></thead><tbody>${order.map(({key, s1}) => { const p = DD.priors[key];
-    return `<tr><td title="${esc(L3(p.l))}">${esc(pname(key))}<div class="dh-fs">${esc(L3(p.l))}</div></td><td class="num">${fx(p.lo, 2)}–${fx(p.hi, 2)}</td><td class="num">${p.g}</td><td class="num">${fx(s1, 2)}</td><td>${DD.filters.includes(key) ? "✓" : ""}</td></tr>`; }).join("")}</tbody></table></div>
-    <p class="ml-cap">${"Klasy: D — pośredni szacunek z danych, E — założenie eksperckie autora. Wpływ: indeks Sobola pierwszego rzędu dla wyniku wybranego wyżej."}</p>`;
+/* ---------- "how to read · method" dialog ---------- */
+const CHAIN = ["onco_transmit", "private_switch", "onco_hr4", "onco_curative_share", "onco_curative_surv"];
+function openModal(focus){
+  const b = document.getElementById("dhMbody"), s = DD.sens[ST.sens];
+  const order = Object.keys(DD.priors).map(key => ({key, s1: s.S1[s.names.indexOf(key)] || 0})).sort((a, b2) => b2.s1 - a.s1);
+  const bad = DD.calib.filter(v => v > .05).length;
+  b.innerHTML = `
+  <section><h3>${"Jak czytać"}</h3>
+   <p>${`Mikrosymulacja polskiej ustawy o limitach godzin i wynagrodzeń lekarzy: ${nf.format(N)} przebiegów po ${nf.format(DD.agents)} syntetycznych lekarzy. Każdy przebieg to jedna kombinacja nieznanych założeń. Filtry wybierają przebiegi, wykresy pokazują, co z nich wynika.`}</p>
+   <p>${"„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo: zakresy ustalił autor, równomiernie. Węższy przedział po filtrowaniu oznacza, że ustaliliście część założeń, a nie że model stał się pewniejszy."}</p>
+   <p>${"Przedziały: 200+ przebiegów — 5–95%; 50–199 — tylko 25–75%; poniżej 50 — brak. Różnice regionalne to założenie, nie prognoza. Wypełnienie przycisków „nisko / średnio / wysoko” pokazuje, jaka część przebiegów tej tercji przechodzi pozostałe filtry."}</p></section>
+  <section id="m-onco"><h3>${"Onkologia: łańcuch założeń"}</h3>
+   <ol class="dh-chain">${CHAIN.map(key => { const p = DD.priors[key]; return `<li>${esc(L3(p.l))} <span class="dh-r">${fx(p.lo, 2)}–${fx(p.hi, 2)}</span></li>`; }).join("")}</ol></section>
+  <section><h3>${"Porównanie z danymi"}</h3>
+   <p>${"Ankieta NIL CAP, listopad 2025, n = 631: skrócić godziny — 45%, do prywatnego — 38%, odejść z sektora publicznego — 22% (kilka odpowiedzi, inne pytania). Prezes AOTMiT: 2,8–5,6 tys. osób z dochodem ponad 100 tys. zł; NIL — 200–250; petycja „Można Lepiej!” — co najmniej 674. Średnia kolejka dziś — 4,2 mies. (Barometr WHC, X–XI 2024)."}</p></section>
+  <section><h3>${"Czy wystarczy przebiegów"}</h3><div id="mConv" style="height:190px"></div>
+   <p>${"Utrata godzin 2028 dla pierwszych N przebiegów: linie się wypłaszczają. Precyzja obliczeń, nie wiedza."}</p></section>
+  <section><h3>${"Kalibracja"}</h3><p>${"Każdy przebieg najpierw dopasowuje syntetycznych lekarzy do danych Deloitte, AOTMiT i NIL. Gorzej skalibrowane (błąd > 0,05)"}: <b>${pct(bad / N, 0)}</b> ${"wszystkich przebiegów. Można je odrzucić polem na dole panelu filtrów."}</p></section>
+  <section><h3>${"Rejestr 26 założeń"}</h3>
+   <table class="dh-tbl"><thead><tr><th>${"Parametr"}</th><th>${"Zakres"}</th><th>${"Klasa"}</th><th>${"Wpływ"}</th></tr></thead><tbody>${order.map(({key, s1}) => { const p = DD.priors[key];
+    return `<tr><td>${esc(pname(key))}<div class="dh-fs">${esc(L3(p.l))}</div></td><td class="num">${fx(p.lo, 2)}–${fx(p.hi, 2)}</td><td class="num">${p.g}</td><td class="num">${fx(s1, 2)}</td></tr>`; }).join("")}</tbody></table>
+   <p class="dh-fs">${"Klasy: D — pośredni szacunek z danych, E — założenie eksperckie autora. Wpływ: indeks Sobola pierwszego rzędu dla wyniku wybranego w panelu „Co najbardziej zmienia wynik”."}</p></section>`;
+  if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
+  drawConv(document.getElementById("mConv"));
+  if (focus) document.getElementById("m-" + focus)?.scrollIntoView({block: "start"}); else b.scrollTop = 0;
 }
-function drawSobol(){
-  const s = DD.sens[ST.sens], el = document.getElementById("cSob");
-  const rows = s.names.map((nm, j) => ({nm, s1: Math.max(0, s.S1[j]), st: Math.max(0, s.ST[j])})).sort((a, b) => b.st - a.st).slice(0, 10);
-  const w = Wd(el), rh = 26, labW = Math.min(Math.max(...rows.map(r => tw(pname(r.nm)))) + 16, w * .45), h = rows.length * rh + 24;
-  const x = d3.scaleLinear().domain([0, Math.max(.3, d3.max(rows, r => r.st))]).range([labW, w - 12]).nice();
-  const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
-  svg.append("g").attr("transform", `translate(0,${h - 20})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => fx(v, 1)).tickSize(-(h - 20))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
-  const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", (r, i) => `translate(0,${i * rh + 3})`).style("cursor", r => isFilter(r.nm) ? "pointer" : "default");
-  g.append("text").attr("x", labW - 10).attr("y", rh / 2 - 2).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", 12).text(r => fit(pname(r.nm), labW - 30) + (isFilter(r.nm) ? " ↗" : ""));
-  g.append("rect").attr("x", labW).attr("y", 2).attr("height", rh - 10).attr("width", r => x(r.st) - labW).attr("fill", "none").attr("stroke", "var(--s1)").attr("rx", 3);
-  g.append("rect").attr("x", labW).attr("y", 2).attr("height", rh - 10).attr("width", r => Math.max(0, x(r.s1) - labW)).attr("fill", "var(--s1)").attr("rx", 3);
-  g.append("rect").attr("x", 0).attr("width", w).attr("height", rh).attr("fill", "transparent")
-    .on("mousemove", (e, r) => showTip(e, `<b>${esc(pname(r.nm))}</b><br>${"samo"}: ${fx(r.s1, 2)} · ${"z interakcjami"}: ${fx(r.st, 2)}${isFilter(r.nm) ? "<br>" + "klik — do filtra" : ""}`)).on("mouseout", hideTip)
-    .on("click", (e, r) => flashFilter(r.nm));
-  el.insertAdjacentHTML("beforeend", `<p class="ml-cap">${"Model zastępczy wyjaśnia"} R² = ${fx(s.r2, 2)} ${"rozrzutu."}</p>`);
-}
-const isFilter = nm => DD.filters.includes(nm) || nm in CATL;
-function flashFilter(nm){
-  const el = document.getElementById("f-" + nm); if (!el) return;
-  el.scrollIntoView({block: "center", behavior: "smooth"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
-}
-function drawConv(){
-  const el = document.getElementById("cConv"), w = Wd(el), h = 200, m = {l: 46, r: 36, t: 10, b: 24};
+function drawConv(el){
+  const {w, h} = box(el), m = {l: 46, r: 36, t: 10, b: 24};
   const pts = Object.entries(DD.conv).map(([n, q]) => ({n: +n, ...q})).sort((a, b) => a.n - b.n);
   const x = d3.scaleLog().domain([pts[0].n, pts[pts.length - 1].n]).range([m.l, w - m.r]);
   const y = d3.scaleLinear().domain([0, d3.max(pts, d => d.p95) * 1.1]).range([h - m.b, m.t]).nice();
   const svg = d3.select(el).html("").append("svg").attr("width", w).attr("height", h);
   svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v => pct(v, 0)).tickSize(-(w - m.l - m.r))).call(g => { g.attr("class", "ax grid"); g.select(".domain").remove(); });
   svg.append("g").attr("transform", `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues(pts.map(d => d.n)).tickFormat(d3.format("d")).tickSize(0)).call(axisStyle);
-  [["p95", "var(--ink-3)", "95 %"], ["p50", "var(--s1)", "mediana"], ["p5", "var(--ink-3)", "5 %"]].forEach(([q, c, t]) => {
+  [["p95", "var(--ink-3)", "p95"], ["p50", "var(--s1)", "p50"], ["p5", "var(--ink-3)", "p5"]].forEach(([q, c, t]) => {
     svg.append("path").attr("d", d3.line().x(d => x(d.n)).y(d => y(d[q]))(pts)).attr("fill", "none").attr("stroke", c).attr("stroke-width", 2);
-    svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", d => x(d.n)).attr("cy", d => y(d[q])).attr("r", 3.5).attr("fill", c).attr("stroke", "var(--ground)").attr("stroke-width", 1.5)
-      .on("mousemove", (e, d) => showTip(e, `${"pierwsze"} ${nf.format(d.n)}: ${t} ${pct(d[q])}`)).on("mouseout", hideTip);
-    const last = pts[pts.length - 1]; svg.append("text").attr("x", x(last.n) + 6).attr("y", y(last[q])).attr("dy", ".35em").attr("font-size", 11).text(t.length > 4 ? "p50" : t);
+    const last = pts[pts.length - 1]; svg.append("text").attr("x", x(last.n) + 6).attr("y", y(last[q])).attr("dy", ".35em").attr("font-size", 11).text(t);
   });
 }
 
-/* ---------- note above panes ---------- */
-function drawNote(){
-  const f = nFilters(), n = SEL.length;
-  note.className = "dh-note" + (n < 50 ? " bad" : n < 200 ? " few" : "");
-  note.innerHTML = !f ? "Pokazano wszystkie 2000 przebiegów. Wybierzcie scenariusz lub filtr po lewej."
-    : n < 50 ? `Tylko ${n} przebiegów: liczb bez przedziału nie warto cytować. Usuńcie jeden z filtrów.`
-    : n < 200 ? `${n} przebiegów: pokazujemy tylko środkową połowę (25–75%).`
-    : `Wybrano ${nf.format(n)} przebiegów. Szare: wszystkie 2000 dla porównania.`;
-}
-
 /* ---------- wiring ---------- */
-const PANES = {over: paneOver, docs: paneDocs, pat: paneMoney, reg: paneReg, trust: paneTrust};
+const VIEWF = {eff: viewEff, reg: viewReg};
 function render(){
-  document.querySelectorAll(".dh-tabs button").forEach(b => { const on = b.dataset.tab === ST.tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-  PANES[ST.tab]();
+  document.body.classList.toggle("dh-fit", FIT());
+  document.querySelectorAll(".dh-views button").forEach(b => { const on = b.dataset.view === ST.view; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
+  drawTiles(); VIEWF[ST.view]();
 }
-function update(){ select(); syncSide(); drawNote(); render(); }
-document.querySelector(".dh-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.tab = b.dataset.tab; try { history.replaceState(null, "", "#" + ST.tab); } catch (err) {} render(); });
-document.querySelector(".dh-tabs").addEventListener("keydown", e => { if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return; const ids = TABS.map(t => t[0]); const i = (ids.indexOf(ST.tab) + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length; ST.tab = ids[i]; render(); document.getElementById("tab-" + ST.tab).focus(); });
-const h0 = location.hash.slice(1); if (PANES[h0]) ST.tab = h0;
+function update(){ select(); syncSide(); render(); }
+document.querySelector(".dh-views").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ST.view = b.dataset.view; try { history.replaceState(null, "", "#" + ST.view); } catch (err) {} render(); });
+document.getElementById("dhHelp").addEventListener("click", () => openModal());
+document.getElementById("dhClose").addEventListener("click", () => modal.close ? modal.close() : modal.removeAttribute("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+pane.addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openModal(o.dataset.open); });
+const h0 = location.hash.slice(1); ST.view = h0 === "reg" ? "reg" : "eff"; if (h0 === "trust") setTimeout(() => openModal(), 0);
+document.body.classList.toggle("dh-fit", FIT());
 buildSide(); update();
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { syncSide(); render(); }, 150); });
-window.DASH = {ST, sel: () => SEL, update, applyPreset, PRESETS};
+const lsw = document.querySelector(".langsw"); if (lsw) document.querySelector(".dh-top").insertBefore(lsw, document.getElementById("dhHelp"));
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+window.DASH = {ST, sel: () => SEL, update, applyPreset, PRESETS, openModal};
 })();
 </script>
 </body>
