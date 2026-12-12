@@ -49,6 +49,13 @@ python -m venv .venv && .venv/bin/pip install numpy pandas scipy SALib pytest
 .venv/bin/python -m pytest -q tests
 ```
 
+PDF (dokument A4 ze stroną tytułową, spisem treści i numeracją stron) powstaje z opublikowanej strony przez Chrome w trybie headless:
+
+```bash
+"Google Chrome" --headless=new --remote-debugging-port=9333 --user-data-dir=/tmp/chr &
+node web/make_pdf.mjs https://artemzh.github.io/lekarze-pod-limitem/ exports/limity-dla-medykow-pl.pdf
+```
+
 Losowanie jest deterministyczne (Latin Hypercube, ziarno 2026): ponowne uruchomienie daje te same wyniki.
 
 ## Źródła

@@ -1,0 +1,50 @@
+/* Document layout for the PDF (web/make_pdf.mjs). Overrides the web styles. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap");
+@page{size:A4;margin:20mm 18mm 18mm 18mm}
+html,body.doc{background:#fff!important}
+body.doc{font:10.5pt/1.5 "Source Serif 4",Georgia,serif;color:#1b1e24}
+body.doc .page,body.doc main,body.doc .wrap{margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+body.doc .ml-prose,body.doc .ml-prose p,body.doc p{max-width:none!important}
+body.doc p{font-size:10.5pt;line-height:1.5;margin:0 0 7pt;orphans:3;widows:3;text-align:left}
+body.doc a{color:#1d3f86;text-decoration:none}
+/* title page */
+.doc-title{min-height:240mm;display:flex;flex-direction:column;gap:9mm;break-after:page;padding-top:18mm}
+.doc-kick{font:600 8.5pt "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.doc-title h1{font:700 30pt/1.1 "Inter",sans-serif;letter-spacing:-.02em;margin:0;color:#111}
+.doc-sub{font:400 14pt/1.35 "Source Serif 4",Georgia,serif;color:#374151;margin:0!important;max-width:150mm}
+.doc-h{font:600 8.5pt "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;margin-bottom:3mm;border-bottom:.5pt solid #d1d5db;padding-bottom:1.5mm}
+.doc-abs .lede{font-size:10.5pt!important;line-height:1.55!important;color:#1b1e24;margin:0}
+.doc-meta{font:500 8.5pt "Roboto Mono",monospace;color:#6b7280}
+.doc-links ul{margin:0;padding-left:5mm;font-size:10pt;line-height:1.7}
+/* contents */
+.doc-toc{break-after:page}
+.doc-toc ol{list-style:none;margin:0;padding:0;font-size:11pt;line-height:2}
+.doc-toc li a{color:#1b1e24;display:flex;gap:5mm;border-bottom:.5pt dotted #d1d5db}
+.doc-toc li a span{font:500 9pt "Roboto Mono",monospace;color:#6b7280;min-width:14mm;padding-top:1.2mm}
+/* headings */
+body.doc section.sec{margin:0 0 6mm!important;padding:0!important}
+body.doc h2{font:700 15pt/1.25 "Inter",sans-serif!important;color:#111!important;margin:9mm 0 4mm!important;break-after:avoid;display:flex;gap:4mm;align-items:baseline;border-top:1pt solid #111;padding-top:3mm}
+body.doc h2 .num{font:500 10pt "Roboto Mono",monospace;color:#6b7280;background:none!important;padding:0!important}
+body.doc h3{font:600 11.5pt/1.3 "Inter",sans-serif!important;margin:6mm 0 2.5mm!important;break-after:avoid;color:#111}
+body.doc section.sec:not(#s0){break-before:auto}
+#s1,#s3,#s5,#pat,#dash,#s8,#disc,#reg,#src{break-before:page}
+#s1 h2,#s3 h2,#s5 h2,#pat h2,#dash h2,#s8 h2,#disc h2,#reg h2,#src h2{margin-top:0!important}
+/* figures and tables */
+body.doc .ml-fig{border:0!important;border-top:.5pt solid #d1d5db!important;border-radius:0!important;background:none!important;padding:3mm 0 0!important;margin:5mm 0 4mm!important;break-inside:avoid}
+body.doc .ml-ttl{font:600 9.5pt "Inter",sans-serif!important;color:#111}
+body.doc .ml-sub,body.doc .ml-cap,body.doc .ml-fine{font:9pt/1.4 "Inter",sans-serif!important;color:#4b5563!important}
+body.doc .ml-two{grid-template-columns:1fr!important}
+body.doc .ml-tiles{grid-template-columns:repeat(3,1fr)!important;gap:3mm!important;break-inside:avoid}
+body.doc .ml-tile{border:.5pt solid #d1d5db!important;background:none!important;padding:3mm!important;break-inside:avoid}
+body.doc .ml-tile .big{font-size:17pt!important}
+body.doc .ml-tile .lab,body.doc .ml-tile .rng{font-size:8pt!important}
+body.doc table{font:8.5pt/1.35 "Inter",sans-serif!important;width:100%!important;border-collapse:collapse}
+body.doc th,body.doc td{padding:1.4mm 1.6mm!important}
+body.doc tr{break-inside:avoid}
+body.doc .doc-shown{font:500 8pt "Roboto Mono",monospace;color:#6b7280}
+body.doc .ml-controls{margin:1mm 0 2mm!important}
+body.doc .badge{font-size:6.5pt!important;padding:1pt 3pt!important}
+body.doc img{max-width:100%;break-inside:avoid}
+body.doc .ml-img{max-height:95mm;object-fit:cover;width:100%}
+body.doc ol.src29{font-size:8.5pt;line-height:1.45;padding-left:6mm}
+body.doc ol.src29 a{overflow-wrap:anywhere}
