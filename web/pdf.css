@@ -48,3 +48,15 @@ body.doc img{max-width:100%;break-inside:avoid}
 body.doc .ml-img{max-height:95mm;object-fit:cover;width:100%}
 body.doc ol.src29{font-size:8.5pt;line-height:1.45;padding-left:6mm}
 body.doc ol.src29 a{overflow-wrap:anywhere}
+/* structured abstract, generated blocks, medRxiv edition */
+body.doc [hidden]{display:none!important}
+.doc-absp{font-size:10pt!important;line-height:1.5!important;margin:0 0 2.2mm!important}
+.doc-part{break-before:page}
+body.doc h2.doc-parth{font:700 20pt/1.2 "Inter",sans-serif!important;border-top:2pt solid #111;padding-top:4mm;margin:0 0 6mm!important;display:block}
+.doc-part > section.sec{break-before:auto!important}
+.doc-part > section.sec h2{margin-top:6mm!important}
+.doc-tocpart a{font:700 11pt "Inter",sans-serif!important;margin-top:2mm}
+body.doc .doc-ref{font-size:8.5pt!important;line-height:1.45!important;color:#374151}
+body.doc table.doc-tbl{margin:2mm 0 5mm;border-top:.75pt solid #111}
+body.doc table.doc-tbl td,body.doc table.doc-tbl th{border-bottom:.5pt solid #d1d5db;vertical-align:top;text-align:left}
+body.doc table.doc-tbl td:first-child{white-space:nowrap}

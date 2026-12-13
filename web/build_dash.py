@@ -80,7 +80,7 @@ DD = dict(
     filters=FILTERS,
     val=dict(p100=mc["validation"]["persons_over_100k"]["model"]),
 )
-# regional facts per specialty: doctors by voivodeship (MZ bulletin / MZ needs maps x CRL), NFZ patients 2025 by ICD
+# regional facts per specialty: physicians by voivodeship (MZ bulletin / MZ needs maps x CRL), NFZ patients 2025 by ICD
 dj = json.load(open(ROOT / "results/dash.json")); vnames = [v["name"] for v in voiv]
 vpop = {v["id"]: (v["pop"], v["kids"]) for v in dj["voiv"]}
 fact = {}
@@ -110,7 +110,7 @@ mlcss = (ROOT / "web/ml.css").read_text()
 D3 = '<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
-TITLE = '<title data-uk="Ліміти для медиків · дашборд" data-en="Limits for medics · dashboard" data-pl="Limity dla medyków · dashboard">Limity dla medyków · dashboard</title>'
+TITLE = '<title data-uk="Ліміти для медиків · дашборд" data-en="Caps on physicians&#39; hours and pay in Poland · dashboard" data-pl="Limity dla medyków · dashboard">Limity dla medyków · dashboard</title>'
 PICK = ("(function(){var L=['uk','en','pl'],q=new URLSearchParams(location.search).get('lang'),s=null,pk=false;"
         "try{s=localStorage.getItem('pmp-lang');pk=sessionStorage.getItem('pmp-lang-picked')==='1'}catch(e){}"
         "var l=L.indexOf(q)>=0?q:(pk&&L.indexOf(s)>=0?s:'pl');window.PMP_LANG=l;document.documentElement.lang=l;})();")
@@ -123,7 +123,7 @@ def page(head, data_tag, lang_tag, app_tag, article_href):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {TITLE}
-<meta name="claude:search" content="Interactive dashboard for a Monte Carlo microsimulation of Poland's 2026 law capping medics' hours and pay: filter 2,000 model runs by behaviour, legal reading and key assumptions; see lost NFZ hours, affected doctors, waiting times, money, specialties and voivodeships, with sensitivity analysis. In Polish, Ukrainian and English.">
+<meta name="claude:search" content="Interactive dashboard for a Monte Carlo microsimulation of Poland's 2026 law capping physicians' and other health professionals' hours and pay: filter 2,000 model runs by behaviour, legal reading and key assumptions; see lost NFZ hours, affected physicians, waiting times, money, specialties and voivodeships, with sensitivity analysis. In Polish, Ukrainian and English.">
 {FONTS}
 {head}
 </head>

@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const LANG = window.PMP_LANG || "pl";
-const tr = (u, e, p) => LANG === "en" ? e : LANG === "pl" ? p : u;
+const tr = (u, e, p) => LANG === "en" ? (typeof e === "string" ? e.replace(/zł(?![a-ząćęłńóśźż])/g, "PLN") : e) : LANG === "pl" ? p : u;
 const L3 = o => (o && (o[LANG] || o.uk)) || "";
 const LOC = tr("uk-UA", "en-GB", "pl-PL");
 const N = DD.n, root = document.getElementById("dashRoot"), tip = document.getElementById("mlTip");
@@ -22,10 +22,10 @@ const UNIT = {pct, k, sig2, mln, mo, wk, fte};
 
 /* ---------- labels ---------- */
 const OL = {
-  net_loss_share_2028: tr("Втрата годин лікарів у NFZ, 2028", "Doctors' NFZ hours lost, 2028", "Utrata godzin lekarzy w NFZ, 2028"),
-  n_exposed: tr("Лікарів під хоча б однією межею", "Doctors under at least one cap", "Lekarze objęci co najmniej jednym limitem"),
+  net_loss_share_2028: tr("Втрата годин лікарів у NFZ, 2028", "Physicians' NFZ hours lost, 2028", "Utrata godzin lekarzy w NFZ, 2028"),
+  n_exposed: tr("Лікарів під хоча б однією межею", "Physicians under at least one cap", "Lekarze objęci co najmniej jednym limitem"),
   wait_added_months_2028: tr("Довша черга до кінця 2028", "Longer waiting time by end-2028", "Dłuższa kolejka do końca 2028"),
-  provider_cost_mln_2028: tr("Витрати закладів на лікарів, 2028", "Provider spending on doctors, 2028", "Wydatki placówek na lekarzy, 2028"),
+  provider_cost_mln_2028: tr("Витрати закладів на лікарів, 2028", "Provider spending on physicians, 2028", "Wydatki placówek na lekarzy, 2028"),
   net_loss_fte_2028: tr("Втрачено етатів, 2028", "FTEs lost, 2028", "Utracone etaty, 2028"),
   n_exposed_hours: tr("межа годин (320 год/міс.)", "hours cap (320 h/month)", "limit godzin (320 godz./mies.)"),
   n_exposed_pay: tr("межа оплати", "pay cap", "limit wynagrodzenia"),
@@ -45,9 +45,9 @@ const OL = {
   onco_delay_weeks: tr("Затримка діагностики раку", "Cancer diagnostics delay", "Opóźnienie diagnostyki nowotworów"),
   onco_excess_deaths: tr("Додаткові смерті від раку на річну когорту — гіпотеза", "Extra cancer deaths per annual cohort — hypothesis", "Dodatkowe zgony na nowotwory na roczną kohortę — hipoteza"),
   onco_extra_cost_mln: tr("Дорожче лікування раку", "Costlier cancer treatment", "Droższe leczenie nowotworów"),
-  doctor_nfz_income_mln: tr("лікарі: дохід від NFZ", "doctors: NFZ income", "lekarze: przychód z NFZ"),
-  doctor_private_income_mln: tr("лікарі: дохід у приватному (оплачений пацієнтами)", "doctors: private income (paid by patients)", "lekarze: przychód prywatny (opłacony przez pacjentów)"),
-  doctor_private_desired_mln: tr("лікарі хотіли б продати приватно", "doctors would like to sell privately", "lekarze chcieliby sprzedać prywatnie"),
+  doctor_nfz_income_mln: tr("лікарі: дохід від NFZ", "physicians: NFZ income", "lekarze: przychód z NFZ"),
+  doctor_private_income_mln: tr("лікарі: дохід у приватному (оплачений пацієнтами)", "physicians: private income (paid by patients)", "lekarze: przychód prywatny (opłacony przez pacjentów)"),
+  doctor_private_desired_mln: tr("лікарі хотіли б продати приватно", "physicians would like to sell privately", "lekarze chcieliby sprzedać prywatnie"),
   loss_rate_mln: tr("втрата: нижча ставка", "loss: lower rate", "strata: niższa stawka"), loss_cap_mln: tr("втрата: години понад 2 етати", "loss: hours above 2 FTE", "strata: godziny ponad 2 etaty"),
   loss_private_mln: tr("втрата: години в приватне", "loss: hours to private", "strata: godziny do prywatnego"), loss_vanished_mln: tr("втрата: години зникли", "loss: hours vanished", "strata: godziny zniknęły"),
 };
@@ -56,7 +56,7 @@ const OU = {net_loss_share_2027: "pct", net_loss_share_2028: "pct", net_loss_sha
   onco_extra_cost_mln: "mln", doctor_nfz_income_mln: "mln", doctor_private_income_mln: "mln", provider_cost_mln_2028: "mln", doctor_private_desired_mln: "mln", loss_rate_mln: "mln", loss_cap_mln: "mln", loss_private_mln: "mln", loss_vanished_mln: "mln"};
 const fmtOf = key => UNIT[OU[key] || "k"];
 const CATL = {
-  behaviour_model: tr("модель поведінки лікарів", "doctors' behaviour model", "model zachowań lekarzy"),
+  behaviour_model: tr("модель поведінки лікарів", "physicians' behaviour model", "model zachowań lekarzy"),
   population: tr("хвіст понаднормових годин", "tail of overtime hours", "ogon nadgodzin"),
   hours_scope_all: tr("чи входять приватні години в ліміт", "do private hours count toward the cap", "czy godziny prywatne liczą się do limitu"),
 };
@@ -123,7 +123,7 @@ root.innerHTML = `
 <header class="dh-top">
   <a class="dh-back" href="${art}">← ${tr("Стаття", "Article", "Artykuł")}</a>
   <h1>${tr("Що покаже модель за інших припущень", "What the model shows under other assumptions", "Co pokaże model przy innych założeniach")}</h1>
-  <span class="dh-subt">${nf.format(N)} ${tr("прогонів", "runs", "przebiegów")} × ${nf.format(DD.agents)} ${tr("синтетичних лікарів", "synthetic doctors", "syntetycznych lekarzy")} · ${tr("дані від", "data as of", "dane z")} ${esc(DD.date.split("-").reverse().join("."))}</span>
+  <span class="dh-subt">${nf.format(N)} ${tr("прогонів", "runs", "przebiegów")} × ${nf.format(DD.agents)} ${tr("синтетичних лікарів", "synthetic physicians", "syntetycznych lekarzy")} · ${tr("дані від", "data as of", "dane z")} ${esc(DD.date.split("-").reverse().join("."))}</span>
   <span class="dh-legend">${badge.F}${badge.E}${badge.A}</span>
   <button type="button" class="ml-btn dh-help" id="dhHelp">${tr("Як читати · методика", "How to read · method", "Jak czytać · metoda")}</button>
 </header>
@@ -173,7 +173,7 @@ function buildSide(){
     <div class="dh-presets">${PRESETS.map(p => `<button type="button" class="ml-btn" data-preset="${p.id}">${p.t}</button>`).join("")}</div></div>
   <div class="dh-block"><div class="dh-h">${tr("Сценарії моделі", "Model scenarios", "Scenariusze modelu")}</div>
     <div class="dh-f dh-row" id="f-behaviour_model"><div class="dh-fl" data-tip="${esc(CATL.behaviour_model)}<br>${["A", "B", "C"].map(x => `${x}: ${esc(L3(DD.beh[x]))}`).join("<br>")}">${tr("Поведінка", "Behaviour", "Zachowanie")}</div>${seg("beh", ["A", "B", "C"].map(x => [x, x, L3(DD.beh[x])]))}</div>
-    <div class="dh-f dh-row" id="f-population"><div class="dh-fl" data-tip="${esc(CATL.population)}: ${tr("скільки лікарів працює дуже багато годин; це не «мало чи багато лікарів»", "how many doctors work very long hours; not “few or many doctors”", "ilu lekarzy pracuje bardzo dużo godzin; to nie „mało czy dużo lekarzy”")}">${tr("Хвіст годин", "Hours tail", "Ogon godzin")}</div>${seg("pop", ["l", "m", "h"].map(x => [x, POPL[x]]))}</div>
+    <div class="dh-f dh-row" id="f-population"><div class="dh-fl" data-tip="${esc(CATL.population)}: ${tr("скільки лікарів працює дуже багато годин; це не «мало чи багато лікарів»", "how many physicians work very long hours; not “few or many physicians”", "ilu lekarzy pracuje bardzo dużo godzin; to nie „mało czy dużo lekarzy”")}">${tr("Хвіст годин", "Hours tail", "Ogon godzin")}</div>${seg("pop", ["l", "m", "h"].map(x => [x, POPL[x]]))}</div>
     <div class="dh-f dh-row" id="f-hours_scope_all"><div class="dh-fl" data-tip="${esc(CATL.hours_scope_all)}: ${tr("юридична невизначеність, 50/50", "legal uncertainty, 50/50", "niepewność prawna, 50/50")}">${tr("Приватне в ліміті", "Private in cap", "Prywatne w limicie")}</div>${seg("scope", [["1", SCOPEL["1"]], ["0", SCOPEL["0"]]])}</div>
   </div>
   <div class="dh-block"><div class="dh-h">${tr("Припущення", "Assumptions", "Założenia")} ${badge.A}</div><div class="dh-params">${main.map(paramRow).join("")}</div></div>
@@ -280,7 +280,7 @@ const SH = {
   n_exposed_nominal: tr("формально", "formally", "formalnie"), n_avoid_allowance: tr("обходять надбавками", "avoid via allowances", "obchodzą dodatkami"),
   n_noncompliant_2028: tr("не виконують", "do not comply", "nie stosują się"), n_changing_2028: tr("реально змінюють", "actually change", "realnie zmieniają"),
   share_absorb: tr("працюють як є", "absorb", "przyjmują"), share_realloc: tr("у приватне", "to private", "do prywatnego"), share_exit_nfz: tr("частково з NFZ", "partly leave NFZ", "częściowo z NFZ"), share_exit_prof: tr("з професії", "leave profession", "z zawodu"),
-  doctor_nfz_income_mln: tr("лікарі: NFZ", "doctors: NFZ", "lekarze: NFZ"), doctor_private_income_mln: tr("лікарі: приватне", "doctors: private", "lekarze: prywatnie"), provider_cost_mln_2028: tr("заклади", "providers", "placówki"), loss_rate_mln: tr("з них: ставка", "of which: rate", "w tym: stawka"), loss_cap_mln: tr("з них: понад 2 етати", "of which: above 2 FTE", "w tym: ponad 2 etaty"), loss_private_mln: tr("з них: у приватне", "of which: to private", "w tym: do prywatnego"), loss_vanished_mln: tr("з них: зникли", "of which: vanished", "w tym: zniknęły"),
+  doctor_nfz_income_mln: tr("лікарі: NFZ", "physicians: NFZ", "lekarze: NFZ"), doctor_private_income_mln: tr("лікарі: приватне", "physicians: private", "lekarze: prywatnie"), provider_cost_mln_2028: tr("заклади", "providers", "placówki"), loss_rate_mln: tr("з них: ставка", "of which: rate", "w tym: stawka"), loss_cap_mln: tr("з них: понад 2 етати", "of which: above 2 FTE", "w tym: ponad 2 etaty"), loss_private_mln: tr("з них: у приватне", "of which: to private", "w tym: do prywatnego"), loss_vanished_mln: tr("з них: зникли", "of which: vanished", "w tym: zniknęły"),
   persons_over_79k_nfz: tr("> 79,2 тис. зл/міс.", "> 79.2k zł/mo", "> 79,2 tys. zł/mies."), persons_over_100k_nfz: tr("> 100 тис. зл/міс.", "> 100k zł/mo", "> 100 tys. zł/mies."),
 };
 const rowS = (key, extra) => rowOf(key, SH[key], extra);
@@ -290,7 +290,7 @@ function viewEff(){
   pane.className = "dh-panels eff";
   pane.innerHTML =
     panel("pFan", tr("Втрата годин NFZ за роками", "NFZ hours lost by year", "Utrata godzin NFZ według lat"), tr("Сині смуги — вибрані прогони; пунктир — 5–95 % усіх", "Blue bands: selected runs; dashed: 5–95% of all", "Niebieskie pasma: wybrane; przerywana: 5–95% wszystkich"), "E") +
-    panel("pCaps", tr("Кого зачепить і якою межею", "Who is affected, by which cap", "Kogo obejmie i jakim limitem"), tr("Лікарів; одна людина буває під кількома межами", "Doctors; one person can fall under several caps", "Lekarze; jedna osoba może podlegać kilku limitom"), "E") +
+    panel("pCaps", tr("Кого зачепить і якою межею", "Who is affected, by which cap", "Kogo obejmie i jakim limitem"), tr("Лікарів; одна людина буває під кількома межами", "Physicians; one person can fall under several caps", "Lekarze; jedna osoba może podlegać kilku limitom"), "E") +
     panel("pReal", tr("Від формального до реального", "From formal to real", "Od formalnego do realnego"), tr("Хто обійде закон і як відреагують зачеплені у 2028", "Who avoids the law and how the affected react in 2028", "Kto obejdzie ustawę i jak zareagują objęci w 2028"), "A") +
     panel("pWait", tr("Пацієнти: черга й онкологія", "Patients: waiting and cancer care", "Pacjenci: kolejka i onkologia"), `${tr("Довша черга до кінця 2028; зараз у середньому 4,2 міс. (WHC)", "Longer wait by end-2028; now 4.2 months on average (WHC)", "Dłuższa kolejka do końca 2028; dziś średnio 4,2 mies. (WHC)")}`, "E") +
     panel("pMoney", tr("Гроші: три гаманці окремо", "Money: three wallets, separately", "Pieniądze: trzy portfele osobno"), tr("Зміна за рік; не додавайте — гроші переходять між гаманцями", "Change per year; do not add up — money moves between wallets", "Zmiana rocznie; nie sumujcie — pieniądze przechodzą między portfelami"), "E") +
@@ -321,7 +321,7 @@ function drawMoney(){
     dotRows(document.getElementById("cChains"), DD.pm.map(c => rowOf("pm_" + c.id, c.name, {extra: tr("Зміна операційного прибутку: маржа на новій приватній виручці мінус маржа, втрачена на договорах NFZ. Розділ 07·1 статті", "Change in operating profit: margin on new private revenue minus margin lost on NFZ contracts. Article section 07·1", "Zmiana zysku operacyjnego: marża na nowych przychodach prywatnych minus marża utracona na umowach NFZ. Rozdział 07·1 artykułu")})), mln, {zero: true});
     return;
   }
-  host.innerHTML = sub2("cWallet", "", 3) + sub2("cRich", tr("Дуже високі доходи з NFZ, лікарів", "Very high NFZ income, doctors", "Bardzo wysokie dochody z NFZ, lekarze"), 2.6);
+  host.innerHTML = sub2("cWallet", "", 3) + sub2("cRich", tr("Дуже високі доходи з NFZ, лікарів", "Very high NFZ income, physicians", "Bardzo wysokie dochody z NFZ, lekarze"), 2.6);
   dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "loss_rate_mln", "loss_cap_mln", "loss_private_mln", "loss_vanished_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(k_ => rowS(k_, {pale: k_.startsWith("loss_")})), mln, {zero: true});
   dotRows(document.getElementById("cRich"), ["persons_over_79k_nfz", "persons_over_100k_nfz"].map(k_ => rowS(k_, {extra: tr("Для порівняння: AOTMiT 2,8–5,6 тис. осіб > 100 тис. зл, НІЛ 200–250, петиція ≥ 674", "For comparison: AOTMiT 2.8–5.6k people > 100k zł, NIL 200–250, petition ≥ 674", "Dla porównania: AOTMiT 2,8–5,6 tys. osób > 100 tys. zł, NIL 200–250, petycja ≥ 674")})), k, {zero: true});
 }
@@ -384,12 +384,12 @@ function card(title, rows, notes, kind){
 function colStats(mat, j, scale){ const s = stat(SEL.map(i => mat[i][j] / scale)); const a = stat(mat.map(r => r[j] / scale)); return {s, a}; }
 function viewReg(){
   pane.className = "dh-panels reg";
-  pane.innerHTML = panel("pSpec", tr("Втрата годин NFZ за спеціальностями, 2028", "NFZ hours lost by specialty, 2028", "Utrata godzin NFZ według specjalności, 2028"), tr("◧ клік — мапа лікарів за даними МОЗ; * виняток із ¼ етату; ▲ дефіцит", "◧ click — map of doctors from MZ data; * exempt from ¼ FTE; ▲ shortage", "◧ klik — mapa lekarzy wg danych MZ; * wyłączenie z ¼ etatu; ▲ niedobór"), "E") +
+  pane.innerHTML = panel("pSpec", tr("Втрата годин NFZ за спеціальностями, 2028", "NFZ hours lost by specialty, 2028", "Utrata godzin NFZ według specjalności, 2028"), tr("◧ клік — мапа лікарів за даними МОЗ; * виняток із ¼ етату; ▲ дефіцит", "◧ click — map of physicians from MZ data; * exempt from ¼ FTE; ▲ shortage", "◧ klik — mapa lekarzy wg danych MZ; * wyłączenie z ¼ etatu; ▲ niedobór"), "E") +
     `<div class="dp dp-voiv"><div class="dp-h"><span class="dp-t">${tr("Воєводства", "Voivodeships", "Województwa")}</span>${badge.A}<span class="dp-sp"></span>${seg("reg", [["loss", tr("втрата годин", "hours lost", "utrata godzin")], ["wait", tr("довша черга", "longer wait", "dłuższa kolejka")]])}</div>
      <div class="dp-s">${tr("Різниці дає одне припущення й шум; інтервали перекриваються, тому список за абеткою, без рейтингу", "Differences come from one assumption and noise; intervals overlap, so the list is alphabetical, no ranking", "Różnice daje jedno założenie i szum; przedziały się nakładają, więc lista alfabetyczna, bez rankingu")}</div>
      <div class="dp-two"><div class="dp-col"><div class="dh-mh" id="mapHead"></div><div class="c" id="cMap"></div></div><div class="dp-col"><div class="c" id="cVoiv"></div><div id="vCard"></div></div></div></div>`;
   const sp = DD.spec.map((s, j) => { const {s: st, a} = colStats(DD.bd.spec, j, 1e4); const fl = (s.exempt ? " *" : "") + (s.shortage ? " ▲" : "") + ((DD.fact || {})[j] ? " ◧" : "");
-    return {j, label: L3(s.n) + fl, tipLabel: L3(s.n), st, a, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", pin: ST.pinSpec === j, extra: `${tr("лікарів", "doctors", "lekarzy")}: ${k(s.docs)}`}; });
+    return {j, label: L3(s.n) + fl, tipLabel: L3(s.n), st, a, mid: st.n ? st.mid : null, lo: st.lo, hi: st.hi, all: a.mid, bad: st.lvl === "bad", pin: ST.pinSpec === j, extra: `${tr("лікарів", "physicians", "lekarzy")}: ${k(s.docs)}`}; });
   sp.sort((a, b) => (b.mid ?? b.all) - (a.mid ?? a.all));
   const pS = document.getElementById("pSpec");
   pS.innerHTML = `<div class="c" id="cSpec"></div><div id="sCard"></div>`;
@@ -397,7 +397,7 @@ function viewReg(){
   if (pr){ const s = DD.spec[pr.j], f = v => pct(v, 1);
     sc.innerHTML = card(L3(s.n), [
       [tr("медіана вибраних", "median of selected", "mediana wybranych"), `${pr.mid != null ? f(pr.mid) : "—"}${pr.lo != null ? ` <span>(${f(pr.lo)} … ${f(pr.hi)})</span>` : ""} · ◆ ${f(pr.a.mid)}`],
-      [tr("лікарів у групі", "doctors in group", "lekarzy w grupie"), k(s.docs)],
+      [tr("лікарів у групі", "physicians in group", "lekarzy w grupie"), k(s.docs)],
     ], [[s.exempt ? tr("* виняток: мінімум ¼ етату не діє", "* exempt: the ¼ FTE minimum does not apply", "* wyłączenie: minimum ¼ etatu nie obowiązuje") : "", s.shortage ? tr("▲ дефіцитна спеціальність", "▲ shortage specialty", "▲ specjalność deficytowa") : "", tr("◆ — усі прогони. Різниця між групами — від авторських коефіцієнтів, не з даних.", "◆ all runs. Differences between groups come from author coefficients, not data.", "◆ wszystkie przebiegi. Różnice między grupami wynikają z autorskich współczynników, nie z danych.")].filter(Boolean).join(" · ")], "spec"); }
   dotRows(document.getElementById("cSpec"), sp, v => pct(v, 0), {zero: true, cap: .5, onClick: r => { ST.pinSpec = ST.pinSpec === r.j ? null : r.j; viewReg(); }});
 
@@ -415,13 +415,13 @@ function drawRegion(){
   const sname = ST.pinSpec != null ? L3(DD.spec[ST.pinSpec].n) : "";
   const per = FA && FA.kids ? tr("на 100 тис. дітей", "per 100k children", "na 100 tys. dzieci") : tr("на 100 тис. жителів", "per 100k residents", "na 100 tys. mieszkańców");
   const FV = FA ? Object.fromEntries(DD.voiv.map((v, j) => { const [d, pt, pp] = FA.r[j]; return [v.name, {d, pt, pp, d100: d / pp * 1e5, load: pt != null && d ? pt / d : null}]; })) : null;
-  const srcTxt = FA ? (FA.lvl === "A" ? tr("бюлетень МОЗ 2026 × реєстр лікарів", "MZ bulletin 2026 × register of doctors", "biuletyn MZ 2026 × Centralny Rejestr Lekarzy") : tr("«Мапи потреб» МОЗ 2025 × реєстр лікарів", "MZ health needs maps 2025 × register of doctors", "Mapy potrzeb zdrowotnych MZ 2025 × CRL")) : "";
+  const srcTxt = FA ? (FA.lvl === "A" ? tr("бюлетень МОЗ 2026 × реєстр лікарів", "MZ bulletin 2026 × register of physicians", "biuletyn MZ 2026 × Centralny Rejestr Lekarzy") : tr("«Мапи потреб» МОЗ 2025 × реєстр лікарів", "MZ health needs maps 2025 × register of physicians", "Mapy potrzeb zdrowotnych MZ 2025 × CRL")) : "";
   if (FA) mh.innerHTML = `<div class="dp-c">${esc(sname)} ${badge.F}<button type="button" class="dh-link" data-unpin="spec">${tr("показати модель", "show the model", "pokaż model")}</button></div>
-    ${seg("mapm", [["docs", tr("лікарів ", "doctors ", "lekarzy ") + per], ["load", tr("пацієнтів на лікаря", "patients per doctor", "pacjentów na lekarza")]])}
+    ${seg("mapm", [["docs", tr("лікарів ", "physicians ", "lekarzy ") + per], ["load", tr("пацієнтів на лікаря", "patients per physician", "pacjentów na lekarza")]])}
     <div class="dh-fs">${srcTxt}${FA.pat ? tr("; пацієнти NFZ 2025 за діагнозами", "; NFZ patients 2025 by diagnosis", "; pacjenci NFZ 2025 wg rozpoznań") : ""}${FA.weak ? tr(" · діагнози й спеціальність збігаються неточно", " · diagnoses and specialty match loosely", " · rozpoznania i specjalność pasują luźno") : ""}</div>`;
   else mh.innerHTML = ST.pinSpec != null
     ? `<div class="dp-c">${esc(sname)}: ${tr("регіональних даних немає — мапа показує модель", "no regional data — the map shows the model", "brak danych regionalnych — mapa pokazuje model")} ${badge.A}</div>`
-    : `<div class="dp-c">${tr("Мапа: модель", "Map: model", "Mapa: model")} ${badge.A}<span class="dh-fs">${tr("Клік по спеціальності ліворуч — її лікарі за даними МОЗ", "Click a specialty on the left — its doctors from MZ data", "Klik w specjalność po lewej — jej lekarze wg danych MZ")}</span></div>`;
+    : `<div class="dp-c">${tr("Мапа: модель", "Map: model", "Mapa: model")} ${badge.A}<span class="dh-fs">${tr("Клік по спеціальності ліворуч — її лікарі за даними МОЗ", "Click a specialty on the left — its physicians from MZ data", "Klik w specjalność po lewej — jej lekarze wg danych MZ")}</span></div>`;
   const ms = mh.querySelector('[data-group="mapm"]');
   if (ms){ ms.querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.v === ST.mapm); if (b.dataset.v === "load" && !FA.pat){ b.disabled = true; b.title = tr("Немає даних про пацієнтів для цього напрямку", "No patient data for this field", "Brak danych o pacjentach dla tej dziedziny"); } });
     ms.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; ST.mapm = b.dataset.v; drawRegion(); }); }
@@ -433,12 +433,12 @@ function drawRegion(){
     vc.innerHTML = card(pv.name, [
       [tr("втрата годин NFZ, 2028", "NFZ hours lost, 2028", "utrata godzin NFZ, 2028"), line(L.s, L.a, fl)],
       [tr("довша черга, 2028", "longer wait, 2028", "dłuższa kolejka, 2028"), line(W.s, W.a, mo)],
-      [tr("жителів на лікаря", "residents per doctor", "mieszkańców na lekarza"), nf.format(pv.ppd)],
-      FV ? [`${esc(sname)}: ${tr("лікарів", "doctors", "lekarzy")}`, `${nf.format(FV[pv.name].d)} <span>(${fx(FV[pv.name].d100, 1)} ${per})</span>`] : null,
-      FV && FV[pv.name].load != null ? [tr("пацієнтів NFZ на лікаря", "NFZ patients per doctor", "pacjentów NFZ na lekarza"), nf.format(Math.round(FV[pv.name].load))] : null,
+      [tr("жителів на лікаря", "residents per physician", "mieszkańców na lekarza"), nf.format(pv.ppd)],
+      FV ? [`${esc(sname)}: ${tr("лікарів", "physicians", "lekarzy")}`, `${nf.format(FV[pv.name].d)} <span>(${fx(FV[pv.name].d100, 1)} ${per})</span>`] : null,
+      FV && FV[pv.name].load != null ? [tr("пацієнтів NFZ на лікаря", "NFZ patients per physician", "pacjentów NFZ na lekarza"), nf.format(Math.round(FV[pv.name].load))] : null,
     ], [tr("Число — медіана вибраних прогонів, у дужках інтервал, ◆ — усі прогони. Регіональна різниця — припущення моделі.", "Number: median of selected runs, interval in brackets, ◆ all runs. Regional difference is a model assumption.", "Liczba: mediana wybranych przebiegów, w nawiasie przedział, ◆ wszystkie. Różnica regionalna to założenie modelu.")], "voiv");
   } else vc.innerHTML = "";
-  const rows = vs.slice().sort((a, b) => a.name.localeCompare(b.name, "pl")).map(v => ({name: v.name, pin: v.name === ST.pinVoiv, label: v.name, st: v.s, mid: v.s.n ? v.s.mid : null, lo: v.s.lo, hi: v.s.hi, all: v.a.mid, bad: v.s.lvl === "bad", extra: `${tr("жителів на лікаря", "residents per doctor", "mieszkańców na lekarza")}: ${nf.format(v.ppd)}`}));
+  const rows = vs.slice().sort((a, b) => a.name.localeCompare(b.name, "pl")).map(v => ({name: v.name, pin: v.name === ST.pinVoiv, label: v.name, st: v.s, mid: v.s.n ? v.s.mid : null, lo: v.s.lo, hi: v.s.hi, all: v.a.mid, bad: v.s.lvl === "bad", extra: `${tr("жителів на лікаря", "residents per physician", "mieszkańców na lekarza")}: ${nf.format(v.ppd)}`}));
   dotRows(document.getElementById("cVoiv"), rows, f, {zero: true, cap: .5, onClick: r => pinV(r.name)});
   const el = document.getElementById("cMap"); el.innerHTML = ""; const {w, h} = box(el);
   const by = Object.fromEntries(vs.map(v => [v.name, v])), vals = vs.map(mval);
@@ -450,8 +450,8 @@ function drawRegion(){
     .attr("stroke", "var(--ground)").attr("stroke-width", 1.5).style("cursor", "pointer")
     .on("click", (e, ft) => { hideTip(); if (by[ft.properties.name]) pinV(ft.properties.name); })
     .on("mousemove", (e, ft) => { const v = by[ft.properties.name]; if (!v) return; const q = FV && FV[v.name];
-      if (q) return showTip(e, `<b>${esc(v.name)}</b> · ${esc(sname)}<br>${tr("лікарів", "doctors", "lekarzy")}: ${nf.format(q.d)} (${fx(q.d100, 1)} ${per})${q.load != null ? `<br>${tr("пацієнтів NFZ", "NFZ patients", "pacjentów NFZ")}: ${nf.format(q.pt)} · ${nf.format(Math.round(q.load))} ${tr("на лікаря", "per doctor", "na lekarza")}` : ""}<br>${tr("модель", "model", "model")}: ${v.s.n ? f(v.s.mid) : "—"} · ${tr("клік — картка", "click — card", "klik — karta")}`);
-      showTip(e, `<b>${esc(v.name)}</b><br>${tr("медіана вибраних", "median of selected", "mediana wybranych")}: ${v.s.n ? f(v.s.mid) : "—"}<br>${v.s.lo != null ? `${ivName(v.s)}: ${f(v.s.lo)} … ${f(v.s.hi)}<br>` : ""}${tr("жителів на лікаря", "residents per doctor", "mieszkańców na lekarza")}: ${nf.format(v.ppd)}`); }).on("mouseout", hideTip);
+      if (q) return showTip(e, `<b>${esc(v.name)}</b> · ${esc(sname)}<br>${tr("лікарів", "physicians", "lekarzy")}: ${nf.format(q.d)} (${fx(q.d100, 1)} ${per})${q.load != null ? `<br>${tr("пацієнтів NFZ", "NFZ patients", "pacjentów NFZ")}: ${nf.format(q.pt)} · ${nf.format(Math.round(q.load))} ${tr("на лікаря", "per physician", "na lekarza")}` : ""}<br>${tr("модель", "model", "model")}: ${v.s.n ? f(v.s.mid) : "—"} · ${tr("клік — картка", "click — card", "klik — karta")}`);
+      showTip(e, `<b>${esc(v.name)}</b><br>${tr("медіана вибраних", "median of selected", "mediana wybranych")}: ${v.s.n ? f(v.s.mid) : "—"}<br>${v.s.lo != null ? `${ivName(v.s)}: ${f(v.s.lo)} … ${f(v.s.hi)}<br>` : ""}${tr("жителів на лікаря", "residents per physician", "mieszkańców na lekarza")}: ${nf.format(v.ppd)}`); }).on("mouseout", hideTip);
   const pf = DD.geo.features.find(ft => ft.properties.name === ST.pinVoiv);
   if (pf) svg.append("path").attr("d", path(pf)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.5).attr("pointer-events", "none");
   const dom = col.domain(), lw = Math.min(w - 8, 280), sw = lw / 6;
@@ -468,7 +468,7 @@ function openModal(focus){
   const bad = DD.calib.filter(v => v > .05).length;
   b.innerHTML = `
   <section><h3>${tr("Як читати", "How to read", "Jak czytać")}</h3>
-   <p>${tr(`Мікросимуляція польського закону про ліміти годин і оплати лікарів: ${nf.format(N)} прогонів по ${nf.format(DD.agents)} синтетичних лікарів. Кожен прогін — одна комбінація невідомих припущень. Фільтри відбирають прогони, графіки показують, що виходить саме в них.`, `A microsimulation of Poland's law capping doctors' hours and pay: ${nf.format(N)} runs of ${nf.format(DD.agents)} synthetic doctors. Each run is one combination of unknown assumptions. Filters pick runs; charts show what those runs produce.`, `Mikrosymulacja polskiej ustawy o limitach godzin i wynagrodzeń lekarzy: ${nf.format(N)} przebiegów po ${nf.format(DD.agents)} syntetycznych lekarzy. Każdy przebieg to jedna kombinacja nieznanych założeń. Filtry wybierają przebiegi, wykresy pokazują, co z nich wynika.`)}</p>
+   <p>${tr(`Мікросимуляція польського закону про ліміти годин і оплати лікарів: ${nf.format(N)} прогонів по ${nf.format(DD.agents)} синтетичних лікарів. Кожен прогін — одна комбінація невідомих припущень. Фільтри відбирають прогони, графіки показують, що виходить саме в них.`, `A microsimulation of Poland's law capping physicians' hours and pay: ${nf.format(N)} runs of ${nf.format(DD.agents)} synthetic physicians. Each run is one combination of unknown assumptions. Filters pick runs; charts show what those runs produce.`, `Mikrosymulacja polskiej ustawy o limitach godzin i wynagrodzeń lekarzy: ${nf.format(N)} przebiegów po ${nf.format(DD.agents)} syntetycznych lekarzy. Każdy przebieg to jedna kombinacja nieznanych założeń. Filtry wybierają przebiegi, wykresy pokazują, co z nich wynika.`)}</p>
    <p>${tr("«Частка прогонів» — це частка комбінацій припущень, а не ймовірність: межі припущень задав автор, рівномірно. Вузький інтервал після фільтра означає, що ви зафіксували частину припущень, а не що модель стала певнішою.", "“Share of runs” is the share of assumption combinations, not a probability: the author set the ranges, uniformly. A narrower interval after filtering means you fixed some assumptions, not that the model became more certain.", "„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo: zakresy ustalił autor, równomiernie. Węższy przedział po filtrowaniu oznacza, że ustaliliście część założeń, a nie że model stał się pewniejszy.")}</p>
    <p>${tr("Інтервали: 200 і більше прогонів — 5–95 %; 50–199 — лише 25–75 %; менше 50 — без інтервалу. Регіональні різниці — припущення, не прогноз. Заливка кнопок «низько / середньо / високо» показує, яка частка прогонів цієї третини проходить решту фільтрів.", "Intervals: 200+ runs — 5–95%; 50–199 — only 25–75%; under 50 — none. Regional differences are an assumption, not a forecast. The fill of “low / mid / high” buttons shows the share of that third's runs passing the other filters.", "Przedziały: 200+ przebiegów — 5–95%; 50–199 — tylko 25–75%; poniżej 50 — brak. Różnice regionalne to założenie, nie prognoza. Wypełnienie przycisków „nisko / średnio / wysoko” pokazuje, jaka część przebiegów tej tercji przechodzi pozostałe filtry.")}</p></section>
   <section id="m-onco"><h3>${tr("Онкологія: ланцюжок припущень", "Cancer care: the chain of assumptions", "Onkologia: łańcuch założeń")}</h3>
@@ -477,7 +477,7 @@ function openModal(focus){
    <p>${tr("Опитування НІЛ CAP, листопад 2025, n = 631: скоротити години — 45 %, у приватне — 38 %, піти з публічного сектора — 22 % (кілька відповідей, запитання інші). Голова AOTMiT: 2,8–5,6 тис. осіб із доходом понад 100 тис. зл; НІЛ — 200–250; петиція фонду «Można Lepiej!» — щонайменше 674. Середня черга зараз — 4,2 міс. (Barometr WHC, X–XI 2024).", "NIL CAP survey, November 2025, n = 631: cut hours — 45%, to private — 38%, leave the public sector — 22% (multiple answers, different questions). AOTMiT head: 2.8–5.6k people earning over 100k zł; NIL — 200–250; «Można Lepiej!» petition — at least 674. Average wait now — 4.2 months (WHC Barometer, X–XI 2024).", "Ankieta NIL CAP, listopad 2025, n = 631: skrócić godziny — 45%, do prywatnego — 38%, odejść z sektora publicznego — 22% (kilka odpowiedzi, inne pytania). Prezes AOTMiT: 2,8–5,6 tys. osób z dochodem ponad 100 tys. zł; NIL — 200–250; petycja „Można Lepiej!” — co najmniej 674. Średnia kolejka dziś — 4,2 mies. (Barometr WHC, X–XI 2024).")}</p></section>
   <section><h3>${tr("Чи досить прогонів", "Are there enough runs", "Czy wystarczy przebiegów")}</h3><div id="mConv" style="height:190px"></div>
    <p>${tr("Втрата годин 2028 за першими N прогонами: лінії вирівнялися. Це точність обчислення, а не знання.", "Hours lost 2028 over the first N runs: the lines flatten. Computational precision, not knowledge.", "Utrata godzin 2028 dla pierwszych N przebiegów: linie się wypłaszczają. Precyzja obliczeń, nie wiedza.")}</p></section>
-  <section><h3>${tr("Калібрування", "Calibration", "Kalibracja")}</h3><p>${tr("Кожен прогін спершу підганяє синтетичних лікарів під дані Deloitte, AOTMiT і НІЛ. Гірше відкалібровані (похибка > 0,05)", "Each run first fits synthetic doctors to Deloitte, AOTMiT and NIL data. Worse calibrated (loss > 0.05)", "Każdy przebieg najpierw dopasowuje syntetycznych lekarzy do danych Deloitte, AOTMiT i NIL. Gorzej skalibrowane (błąd > 0,05)")}: <b>${pct(bad / N, 0)}</b> ${tr("усіх прогонів. Їх можна відкинути галочкою внизу панелі фільтрів.", "of all runs. Drop them with the checkbox at the bottom of the filters.", "wszystkich przebiegów. Można je odrzucić polem na dole panelu filtrów.")}</p></section>
+  <section><h3>${tr("Калібрування", "Calibration", "Kalibracja")}</h3><p>${tr("Кожен прогін спершу підганяє синтетичних лікарів під дані Deloitte, AOTMiT і НІЛ. Гірше відкалібровані (похибка > 0,05)", "Each run first fits synthetic physicians to Deloitte, AOTMiT and NIL data. Worse calibrated (loss > 0.05)", "Każdy przebieg najpierw dopasowuje syntetycznych lekarzy do danych Deloitte, AOTMiT i NIL. Gorzej skalibrowane (błąd > 0,05)")}: <b>${pct(bad / N, 0)}</b> ${tr("усіх прогонів. Їх можна відкинути галочкою внизу панелі фільтрів.", "of all runs. Drop them with the checkbox at the bottom of the filters.", "wszystkich przebiegów. Można je odrzucić polem na dole panelu filtrów.")}</p></section>
   <section><h3>${tr("Реєстр 26 припущень", "Register of 26 assumptions", "Rejestr 26 założeń")}</h3>
    <table class="dh-tbl"><thead><tr><th>${tr("Параметр", "Parameter", "Parametr")}</th><th>${tr("Межі", "Range", "Zakres")}</th><th>${tr("Клас", "Grade", "Klasa")}</th><th>${tr("Вплив", "Influence", "Wpływ")}</th></tr></thead><tbody>${order.map(({key, s1}) => { const p = DD.priors[key];
     return `<tr><td>${esc(pname(key))}<div class="dh-fs">${esc(L3(p.l))}</div></td><td class="num">${fx(p.lo, 2)}–${fx(p.hi, 2)}</td><td class="num">${p.g}</td><td class="num">${fx(s1, 2)}</td></tr>`; }).join("")}</tbody></table>

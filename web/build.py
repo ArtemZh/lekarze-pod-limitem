@@ -154,7 +154,7 @@ sources = [
     dict(t="Bankier: Centrum Medyczne Enel-Med S.A., wyniki finansowe RR 2025", url="https://www.bankier.pl/wiadomosc/CENTRUM-MEDYCZNE-ENEL-MED-S-A-Wyniki-finansowe-RR-2025-9121378.html"),
     dict(t="Parkiet: Diagnostyka, wyniki 2025", url="https://www.parkiet.com/medycyna-i-zdrowie/art44196821-slaby-czwarty-kwartal-diagnostyki-kurs-w-dol"),
     dict(t="Eurofound PolicyWatch HU-2021-1: Hungary, new public health-care service contracts (95% of 110,000 signed)", url="https://static.eurofound.europa.eu/covid19db/cases/HU-2021-1_1243.html"),
-    dict(t="Heinrich Böll Stiftung, 29.03.2021: Hungary's healthcare law (survey of 7,700 doctors)", url="https://cz.boell.org/en/2021/03/29/hungarys-feudalistic-healthcare-law-triggers-4-000-healthcare-workers-leaving-one-day"),
+    dict(t="Heinrich Böll Stiftung, 29.03.2021: Hungary's healthcare law (survey of 7,700 physicians)", url="https://cz.boell.org/en/2021/03/29/hungarys-feudalistic-healthcare-law-triggers-4-000-healthcare-workers-leaving-one-day"),
     dict(t="RMF24 / PAP, 19.05.2026: prezes NIL — około 600 lekarzy zarabiających powyżej 100 tys. zł brutto", url="https://www.rmf24.pl/ekonomia/news-zarobki-lekarzy-w-polsce-ilu-inkasuje-ponad-100-tys-zl,nId,8082637"),
     dict(t="Forsal, 15.07.2025: prezes AOTMiT — 450–500 lekarzy powyżej 100 tys. zł w przeliczeniu na etat", url="https://forsal.pl/praca/wynagrodzenia/artykuly/9841128,ile-zarabiaja-lekarze-niektorzy-nawet-ponad-100-tys-zl-miesiecznie.html"),
     dict(t="Money.pl / PAP, 11.12.2026: ustawa przygotowana po ujawnieniu nieprawidłowości w Warszawskim Szpitalu Południowym", url="https://www.money.pl/gospodarka/ustawa-o-zarobkach-lekarzy-podpisana-ministra-zdrowia-to-wazny-krok-7360527436843488a.html"),
@@ -247,7 +247,7 @@ def tmap(l):
                   en="NIL CAP 11.2025, n=631: cut hours 45%, move to private 38%, leave the public sector 22%")[l],
               nurses["note"]: dict(
                   pl="Szacunek tylko limitu godzin; stawka pielęgniarki (~50–90 zł/godz.) nie osiąga 1/20 płacy minimalnej, a miesięczny pułap 79 200 zł jest nieosiągalny.",
-                  en="Estimate of the hours cap only; a nurse's rate (~50–90 zł/h) does not reach 1/20 of the minimum wage, and the 79,200 zł monthly cap is out of reach.")[l]})
+                  en="Estimate of the hours cap only; a nurse's rate (~50–90 PLN/h) does not reach 1/20 of the minimum wage, and the 79,200 PLN monthly cap is out of reach.")[l]})
     return dict(sorted(m.items(), key=lambda kv: -len(kv[0])))
 TMAP = {l: tmap(l) for l in ("en", "pl")}
 import re as _re
@@ -279,7 +279,7 @@ def body(l, hero, ins):
         .replace("<!--IMG2-->", f'<figure class="ml-aifig"><img class="ml-img" src="{ins}" alt="{c["ins_alt"]}" loading="lazy"><figcaption class="ml-aitag">{AIC}</figcaption></figure>')
 D3 = '<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>'
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
-TITLE = '<title data-uk="Ліміти для медиків · чернетка" data-en="Limits for medics · draft" data-pl="Limity dla medyków · wersja robocza">Limity dla medyków · wersja robocza</title>'
+TITLE = '<title data-uk="Ліміти для медиків · чернетка" data-en="Caps on physicians&#39; hours and pay in Poland · draft" data-pl="Limity dla medyków · wersja robocza">Limity dla medyków · wersja robocza</title>'
 
 def page_html(hero, ins, head_extra, data_tag, lang_tag, app_tag):
     tpl = "".join(f'<template id="ml-{l}">{body(l, hero, ins)}</template>\n' for l in ("uk", "en"))
@@ -289,7 +289,7 @@ def page_html(hero, ins, head_extra, data_tag, lang_tag, app_tag):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {TITLE}
-<meta name="claude:search" content="Interactive research article on Poland's 2026 law capping medics' working hours and pay. A Monte Carlo microsimulation of 141,000 synthetic doctors shows who is affected, how many NFZ hours may be lost by specialty and region, with charts, a forecast table and a personal calculator. Switchable Ukrainian, English and Polish text.">
+<meta name="claude:search" content="Interactive research article on Poland's 2026 law capping physicians' and other health professionals' working hours and pay. A Monte Carlo microsimulation of 141,000 synthetic physicians shows who is affected, how many NFZ hours may be lost by specialty and region, with charts, a forecast table and a personal calculator. Switchable Ukrainian, English and Polish text.">
 {FONTS}
 {head_extra}
 </head>

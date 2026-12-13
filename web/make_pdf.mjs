@@ -1,21 +1,27 @@
 // Print the article as a document (A4, title page, contents, page numbers) — not a screenshot of the web page.
 // Needs Chrome with remote debugging:  "Google Chrome" --headless=new --remote-debugging-port=9333 --user-data-dir=/tmp/chr
-// Usage: node web/make_pdf.mjs <article URL> <out.pdf> [port]
+// Usage: node web/make_pdf.mjs <article URL> <out.pdf> [port] [standard|medrxiv]
+//   ?lang=en in the URL → English; "medrxiv" → IMRaD edition with STRESS-ABS and ODD supplements (English only)
 import fs from "fs";
-const [,, url, out, port = "9333"] = process.argv;
+import {abstract, MEDRXIV} from "./pdf_extra.mjs";
+const [,, url, out, port = "9333", ED = "standard"] = process.argv;
 const LG = (new URL(url).searchParams.get("lang") || "pl") === "en" ? "en" : "pl";
 const S = {
-  pl: {kick: "Raport badawczy · wersja 2.4 · 13 grudnia 2026", v1: "Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09, historia wersji — rozdział 13.",
+  pl: {kick: "Raport badawczy · wersja 2.5 · 13 grudnia 2026", v1: "Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09, historia wersji — rozdział 13.",
        abs: "Streszczenie", mat: "Materiały", online: "Artykuł online z interaktywnymi wykresami", dash: "Dashboard z 1990 przebiegami modelu (z 2000 wylosowanych)",
        code: "Kod źródłowy modelu i wyniki", data: "Zbiór danych (ZIP, 26 MB)", toc: "Spis treści", shown: "Pokazano",
        calc: '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p><p><b>Przykład.</b> Lekarz ma jedną umowę cywilnoprawną z NFZ na pełny etat (167 godz. miesięcznie) po 300 zł za godzinę, czyli 50 200 zł. Limit 8 płac minimalnych na etat to 39 600 zł (ok. 237 zł za godzinę), więc za tę samą pracę dostanie o 10 600 zł mniej (−21%). Jeśli ma drugą umowę na 80 godz. po 300 zł (24 000 zł), limit dla niej liczy się proporcjonalnie do etatu: łącznie dostanie 58 532 zł zamiast 74 200 zł. Limit godzin (2 etaty) go nie obejmuje: 247 godz. to mniej niż 335.</p>',
        hint: "najedź|kliknij|przesuń", foot: "Lekarze pod limitem · symulacja skutków ustawy · 13.12.2026"},
-  en: {kick: "Research report · version 2.4 · 13 December 2026", v1: "Version 1 of 12.12.2026 remains available in the repository (tag v1-2026-12-12); list of changes — section 09, version history — section 13.",
+  en: {kick: "Research report · version 2.5 · 13 December 2026", v1: "Version 1 of 12.12.2026 remains available in the repository (tag v1-2026-12-12); list of changes — section 09, version history — section 13.",
        abs: "Abstract", mat: "Materials", online: "Online article with interactive charts", dash: "Dashboard with 1,990 model runs (of 2,000 drawn)",
        code: "Model source code and results", data: "Dataset (ZIP, 26 MB)", toc: "Contents", shown: "Shown",
        calc: '<p>The calculator is interactive and works only online: <a href="https://artemzh.github.io/lekarze-pod-limitem/?lang=en#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. You can enter your own contracts and check whether the caps apply.</p><p><b>Example.</b> A physician has one civil-law contract with an NFZ facility for a full-time post (167 hours a month) at PLN 300 per hour, i.e. PLN 50,200. The cap of 8 minimum wages per full-time post is PLN 39,600 (about PLN 237 per hour), so for the same work they receive PLN 10,600 less (−21%). With a second contract for 80 hours at PLN 300 (PLN 24,000), its cap is pro rata to the post: in total they receive PLN 58,532 instead of PLN 74,200. The hours cap (2 full-time posts) does not apply: 247 hours is less than 335.</p>',
        hint: "hover|click|drag|move the", foot: "Caps on physicians' hours and pay in Poland · simulation · 13.12.2026"}
 }[LG];
+S.ed = ED; S.absHTML = abstract(LG);
+if (ED === "medrxiv") { if (LG !== "en") throw new Error("medRxiv edition is English only: add ?lang=en");
+  Object.assign(S, {kick: "Preprint · medRxiv edition · version 2.5 · 13 December 2026", foot: "Caps on physicians' hours and pay in Poland · simulation study · preprint, not peer-reviewed",
+    mx: {title: MEDRXIV.title, sub: MEDRXIV.sub, parts: MEDRXIV.parts, drop: MEDRXIV.drop, design: MEDRXIV.design, stress: MEDRXIV.stress(), odd: MEDRXIV.odd()}}); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const t = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(x => x.type === "page");
 const ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const pend = {};
@@ -42,18 +48,39 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
   const tp = document.createElement("div"); tp.className = "doc-title";
   const au = $("#about p");
   tp.innerHTML = '<div class="doc-kick">' + S.kick + '</div>'
-    + '<h1>' + $("h1", hero).textContent + '</h1><p class="doc-sub">' + $(".hero3__sub", hero).textContent + '</p>'
+    + '<h1>' + (S.mx ? S.mx.title : $("h1", hero).textContent) + '</h1><p class="doc-sub">' + (S.mx ? S.mx.sub : $(".hero3__sub", hero).textContent) + '</p>'
     + (au ? '<div class="doc-abs">' + au.outerHTML + '<p class="doc-meta">' + S.v1 + '</p></div>' : '')
-    + '<div class="doc-abs"><div class="doc-h">' + S.abs + '</div>' + lede.outerHTML + '</div>'
+    + '<div class="doc-abs"><div class="doc-h">' + S.abs + '</div>' + S.absHTML + '</div>'
     + '<div class="doc-meta">' + meta.textContent + '</div>'
     + '<div class="doc-links"><div class="doc-h">' + S.mat + '</div><ul>'
     + '<li>' + S.online + ': <a href="https://artemzh.github.io/lekarze-pod-limitem/">artemzh.github.io/lekarze-pod-limitem</a></li>'
     + '<li>' + S.dash + ': <a href="https://artemzh.github.io/lekarze-pod-limitem/dashboard.html">artemzh.github.io/lekarze-pod-limitem/dashboard.html</a></li>'
     + '<li>' + S.code + ': <a href="https://github.com/ArtemZh/lekarze-pod-limitem">github.com/ArtemZh/lekarze-pod-limitem</a></li>'
     + '<li>' + S.data + ': <a href="https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing">Google Drive, datasets.zip</a></li></ul></div>';
-  const toc = document.createElement("nav"); toc.className = "doc-toc";
-  toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + secs.map(s => { const h = $("h2", s); const n = $(".num", h)?.textContent || ""; return '<li><a href="#' + s.id + '"><span>' + n + '</span>' + h.textContent.replace(n, "") + '</a></li>'; }).join("") + '</ol>';
   const main = $("main") || document.body;
+  const item = s => { const h = $("h2", s); const n = $(".num", h)?.textContent || ""; return '<li><a href="#' + s.id + '"><span>' + n + '</span>' + h.textContent.replace(n, "") + '</a></li>'; };
+  const toc = document.createElement("nav"); toc.className = "doc-toc";
+  if (S.mx) {
+    // IMRaD: wrap the existing sections into parts; original numbers stay, so cross-references in the text still work
+    const anchor = secs[0]; const host = anchor.parentNode;
+    const gen = {design: S.mx.design, stress: S.mx.stress, odd: S.mx.odd};
+    let tocH = "";
+    S.mx.parts.forEach(([title, ids], pi) => {
+      const part = document.createElement("div"); part.className = "doc-part"; part.id = "part" + pi;
+      part.innerHTML = '<h2 class="doc-parth">' + title + '</h2>'; host.insertBefore(part, anchor);
+      let sub = "";
+      ids.forEach(id => {
+        if (id === "@method") { const m = document.getElementById("method"); const d = m && m.closest("details"); if (d) part.appendChild(d); return; }
+        if (id[0] === "@") { const g = document.createElement("div"); g.className = "ml-prose doc-gen"; g.innerHTML = gen[id.slice(1)]; part.appendChild(g); return; }
+        const s = document.getElementById(id); if (!s) return; part.appendChild(s); sub += item(s);
+      });
+      tocH += '<li class="doc-tocpart"><a href="#part' + pi + '">' + title + '</a></li>' + sub;
+    });
+    S.mx.drop.forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; });
+    toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + tocH + '</ol>';
+  } else {
+    toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + secs.map(item).join("") + '</ol>';
+  }
   main.prepend(toc); main.prepend(tp);
   const calc = $("#calc");
   if (calc) { const h = $("h2", calc); calc.innerHTML = (h ? h.outerHTML : "") + S.calc; }
@@ -69,7 +96,7 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
     e.innerHTML = e.innerHTML.split(/(?<=[.;])\\s+/).filter(x => !HR.test(x)).join(" ").replace(/;\\s*$/, "."); } });
   $$(".ml-scroll").forEach(e => e.style.overflow = "visible");
   document.body.classList.add("doc");
-  return {sections: secs.length, svgs: $$("svg").length};
+  return {sections: $$("section.sec").length, parts: $$(".doc-part").length, svgs: $$("svg").length};
 })()`);
 const css = fs.readFileSync(new URL("./pdf.css", import.meta.url), "utf8");
 await ev(`(() => { const s = document.createElement("style"); s.textContent = ${JSON.stringify(css)}; document.head.appendChild(s); })()`);

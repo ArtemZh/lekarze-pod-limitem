@@ -1,0 +1,15 @@
+{
+  "title": "Caps on physicians' working hours and pay in Poland: a calibrated synthetic-population simulation of the 2026 law (code and results)",
+  "upload_type": "software",
+  "description": "Microsimulation of Poland's 2026 law capping the working hours and pay of health professionals in NFZ-contracted facilities: synthetic population of 141,000 physicians, legal engine for the four caps, Monte Carlo with 1,990 runs (Latin hypercube over 31 parameters, three behavioural models). Reported following STRESS-ABS. Article: https://artemzh.github.io/lekarze-pod-limitem/",
+  "creators": [
+    {"name": "Zh., Artem", "affiliation": "Independent researcher"},
+    {"name": "Anton", "affiliation": "Independent researcher"}
+  ],
+  "license": "MIT",
+  "keywords": ["health workforce", "physician pay regulation", "working hours", "dual practice", "microsimulation", "Monte Carlo", "Poland"],
+  "language": "eng",
+  "related_identifiers": [
+    {"identifier": "https://artemzh.github.io/lekarze-pod-limitem/", "relation": "isSupplementTo", "resource_type": "publication-preprint"}
+  ]
+}
