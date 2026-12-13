@@ -7,7 +7,7 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
-Stan danych: 30.11–12.12.2026. **Wersja 2.7 z 13.12.2026, po recenzji.** Wersja 1 z 12.12.2026 jest zamrożona: tag [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12), wyniki w `results/v1/`.
+Stan danych: 30.11–12.12.2026. **Wersja 2.8 z 13.12.2026, po recenzji.** Wersja 1 z 12.12.2026 miała dwa błędy poprawione w wersji 2; zostaje w repozytorium: tag [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12), wyniki w `results/v1/`.
 
 Autorzy: Artem Zh. i Anton. Niezależne badanie, bez finansowania i bez konfliktu interesów. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
@@ -17,25 +17,24 @@ Języki stron: polski (domyślnie), ukraiński i angielski — przełącznik UK 
 
 Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycznych lekarzy; 0,5% wylosowanych przebiegów odrzucono, bo nie odtwarzały udziału umów powyżej 100 tys. zł z dokładnością ±10%):
 
-| Wskaźnik | Wersja 2 (13.12) | 5–95% | Wersja 1 (12.12) |
-|---|---|---|---|
-| Utrata godzin lekarzy w NFZ, 2028 | 3,6% | 2,1–6,9% | 5,1% |
-| …model A / B / C (osobno) | 3,2% / 3,4% / 4,5% | | — |
-| Lekarze objęci co najmniej jednym limitem | 36 tys. | 27–46 tys. | 34 tys. |
-| Utracone etaty, 2028 | 6,8 tys. | 4,0–12,8 tys. | 9,5 tys. |
-| Zmiana dochodu lekarzy z NFZ, rocznie | −7,7 mld zł | −11,7…−5,1 mld zł | −10,2 mld zł |
-| …w tym niższa stawka za tę samą pracę | −4,0 mld zł | −6,1…−2,7 mld zł | — |
-| Nowy dochód prywatny lekarzy (opłacony przez pacjentów) | 1,3 mld zł | 0,6–2,8 mld zł | 4,8 mld zł* |
-| Mediana straty objętego lekarza | 17% wynagrodzenia z NFZ | 12–31% | — |
-| Dłuższa kolejka do specjalisty do końca 2028 (górny szacunek) | 0,4 mies. | 0,2–0,8 mies. | 0,6 mies. |
-| Dodatkowe opóźnienie diagnostyki raka | 0,3 tyg. | 0,05–0,8 tyg. | 0,6 tyg. |
-| Dodatkowe zgony na nowotwory, roczna kohorta | hipoteza, bez jednej liczby | kilkanaście – ok. 250 | ok. 180 |
-| Nowe pieniądze w sektorze prywatnym, 2028 | 2,3 mld zł | 1,1–5,2 mld zł | 3,3 mld zł |
-| Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł | +45 mln zł |
+| Wskaźnik | Mediana | 5–95% |
+|---|---|---|
+| Utrata godzin lekarzy w NFZ, 2028 | 3,6% | 2,1–6,9% |
+| …model A / B / C (osobno) | 3,2% / 3,4% / 4,5% | |
+| Lekarze objęci co najmniej jednym limitem | 36 tys. | 27–46 tys. |
+| Utracone etaty, 2028 | 6,8 tys. | 4,0–12,8 tys. |
+| Zmiana dochodu lekarzy z NFZ, rocznie | −7,7 mld zł | −11,7…−5,1 mld zł |
+| …w tym niższa stawka za tę samą pracę | −4,0 mld zł | −6,1…−2,7 mld zł |
+| Nowy dochód prywatny lekarzy (opłacony przez pacjentów) | 1,3 mld zł | 0,6–2,8 mld zł |
+| Mediana straty objętego lekarza | 17% wynagrodzenia z NFZ | 12–31% |
+| Dłuższa kolejka do specjalisty do końca 2028 (górny szacunek) | 0,4 mies. | 0,2–0,8 mies. |
+| Dodatkowe opóźnienie diagnostyki raka | 0,3 tyg. | 0,05–0,8 tyg. |
+| Dodatkowe zgony na nowotwory, roczna kohorta | hipoteza, bez jednej liczby | kilkanaście – ok. 250 |
+| Nowe pieniądze w sektorze prywatnym, 2028 | 2,3 mld zł | 1,1–5,2 mld zł |
+| Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł |
 
-\* W wersji 1 była to wartość godzin, które lekarze chcieliby sprzedać, a nie to, co zapłacą pacjenci.
 
-**Wersje i tagi.** Każda opublikowana wersja ma własny numer i tag: `v1-2026-12-12` (prognoza zamrożona), [`v2.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.0) (pierwsza runda recenzji), [`v2.1`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.1) (druga: rozkład spadku, NFZ, DiLO od ~0), [`v2.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.2) (trzecia: źródła DiLO, 26,8 mld zł jako refundacja, 1990 z 2000 przebiegów), [`v2.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.3) (czwarta: numeracja wersji, dashboard 1990 przebiegów w PDF, rozporządzenie AOS cytowane jako t.j. Dz.U. 2016 poz. 357 ze zm.), [`v2.4`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.4) (przygotowanie preprintu: oświadczenia o komisji etycznej i dostępności danych, PDF po angielsku `exports/caps-physicians-poland-en.pdf`), [`v2.5`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.5) (piąta: abstrakt strukturalny w PDF, korekta wersji angielskiej i nowy tytuł EN, licencja, wydanie IMRaD dla medRxiv z listą STRESS-ABS i podsumowaniem ODD `exports/caps-physicians-poland-medrxiv.pdf`), [`v2.6`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.6) (szósta: objaśnienie etykiet, statyczne podpisy w PDF, numeracja rycin, tabel i odwołań [n], cel badania i schemat modelu w wydaniu medRxiv, wyniki z Metod przeniesione do Results, `requirements.txt`), [`v2.7`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.7) (redakcja językowa PL, EN i UK skillem Humanizer, bez zmian treści i liczb). Liczby modelu w 2.1–2.7 są te same.
+**Wersje i tagi.** Każda opublikowana wersja ma własny numer i tag: `v1-2026-12-12` (prognoza zamrożona), [`v2.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.0) (pierwsza runda recenzji), [`v2.1`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.1) (druga: rozkład spadku, NFZ, DiLO od ~0), [`v2.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.2) (trzecia: źródła DiLO, 26,8 mld zł jako refundacja, 1990 z 2000 przebiegów), [`v2.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.3) (czwarta: numeracja wersji, dashboard 1990 przebiegów w PDF, rozporządzenie AOS cytowane jako t.j. Dz.U. 2016 poz. 357 ze zm.), [`v2.4`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.4) (przygotowanie preprintu: oświadczenia o komisji etycznej i dostępności danych, PDF po angielsku `exports/caps-physicians-poland-en.pdf`), [`v2.5`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.5) (piąta: abstrakt strukturalny w PDF, korekta wersji angielskiej i nowy tytuł EN, licencja, wydanie IMRaD dla medRxiv z listą STRESS-ABS i podsumowaniem ODD `exports/caps-physicians-poland-medrxiv.pdf`), [`v2.6`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.6) (szósta: objaśnienie etykiet, statyczne podpisy w PDF, numeracja rycin, tabel i odwołań [n], cel badania i schemat modelu w wydaniu medRxiv, wyniki z Metod przeniesione do Results, `requirements.txt`), [`v2.7`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.7) (redakcja językowa PL, EN i UK skillem Humanizer, bez zmian treści i liczb), [`v2.8`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.8) (tabela prognozy tylko z poprawionym modelem; wersja 1 zostaje pod tagiem). Liczby modelu w 2.1–2.8 są te same.
 
 **Licencja.** Kod: MIT (`LICENSE`). Tekst, wykresy i dane pochodne: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); pliki źródłowe na pierwotnych warunkach.
 
