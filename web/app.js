@@ -7,7 +7,7 @@ const M = D.mc, S = M.summary, nf = new Intl.NumberFormat(LOC);
 if (D.specNames) M.spec.forEach(s => { s.name = D.specNames[s.name] || s.name; });
 const fmt = v => nf.format(Math.round(v));
 const k = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString(LOC,{maximumFractionDigits: Math.abs(v)>=10000?0:1}) + tr(" тис.", "k", " tys.") : fmt(v);
-const UF = {h: v => fmt(v) + tr(" год", " h", " godz."), zl: v => fmt(v) + " " + tr("зл","zł","zł"), pct: v => pct(v), n: v => k(v), mln: v => fmt(v) + tr(" млн зл", "m zł", " mln zł"), mo: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" міс.", " months", " mies."), wk: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" тиж.", " weeks", " tyg.")};
+const UF = {int: v => nf.format(v), h: v => fmt(v) + tr(" год", " h", " godz."), zl: v => fmt(v) + " " + tr("зл","zł","zł"), pct: v => pct(v), n: v => k(v), mln: v => fmt(v) + tr(" млн зл", "m zł", " mln zł"), mo: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" міс.", " months", " mies."), wk: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" тиж.", " weeks", " tyg.")};
 const pct = (v, d=1) => (v*100).toLocaleString(LOC,{maximumFractionDigits:d, minimumFractionDigits:d}) + tr(" %", "%", "%");
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const tip = document.getElementById("mlTip");

@@ -1,4 +1,4 @@
-/* Lekarze pod limitem: dashboard with a cross-filter over the 2000 model runs (UK / EN / PL). Data: window.DD (build_dash.py). */
+/* Lekarze pod limitem: dashboard with a cross-filter over the model runs kept after calibration (UK / EN / PL). Data: window.DD (build_dash.py). */
 (function(){
 "use strict";
 const LANG = window.PMP_LANG || "pl";

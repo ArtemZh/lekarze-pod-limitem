@@ -3,7 +3,7 @@
 Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrodzenia lekarzy w placówkach z umową z NFZ (2 etaty / 320 godz. miesięcznie, 1/20 płacy minimalnej za godzinę, 16 płac minimalnych miesięcznie, zasada ¼ etatu, wyłączenia, kontrola NFZ).
 
 - **Artykuł:** https://artemzh.github.io/lekarze-pod-limitem/
-- **Interaktywny dashboard (2000 przebiegów modelu, filtry, jeden ekran):** https://artemzh.github.io/lekarze-pod-limitem/dashboard.html — klik w specjalność oznaczoną ◧ przemalowuje mapę danymi MZ (lekarze na 100 tys. mieszkańców lub pacjenci NFZ na lekarza); klik w województwo przypina kartę.
+- **Interaktywny dashboard (1990 przebiegów modelu z 2000 wylosowanych, filtry, jeden ekran):** https://artemzh.github.io/lekarze-pod-limitem/dashboard.html — klik w specjalność oznaczoną ◧ przemalowuje mapę danymi MZ (lekarze na 100 tys. mieszkańców lub pacjenci NFZ na lekarza); klik w województwo przypina kartę.
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
@@ -34,6 +34,8 @@ Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycz
 | Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł | +45 mln zł |
 
 \* W wersji 1 była to wartość godzin, które lekarze chcieliby sprzedać, a nie to, co zapłacą pacjenci.
+
+**Wersja 2.1 (13.12.2026, druga runda recenzji):** źródła terminów DiLO (pacjent.gov.pl, rozporządzenie MZ § 6a, NFZ 22.04.2026), 26,8 mld zł opisane jako refundacja leczenia onkologicznego, liczba przebiegów 1990 z 2000.
 
 **Skąd spadek z 5,1% do 3,6%:** prawie w całości z nowego założenia „zamiar → działanie” (bez niego 5,0%); rozkład w `results/decompose.json` i w rozdziale 09.
 

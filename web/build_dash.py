@@ -1,4 +1,4 @@
-"""Interactive dashboard: cross-filter over the 2000 Monte Carlo runs.
+"""Interactive dashboard: cross-filter over the Monte Carlo runs kept after calibration (1990 of 2000).
 Writes docs/dashboard.html (one self-contained file).
 Run: .venv/bin/python web/build_dash.py   (needs results/runs.csv, runs_breakdown.json, mc.json)"""
 import ast, json, sys
@@ -101,8 +101,8 @@ DD["pm"] = [dict(id=pl["id"], name=pl["name"]) for pl in pmk["players"] if pl.ge
 # sanity: breakdown rows follow runs.csv rows (same seed order) — national loss ≈ weighted specialty loss
 assert len(DD["bd"]["spec"]) == len(runs)
 
-data_js = "/* Limity dla medyków, dashboard data: 2000 model runs, frozen %s */\nwindow.DD = %s;\n" % (
-    mc["meta"]["date"], json.dumps(DD, ensure_ascii=False, separators=(",", ":")))
+data_js = "/* Limity dla medyków, dashboard data: %d model runs, frozen %s */\nwindow.DD = %s;\n" % (
+    len(runs), mc["meta"]["date"], json.dumps(DD, ensure_ascii=False, separators=(",", ":")))
 app = (ROOT / "web/dash-app.js").read_text()
 css = (ROOT / "web/dash.css").read_text()
 mlcss = (ROOT / "web/ml.css").read_text()
