@@ -70,8 +70,9 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
       part.innerHTML = '<h2 class="doc-parth">' + title + '</h2>'; host.insertBefore(part, anchor);
       let sub = "";
       ids.forEach(id => {
-        if (id === "@method") { const m = document.getElementById("method"); const d = m && m.closest("details"); if (d) part.appendChild(d); return; }
-        if (id[0] === "@") { const g = document.createElement("div"); g.className = "ml-prose doc-gen"; g.innerHTML = gen[id.slice(1)]; part.appendChild(g); return; }
+        const lab = {design: "Study design and reporting", method: "Method in detail", stress: "S1 STRESS-ABS checklist", odd: "S2 ODD summary"}[id.slice(1)];
+        if (id === "@method") { const m = document.getElementById("method"); const d = m && m.closest("details"); if (d) { d.id = "gen-method"; part.appendChild(d); sub += '<li><a href="#gen-method"><span></span>' + lab + '</a></li>'; } return; }
+        if (id[0] === "@") { const g = document.createElement("div"); g.className = "ml-prose doc-gen"; g.id = "gen-" + id.slice(1); g.innerHTML = (id === "@design" ? "<h3>" + lab + "</h3>" : "") + gen[id.slice(1)]; part.appendChild(g); sub += '<li><a href="#gen-' + id.slice(1) + '"><span></span>' + lab + '</a></li>'; return; }
         const s = document.getElementById(id); if (!s) return; part.appendChild(s); sub += item(s);
       });
       tocH += '<li class="doc-tocpart"><a href="#part' + pi + '">' + title + '</a></li>' + sub;

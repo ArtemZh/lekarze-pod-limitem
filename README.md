@@ -35,7 +35,7 @@ Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycz
 
 \* W wersji 1 była to wartość godzin, które lekarze chcieliby sprzedać, a nie to, co zapłacą pacjenci.
 
-**Wersje i tagi.** Każda opublikowana wersja ma własny numer i tag: `v1-2026-12-12` (prognoza zamrożona), [`v2.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.0) (pierwsza runda recenzji), [`v2.1`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.1) (druga: rozkład spadku, NFZ, DiLO od ~0), [`v2.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.2) (trzecia: źródła DiLO, 26,8 mld zł jako refundacja, 1990 z 2000 przebiegów), [`v2.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.3) (czwarta: numeracja wersji, dashboard 1990 przebiegów w PDF, rozporządzenie AOS cytowane jako t.j. Dz.U. 2016 poz. 357 ze zm.), [`v2.4`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.4) (przygotowanie preprintu: oświadczenia o komisji etycznej i dostępności danych, PDF po angielsku `exports/limits-for-medics-en.pdf`), [`v2.5`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.5) (piąta: abstrakt strukturalny w PDF, korekta wersji angielskiej i nowy tytuł EN, licencja, wydanie IMRaD dla medRxiv z listą STRESS-ABS i podsumowaniem ODD `exports/caps-physicians-poland-medrxiv.pdf`). Liczby modelu w 2.1–2.5 są te same.
+**Wersje i tagi.** Każda opublikowana wersja ma własny numer i tag: `v1-2026-12-12` (prognoza zamrożona), [`v2.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.0) (pierwsza runda recenzji), [`v2.1`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.1) (druga: rozkład spadku, NFZ, DiLO od ~0), [`v2.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.2) (trzecia: źródła DiLO, 26,8 mld zł jako refundacja, 1990 z 2000 przebiegów), [`v2.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.3) (czwarta: numeracja wersji, dashboard 1990 przebiegów w PDF, rozporządzenie AOS cytowane jako t.j. Dz.U. 2016 poz. 357 ze zm.), [`v2.4`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.4) (przygotowanie preprintu: oświadczenia o komisji etycznej i dostępności danych, PDF po angielsku `exports/caps-physicians-poland-en.pdf`), [`v2.5`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.5) (piąta: abstrakt strukturalny w PDF, korekta wersji angielskiej i nowy tytuł EN, licencja, wydanie IMRaD dla medRxiv z listą STRESS-ABS i podsumowaniem ODD `exports/caps-physicians-poland-medrxiv.pdf`). Liczby modelu w 2.1–2.5 są te same.
 
 **Licencja.** Kod: MIT (`LICENSE`). Tekst, wykresy i dane: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); dane źródłowe zachowują licencje swoich wydawców.
 
@@ -80,7 +80,7 @@ PDF (dokument A4 ze stroną tytułową, spisem treści i numeracją stron) powst
 ```bash
 "Google Chrome" --headless=new --remote-debugging-port=9333 --user-data-dir=/tmp/chr &
 node web/make_pdf.mjs https://artemzh.github.io/lekarze-pod-limitem/ exports/limity-dla-medykow-pl.pdf
-node web/make_pdf.mjs "https://artemzh.github.io/lekarze-pod-limitem/?lang=en" exports/limits-for-medics-en.pdf   # wersja angielska
+node web/make_pdf.mjs "https://artemzh.github.io/lekarze-pod-limitem/?lang=en" exports/caps-physicians-poland-en.pdf   # wersja angielska
 node web/make_pdf.mjs "https://artemzh.github.io/lekarze-pod-limitem/?lang=en" exports/caps-physicians-poland-medrxiv.pdf 9333 medrxiv   # wydanie IMRaD dla medRxiv
 ```
 
