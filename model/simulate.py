@@ -116,18 +116,29 @@ def build(theta, pop_key, rng, n=P.DOCTORS_WORKING):
     kappa = float(np.exp(theta.get("log_contract_kappa", np.log(1.25))))
     hjk = split(kappa)
 
-    def fit(x):
-        sg = abs(x[0])
+    def fit_m(sg):
         pay_sel = lambda m: contract_pay_h(m, sg, hjk)[sel]
         m = optimize.brentq(lambda m: np.log(np.median(pay_sel(m)) / tgt_med), 2.0, 9.0)
-        pay = pay_sel(m)
-        return (((pay > 100_000).mean() - tgt_tail) / tgt_tail) ** 2, m
-    x0 = [min((0.05, 0.2, 0.35, 0.5, 0.7), key=lambda v: fit([v])[0])]
-    res = optimize.minimize(lambda x: fit(x)[0], x0, method="Nelder-Mead",
-                            options=dict(xatol=1e-3, fatol=1e-6, maxiter=60))
+        return m, (pay_sel(m) > 100_000).mean() - tgt_tail
+
+    # rate spread: root of (share of contracts > 100k − AOTMiT 1.2 %); if no root in a wide bracket the draw
+    # cannot reproduce the data and is flagged infeasible (rejected in run_mc, history matching)
+    lo_s, hi_s = 0.01, 1.6
+    g_lo, g_hi = fit_m(lo_s)[1], fit_m(hi_s)[1]
+    if g_lo < 0 < g_hi:
+        sg_fit = optimize.brentq(lambda v: fit_m(v)[1], lo_s, hi_s, xtol=1e-4)
+        infeasible = 0.0
+    else:
+        grid_s = np.linspace(lo_s, hi_s, 25)
+        sg_fit = float(grid_s[np.argmin([abs(fit_m(v)[1]) for v in grid_s])])
+        infeasible = 1.0
+    m_fit, gap = fit_m(sg_fit)
+
+    class res:  # keep the old interface
+        x = [sg_fit]; fun = (gap / tgt_tail) ** 2
     boost, sg_r = kappa, abs(res.x[0])
     hj = split(boost)
-    sr = (fit(res.x)[1], sg_r)
+    sr = (m_fit, sg_r)
     contract_pay = lambda m, s: contract_pay_h(m, s, hj)
     rate = np.exp(sr[0] + rate_base + abs(sr[1]) * z_r)
     pay_b2b = contract_pay(sr[0], abs(sr[1]))
@@ -142,7 +153,8 @@ def build(theta, pop_key, rng, n=P.DOCTORS_WORKING):
     return dict(n=n, spec=spec, voiv=voiv, age=age, J=J, H=H, hj=hj, mask=mask, nfz=nfz, hospital=hospital,
                 b2b=b2b, pay=pay * mask, rate=rate, allowance=allowance, priv=priv, exempt=exempt,
                 billing=billing, is_spec=is_spec, calib=dict(hours_mu=sol[0], hours_sigma=abs(sol[1]),
-                rate_mu=sr[0], rate_sigma=abs(sr[1]), main_boost=boost, calib_loss=res.fun,
+                rate_mu=sr[0], rate_sigma=abs(sr[1]), main_boost=boost, calib_loss=res.fun, infeasible=infeasible,
+                tail_share=float((pay_b2b[sel] > 1e5).mean()),
                 contract_hours_med=float(np.median(hj[sel])), rate_med=float(np.median(rate[is_spec & b2b[:, 0]])),
                 p_10_15k=float(((pay_b2b[sel] > 1e4) & (pay_b2b[sel] <= 1.5e4)).mean())))
 
@@ -154,15 +166,27 @@ def evaluate_law(pop, law: Law, rng, theta):
     H_nfz = (hj * nfz).sum(1)
     counted, ex_h = hours_check(law, H, H_nfz)
     # contracts → flat arrays (NFZ only); FTE fraction: B2B = hours / FT, employment = 1.0 (ASS-LAW-02)
-    idx = np.nonzero(nfz)
-    ch = np.where(pop["b2b"][idx], hj[idx], law.ft_hours * 1.0)
-    allowed, ex_pay, nfz_pay = pay_check(law, ch, pop["pay"][idx], pop["allowance"][idx[0]], idx[0], n)
     pct = (pop["billing"] == 1) & pop["b2b"] & nfz & (rng.random(hj.shape) < theta["pct_of_procedure_is_percent"])
     pct_any = pct.any(1)
+    # PRI-01: for contracts paid per procedure the hours behind the amount are not observed; pct_rate_ratio > 1
+    # means fewer real hours for the same pay, so the per-FTE cap (hours × 8 MW / FT) binds harder
+    hj_cap = np.where(pct, hj / theta.get("pct_rate_ratio", 1.0), hj)
+    # subcontracting (art. 26 ust. 1a): imaging / pathology done in the subcontractor's own facility; the caps
+    # bind persons employed by a provider with an NFZ contract, so these contracts are treated as outside
+    sub_spec = np.isin(pop["spec"], [SPEC_NAMES.index(x) for x in P.SUBCONTRACT_SPECS])
+    sub = sub_spec[:, None] & nfz & (rng.random(hj.shape) < theta.get("subcontract_outside", 0.0))
+    capped = nfz & ~sub
+    idx = np.nonzero(capped)
+    ch = np.where(pop["b2b"][idx], hj_cap[idx], law.ft_hours * 1.0)
+    allowed, ex_pay, capped_pay, allowed_pre = pay_check(law, ch, pop["pay"][idx], pop["allowance"][idx[0]], idx[0], n)
+    sub_pay = (pop["pay"] * sub).sum(1)
+    nfz_pay = capped_pay + sub_pay
+    allowed = allowed + sub_pay; allowed_pre = allowed_pre + sub_pay
     small = np.zeros_like(nfz)
     small[:, 1:] = quarter_fte_check(law, hj[:, 1:], pop["hospital"][:, 1:] & nfz[:, 1:],
                                      pop["exempt"][:, None] | (rng.random((n, 4)) < theta["small_contract_is_duty"]))
-    return dict(H_nfz=H_nfz, ex_h=ex_h, allowed=allowed, ex_pay=ex_pay, nfz_pay=nfz_pay, pct_any=pct_any, small=small)
+    return dict(H_nfz=H_nfz, ex_h=ex_h, allowed=allowed, allowed_pre=allowed_pre, ex_pay=ex_pay, nfz_pay=nfz_pay,
+                pct_any=pct_any, small=small, sub_any=sub.any(1))
 
 
 def respond(pop, ev, theta, model_key, rng):
@@ -182,6 +206,10 @@ def respond(pop, ev, theta, model_key, rng):
     # a small cut (1-2 % of pay) is mostly absorbed. P(consider) = 1 - exp(-sev / s_half)
     consider = rng.random(len(H)) < 1 - np.exp(-sev / theta.get("react_sev_half", 1e-9))
     choice = np.where(exposed & ~consider, 0, choice)
+    # intention → action gap (Hungary 2021: far fewer acted than said they would): part of those who chose
+    # to move hours or leave do not follow through and absorb the change instead
+    act = rng.random(len(H)) < theta.get("intent_to_action", 1.0)
+    choice = np.where((choice >= 1) & ~act, 0, choice)
     choice = np.where(exposed, choice, -1)
 
     cut_h = np.minimum(ev["ex_h"], H_nfz)                       # comply: NFZ hours above the cap go first
@@ -202,13 +230,48 @@ def respond(pop, ev, theta, model_key, rng):
     q_h = (pop["hj"] * ev["small"]).sum(1)
     q_lost = np.where(~exposed, q_h * theta["quarter_drop"], 0.0)
 
-    rate_cap = 8 * 4950 / (2008 / 12)
-    new_pay = np.where(exposed, ev["allowed"], ev["nfz_pay"]) - (lost_cap + lost_other + q_lost) * np.minimum(pop["rate"], rate_cap)
-    new_pay = np.maximum(new_pay, 0)
-    priv_income = to_private * pop["rate"] * theta["private_rate_premium"]
     return dict(choice=choice, exposed=exposed, exposed_h=exposed_h, exposed_p=exposed_p,
-                lost_cap=lost_cap, lost_other=lost_other, q_lost=q_lost, to_private=to_private,
-                d_nfz_income=new_pay - ev["nfz_pay"], priv_income=priv_income)
+                lost_cap=lost_cap, lost_other=lost_other, q_lost=q_lost, to_private=to_private)
+
+
+def private_balance(pop, ev, rs, theta):
+    """Doctors can only earn in private what patients buy. Demand = patients who leave the longer NFZ queue
+    (private_switch of the NFZ services that disappear, at the NFZ hourly value); supply = hours doctors want
+    to move × their private rate. Hours without a buyer: unsold_return of them go back to NFZ, the rest are idle.
+    One fixed-point step (the returned hours shorten the queue a little; not iterated further)."""
+    R28 = theta["replacement_2028"]
+    gross = rs["lost_cap"] * theta["marginal_productivity"] + rs["lost_other"] + rs["q_lost"]
+    demand = (gross * (1 - R28) * pop["rate"]).sum() * theta.get("private_switch", 0.35)
+    desired = rs["to_private"] * pop["rate"] * theta["private_rate_premium"]
+    sold = float(min(1.0, demand / max(desired.sum(), 1e-9)))
+    back = rs["to_private"] * (1 - sold) * theta.get("unsold_return", 0.0)
+    rs = dict(rs, lost_other=rs["lost_other"] - back, to_private_desired=rs["to_private"],
+              to_private=rs["to_private"] - back, sold_share=sold, returned_h=back,
+              priv_desired=desired)
+    rs["priv_income"] = desired * sold                     # what doctors actually earn in private
+    return rs
+
+
+def pay_after(pop, ev, rs):
+    H, H_nfz = pop["H"], ev["H_nfz"]
+    exposed, lost_cap, lost_other, q_lost, to_private = rs["exposed"], rs["lost_cap"], rs["lost_other"], rs["q_lost"], rs["to_private"]
+    # pay after the law: the per-contract caps cut the rate for the same hours (allowed_pre), lost hours take their
+    # share of that pay, and the 16-MW total cap is applied last, once (v1 subtracted the cut hours after the total
+    # cap had already been applied, which counted the cut twice for doctors at the 16-MW ceiling)
+    tot_cap = 16 * 4950
+    H_safe = np.maximum(H_nfz, 1e-9)
+    base_pay = np.where(exposed, ev["allowed_pre"], ev["nfz_pay"])
+    lost_all = lost_cap + lost_other + q_lost
+    keep = np.clip(1 - lost_all / H_safe, 0, 1.5)
+    new_pay = np.minimum(base_pay * keep, tot_cap)
+    pay_rate_only = np.minimum(base_pay, tot_cap)          # same hours, new rates and total cap
+    d_rate = pay_rate_only - ev["nfz_pay"]                  # ≤ 0: pay cut for the same work
+    d_hours = new_pay - pay_rate_only                       # ≤ 0: hours that left NFZ
+    w = np.divide(1.0, lost_all, out=np.zeros_like(H), where=lost_all > 0)
+    vanished = np.maximum(lost_other - to_private, 0)
+    comp = dict(rate=d_rate, cap=d_hours * lost_cap * w, private=d_hours * to_private * w,
+                vanished=d_hours * vanished * w, quarter=d_hours * q_lost * w)
+    return dict(rs, d_nfz_income=new_pay - ev["nfz_pay"], comp=comp, keep=keep)
 
 
 def aggregate(pop, ev, rs, theta, scale=1.0):
@@ -252,7 +315,23 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     out["share_over_336h"] = float((pop["H"] > 2 * 2008 / 12).mean())
     # money, per year, mln zł (steady state, before replacement)
     out["doctor_nfz_income_mln"] = float(rs["d_nfz_income"].sum() * scale * 12 / 1e6)
-    out["doctor_private_income_mln"] = float(rs["priv_income"].sum() * scale * 12 / 1e6)
+    out["doctor_private_income_mln"] = float(rs["priv_income"].sum() * scale * 12 / 1e6)          # sold (patients pay)
+    out["doctor_private_desired_mln"] = float(rs["priv_desired"].sum() * scale * 12 / 1e6)        # what doctors would like to sell
+    out["private_sold_share"] = float(rs["sold_share"])
+    out["returned_fte"] = float(rs["returned_h"].sum() * scale / (2008 / 12))
+    for k, v in rs["comp"].items():
+        out[f"loss_{k}_mln"] = float(v.sum() * scale * 12 / 1e6)
+    out["nfz_pay_total_mln"] = float(ev["nfz_pay"].sum() * scale * 12 / 1e6)
+    lossm = -rs["d_nfz_income"][ex]
+    sharem = lossm / np.maximum(ev["nfz_pay"][ex], 1)
+    out["loss_per_exposed_month_p50"] = float(np.median(lossm)) if ex.any() else 0.0
+    out["loss_per_exposed_month_mean"] = float(lossm.mean()) if ex.any() else 0.0
+    for qq in (25, 50, 75):
+        out[f"loss_share_exposed_p{qq}"] = float(np.percentile(sharem, qq)) if ex.any() else 0.0
+    ab = ex & (rs["choice"] == 0)
+    out["loss_share_absorb_p50"] = float(np.median(-rs["d_nfz_income"][ab] / np.maximum(ev["nfz_pay"][ab], 1))) if ab.any() else 0.0
+    out["share_exposed_loss_lt5"] = float((sharem < 0.05).mean()) if ex.any() else 0.0
+    out["share_exposed_loss_gt30"] = float((sharem > 0.30).mean()) if ex.any() else 0.0
     # value of NFZ services that disappear (lost hours after providers' replacement, valued at the doctor's NFZ hourly
     # rate; steady state, before non-compliance); the pay cut for the same work is not a lost service
     out["lost_services_value_mln"] = float((gross * (1 - R[2028]) * pop["rate"]).sum() * scale * 12 / 1e6)
@@ -266,6 +345,7 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     out["spec_pay_share"] = (np.bincount(spec, rs["exposed_p"], S) / np.maximum(np.bincount(spec, minlength=S), 1)).tolist()
     out["spec_pct_share"] = (np.bincount(spec, ev["pct_any"], S) / np.maximum(np.bincount(spec, minlength=S), 1)).tolist()
     out["spec_n"] = (np.bincount(spec, minlength=S) * scale).tolist()
+    out["spec_agents"] = np.bincount(spec, minlength=S).tolist()
     # NFZ hours per doctor per year by specialty, before the law (dashboard 06·2)
     out["spec_nfz_hours_year"] = (12 * np.bincount(spec, base, S) / np.maximum(np.bincount(spec, minlength=S), 1)).tolist()
     out["voiv_loss_share"] = (np.bincount(voiv, loss28, V) / np.maximum(np.bincount(voiv, base, V), 1)).tolist()
@@ -279,16 +359,24 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     out["wait_added_share"] = float(wm / P.BASE_WAIT_MONTHS)
     vs = np.array(out["voiv_loss_share"])
     out["voiv_wait_added"] = [float(wait_add(s27 * v / max(s28, 1e-9), v)) for v in vs]
-    dw = wm * 52 / 12 * theta.get("onco_transmit", 0.25)
+    # oncology. Main path (v2): the delay comes from diagnostics (DiLO: imaging + histopathology). The bottleneck
+    # is the larger 2028 loss of radiology or pathology hours; the statutory 7-week diagnostic path stretches as
+    # 1 / (1 − loss). Structural alternative (v1): a share of the general specialist queue reaches cancer patients.
+    sl = np.array(out["spec_loss_share"])
+    s_b = float(max(sl[SPEC_NAMES.index(x)] for x in P.SUBCONTRACT_SPECS))
+    out["diag_bottleneck_loss"] = s_b
+    dw = P.DILO_DIAG_WEEKS * s_b / (1 - s_b) * theta.get("dilo_transmit", 0.75)
+    dw_alt = wm * 52 / 12 * theta.get("onco_transmit", 0.25)
+    s0 = theta.get("onco_curative_surv", 0.70)
+    cs = theta.get("onco_curative_share", 0.55)
+    def deaths(d):  # proportional hazards, only patients on curative/adjuvant treatment (BMJ scope)
+        hr = theta.get("onco_hr4", 1.05) ** (d / 4)
+        return float(P.CANCER_CASES * cs * (s0 - s0 ** hr))
     risk = theta.get("onco_hr4", 1.05) ** (dw / 4) - 1
     out["onco_delay_weeks"] = float(dw)
-    # proportional hazards: survival S0 -> S0**HR; only patients on curative/adjuvant treatment (BMJ scope)
-    # survival of patients on curative/adjuvant treatment (not of all cases): prior onco_curative_surv
-    s0 = theta.get("onco_curative_surv", 0.70)
-    hr = theta.get("onco_hr4", 1.05) ** (dw / 4)
-    cs = theta.get("onco_curative_share", 0.55)
-    out["onco_excess_deaths"] = float(P.CANCER_CASES * cs * (s0 - s0 ** hr))
-    # the same curative share applies to spending: only their treatment is assumed to get dearer
+    out["onco_delay_weeks_alt"] = float(dw_alt)
+    out["onco_excess_deaths"] = deaths(dw)
+    out["onco_excess_deaths_alt"] = deaths(dw_alt)
     out["onco_extra_cost_mln"] = float(P.ONCO_SPEND * cs * risk * theta.get("cost_risk_elasticity", 1.0) / 1e6)
     sv = spec * V + voiv
     out["sv_loss_share"] = (np.bincount(sv, loss28, S * V) / np.maximum(np.bincount(sv, base, S * V), 1)).tolist()
@@ -308,6 +396,8 @@ def run(theta, seed, n=None):
     pop = dict(pop, allowance=pop["allowance"] | extra)
     ev = evaluate_law(pop, law, np.random.default_rng(ev_seed), theta)
     rs = respond(pop, ev, theta, theta["behaviour_model"], rng)
+    rs = private_balance(pop, ev, rs, theta)
+    rs = pay_after(pop, ev, rs)
     out = aggregate(pop, ev, rs, theta, scale=P.DOCTORS_WORKING / n)
     sc = P.DOCTORS_WORKING / n
     out["n_exposed_nominal"] = float(exp0.sum() * sc)

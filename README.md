@@ -7,25 +7,37 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
-Stan danych: 30.11–12.12.2026. Wersja robocza.
+Stan danych: 30.11–12.12.2026. **Wersja 2 z 13.12.2026, po recenzji.** Wersja 1 z 12.12.2026 jest zamrożona: tag [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12), wyniki w `results/v1/`.
+
+Autorzy: Artem Zh. i Anton. Niezależne badanie, bez finansowania i bez konfliktu interesów. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
 Języki stron: polski (domyślnie), ukraiński i angielski — przełącznik UK / EN / PL w nagłówku albo `?lang=uk|en|pl` w adresie. PDF jest po polsku.
 
 ## Wyniki w skrócie
 
-Mediana i przedział 5–95% z 2000 przebiegów Monte Carlo (po 15 000 syntetycznych lekarzy):
+Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycznych lekarzy; 0,5% wylosowanych przebiegów odrzucono, bo nie odtwarzały udziału umów powyżej 100 tys. zł z dokładnością ±10%):
 
-| Wskaźnik | Mediana | 5–95% |
-|---|---|---|
-| Utrata godzin lekarzy w NFZ, 2028 | 5,1% | 2,9–8,9% |
-| Lekarze objęci co najmniej jednym limitem | 34 tys. | 25–41 tys. |
-| Utracone etaty, 2028 | 9,5 tys. | 5,5–16,5 tys. |
-| Dłuższa kolejka do specjalisty do końca 2028 | 0,6 mies. | 0,3–1,1 mies. |
-| Dodatkowe zgony na nowotwory (5 lat) | ok. 180 | 55–520 |
-| Nowe pieniądze w sektorze prywatnym, 2028 | 3,3 mld zł | 1,5–6,8 mld zł |
-| Zmiana zysku operacyjnego LUX MED, 2028 | +45 mln zł | +17–108 mln zł |
+| Wskaźnik | Wersja 2 (13.12) | 5–95% | Wersja 1 (12.12) |
+|---|---|---|---|
+| Utrata godzin lekarzy w NFZ, 2028 | 3,6% | 2,1–6,9% | 5,1% |
+| …model A / B / C (osobno) | 3,2% / 3,4% / 4,5% | | — |
+| Lekarze objęci co najmniej jednym limitem | 36 tys. | 27–46 tys. | 34 tys. |
+| Utracone etaty, 2028 | 6,8 tys. | 4,0–12,8 tys. | 9,5 tys. |
+| Zmiana dochodu lekarzy z NFZ, rocznie | −7,7 mld zł | −11,7…−5,1 mld zł | −10,2 mld zł |
+| …w tym niższa stawka za tę samą pracę | −4,0 mld zł | −6,1…−2,7 mld zł | — |
+| Nowy dochód prywatny lekarzy (opłacony przez pacjentów) | 1,3 mld zł | 0,6–2,8 mld zł | 4,8 mld zł* |
+| Mediana straty objętego lekarza | 17% wynagrodzenia z NFZ | 12–31% | — |
+| Dłuższa kolejka do specjalisty do końca 2028 (górny szacunek) | 0,4 mies. | 0,2–0,8 mies. | 0,6 mies. |
+| Dodatkowe opóźnienie diagnostyki raka | 0,4 tyg. | 0,2–1,0 tyg. | 0,6 tyg. |
+| Dodatkowe zgony na nowotwory, roczna kohorta | hipoteza, bez jednej liczby | kilkadziesiąt – kilkaset | ok. 180 |
+| Nowe pieniądze w sektorze prywatnym, 2028 | 2,3 mld zł | 1,1–5,2 mld zł | 3,3 mld zł |
+| Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł | +45 mln zł |
 
-„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. 25 z 26 parametrów to założenia autora (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
+\* W wersji 1 była to wartość godzin, które lekarze chcieliby sprzedać, a nie to, co zapłacą pacjenci.
+
+**Co zmieniła recenzja (wersja 2):** poprawione podwójne liczenie straty u lekarzy objętych łącznym pułapem 16 płac minimalnych; dochód prywatny ograniczony popytem pacjentów (część niesprzedanych godzin wraca do NFZ); kalibracja przez szukanie pierwiastka i odrzucanie przebiegów (history matching); luka zamiar → działanie; umowy „za procedurę”; podwykonawstwo w radiologii i patomorfologii jako niepewność prawna; onkologia przez diagnostykę (ścieżka DiLO) i kohorta bez C44 (166 491); mapa z przełącznikiem bez założenia regionalnego; tabela prognozy z kolumnami v1 i v2; oświadczenie o autorach i użyciu AI; ilustracje AI tylko na stronie, z podpisem.
+
+„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. Większość z 31 parametrów to założenia autorów (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
 
 Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sektora prywatnego i jak zmieni się zysk czterech sieci (LUX MED, Medicover, PZU Zdrowie, Enel-Med; Diagnostyka — tylko w tabeli, bo laboratoria nie sprzedają godzin lekarzy). Nowe pieniądze to mniejsza z dwóch wielkości: ile godzin lekarze chcą sprzedać prywatnie i ile wizyt pacjenci są gotowi opłacić (część świadczeń NFZ, które znikną po zastępstwach). We wszystkich przebiegach granicę wyznaczają pacjenci.
 
@@ -36,7 +48,7 @@ Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sekto
 | `model/` | Model: `legal.py` (reguły ustawy), `params.py` (parametry, zakresy, źródła), `simulate.py` (jeden przebieg), `run_mc.py` (2000 przebiegów, wrażliwość Sobola, zbieżność), `private_index.py` (indeks rynku prywatnego z RPWDL), `private_market.py` (sieci prywatne: przychody i zysk) |
 | `dash/` | Rozdział „Gdzie chorób dużo, a godzin mało”: pobieranie otwartych danych (NFZ, GUS BDL, KRN, MZ) i 15 par choroba → specjalność; `nfz_players.py` — umowy NFZ 2025 sieci prywatnych |
 | `data/` | Zrzuty danych źródłowych (druki Sejmu i Senatu, CRL, NIL, AOTMiT, granice województw). `data/raw/dash/` i `data/raw/rpwdl/` (dane osobowe z RPWDL — zapisujemy tylko zagregowane liczby) nie są w repozytorium — adresy i sumy sha256 są w `MANIFEST.json` |
-| `results/` | Wyniki modelu: `mc.json`, `runs.csv` (2000 × 73), `runs_breakdown.json` (specjalności i województwa w każdym przebiegu), `dash.json`, `nurses.json` |
+| `results/` | Wyniki modelu: `mc.json`, `runs.csv` (przebiegi × wskaźniki), `v1/` (zamrożone wyniki wersji 1), `runs_breakdown.json` (specjalności i województwa w każdym przebiegu), `dash.json`, `nurses.json` |
 | `web/` | Tekst artykułu (`body.pl.html`), wykresy (`app.js`, `dash-app.js`), style, skrypty budowania |
 | `docs/` | Gotowe strony (GitHub Pages): `index.html` — artykuł, `dashboard.html` — dashboard |
 | `datasets/` | Spis wszystkich plików danych (`INDEX.csv`, `README.md`); same pliki — w archiwum na Google Drive |
@@ -49,7 +61,7 @@ Python 3.12+ oraz `numpy`, `pandas`, `scipy`, `SALib`, `pytest`.
 ```bash
 python -m venv .venv && .venv/bin/pip install numpy pandas scipy SALib pytest
 .venv/bin/python -m model.private_index   # wymaga eksportu RPWDL w data/raw/rpwdl/ipl/
-.venv/bin/python -m model.run_mc          # 2000 przebiegów, ok. 1 min na 8 rdzeniach
+.venv/bin/python -m model.run_mc          # 2000 przebiegów × 60 000 agentów, ok. 5 min na 8 rdzeniach
 .venv/bin/python -m model.private_market  # sieci prywatne → results/private_market.json
 .venv/bin/python -m dash.build_json       # wymaga pobranych danych (dash/fetch.py)
 .venv/bin/python web/build.py             # → docs/index.html

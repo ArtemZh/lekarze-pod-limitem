@@ -24,11 +24,13 @@ await ev(`(async () => {
 const info = await ev(`(() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const hero = $(".ml-hero"), links = $(".ml-links"), lede = $(".lede"), meta = $(".ml-meta");
-  const secs = $$("section.sec").filter(s => s.id !== "calc");
+  const secs = $$("section.sec");
   // title page
   const tp = document.createElement("div"); tp.className = "doc-title";
-  tp.innerHTML = '<div class="doc-kick">Raport badawczy · wersja robocza · 12 grudnia 2026</div>'
+  const au = $("#about p");
+  tp.innerHTML = '<div class="doc-kick">Raport badawczy · wersja 2 po recenzji · 13 grudnia 2026</div>'
     + '<h1>' + $("h1", hero).textContent + '</h1><p class="doc-sub">' + $(".hero3__sub", hero).textContent + '</p>'
+    + (au ? '<div class="doc-abs">' + au.outerHTML + '<p class="doc-meta">Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09.</p></div>' : '')
     + '<div class="doc-abs"><div class="doc-h">Streszczenie</div>' + lede.outerHTML + '</div>'
     + '<div class="doc-meta">' + meta.textContent + '</div>'
     + '<div class="doc-links"><div class="doc-h">Materiały</div><ul>'
@@ -40,7 +42,10 @@ const info = await ev(`(() => {
   toc.innerHTML = '<div class="doc-h">Spis treści</div><ol>' + secs.map(s => { const h = $("h2", s); const n = $(".num", h)?.textContent || ""; return '<li><a href="#' + s.id + '"><span>' + n + '</span>' + h.textContent.replace(n, "") + '</a></li>'; }).join("") + '</ol>';
   const main = $("main") || document.body;
   main.prepend(toc); main.prepend(tp);
-  [hero, links, lede, meta, $(".topbar"), $("#mlTip"), $("#calc")].forEach(e => e && e.remove());
+  const calc = $("#calc");
+  if (calc) { const h = $("h2", calc); calc.innerHTML = (h ? h.outerHTML : "") + '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p>'; }
+  [hero, links, lede, meta, $(".topbar"), $("#mlTip")].forEach(e => e && e.remove());
+  $$(".ml-img, .ml-aifig, .ml-aitag, .hero3__img").forEach(e => e.remove());
   // interactive controls → plain text of what is shown
   $$("select").forEach(s => { const sp = document.createElement("span"); sp.className = "doc-shown"; sp.textContent = (s.closest("label")?.querySelector("span")?.textContent || "Pokazano") + ": " + s.options[s.selectedIndex]?.text; s.closest("label")?.replaceWith(sp); });
   $$(".ml-seg").forEach(g => { const on = g.querySelector('[aria-pressed="true"]'); const sp = document.createElement("span"); sp.className = "doc-shown"; sp.textContent = on ? "Pokazano: " + on.textContent : ""; g.replaceWith(sp); });
@@ -56,7 +61,7 @@ const info = await ev(`(() => {
 const css = fs.readFileSync(new URL("./pdf.css", import.meta.url), "utf8");
 await ev(`(() => { const s = document.createElement("style"); s.textContent = ${JSON.stringify(css)}; document.head.appendChild(s); })()`);
 await sleep(1500);
-const foot = `<div style="font:7.5pt 'Helvetica Neue',Arial,sans-serif;color:#7a808c;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>Lekarze pod limitem · symulacja skutków ustawy · 12.12.2026</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+const foot = `<div style="font:7.5pt 'Helvetica Neue',Arial,sans-serif;color:#7a808c;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>Lekarze pod limitem · symulacja skutków ustawy · 13.12.2026</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
 const r = await send("Page.printToPDF", {printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: "<div></div>", footerTemplate: foot, generateDocumentOutline: true, generateTaggedPDF: true});
 if (!r.result) throw new Error(JSON.stringify(r));
 fs.writeFileSync(out, Buffer.from(r.result.data, "base64")); console.log("ok", out, JSON.stringify(info)); ws.close();

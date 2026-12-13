@@ -23,6 +23,8 @@ const HM = tr(" год/міс.", " h/month", " godz./mies.");
 const LAW = D.law;
 
 document.getElementById("m-runs").textContent = fmt(M.meta.n_runs);
+{ const rj = document.getElementById("rej-share"); if (rj) rj.textContent = pct(M.meta.rejected_share || 0, 1); }
+const r2f = v => v.toLocaleString(LOC,{maximumFractionDigits:2, minimumFractionDigits:2});
 document.getElementById("cap-h").textContent = LAW.hours_cap.toLocaleString(LOC,{maximumFractionDigits:1}) + HM;
 document.getElementById("cap-q").textContent = (LAW.ft/4).toLocaleString(LOC,{maximumFractionDigits:1}) + HM;
 
@@ -41,8 +43,10 @@ const tiles = [
   [S.net_loss_fte_2028, tr("повних етатів лікарів дорівнює ця втрата у 2028", "full-time doctor posts equal this loss in 2028", "pełnych etatów lekarskich to równowartość tej straty w 2028"), k],
   [S.react_exit_prof, tr("лікарів, імовірно, підуть із професії раніше (переважно 65+)", "doctors likely to leave the profession early (mostly 65+)", "lekarzy prawdopodobnie odejdzie z zawodu wcześniej (głównie 65+)"), k],
 ];
-document.getElementById("tiles").innerHTML = tiles.map(([q, lab, f]) =>
-  `<div class="ml-tile"><div class="big">${f(q.p50)}</div><div class="rng">90 %: ${f(q.p5)} – ${f(q.p95)}</div><div class="lab">${lab} ${tagE}</div></div>`).join("");
+const BYB = M.by && M.by.behaviour_model;
+const scen = BYB ? ["A","B","C"].map(b => `${b} ${pct(BYB[b].net_loss_share_2028.p50)}`).join(" · ") : "";
+document.getElementById("tiles").innerHTML = tiles.map(([q, lab, f], i) =>
+  `<div class="ml-tile"><div class="big">${f(q.p50)}</div><div class="rng">90 %: ${f(q.p5)} – ${f(q.p95)}</div>${i === 1 && scen ? `<div class="rng">${tr("за моделями поведінки","by behaviour model","wg modeli zachowań")}: ${scen}</div>` : ""}<div class="lab">${lab} ${tagE}</div></div>`).join("");
 
 /* ---------- 01 law timeline ---------- */
 (function(){
@@ -108,7 +112,7 @@ document.getElementById("tiles").innerHTML = tiles.map(([q, lab, f]) =>
   ["low","mid","high"].forEach(key => { const b = document.createElement("button"); b.textContent = D.popLabels[key]; b.setAttribute("aria-pressed", key==="mid"); b.onclick = () => { seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); draw(key); }; seg.appendChild(b); });
   draw("mid");
   const v = M.validation.persons_over_100k;
-  document.getElementById("val-100k").innerHTML = tr(`Скільки лікарів отримують з NFZ понад 100 тис. зл на місяць? Модель: <b>${k(v.model.p50)}</b> (90 %: ${k(v.model.p5)}–${k(v.model.p95)}). Оцінки, яких модель не використовувала: голова AOTMiT — 2,8–5,6 тис., президент НІЛ — 200–250 осіб. Модель ближча до оцінки AOTMiT; оцінка НІЛ, ймовірно, рахує одну установу, а не суму договорів. Але оцінка AOTMiT походить з того самого масиву, з якого взято калібрувальну частку договорів понад 100 тис., тож це не повністю незалежна перевірка. ${tagE}`, `How many doctors get more than 100,000 zł a month from the NFZ? Model: <b>${k(v.model.p50)}</b> (90%: ${k(v.model.p5)}–${k(v.model.p95)}). Estimates the model did not use: head of AOTMiT — 2.8–5.6k, NIL president — 200–250 people. The model is closer to the AOTMiT estimate; the NIL figure probably counts one facility rather than the sum of contracts. But the AOTMiT estimate comes from the same dataset as the calibration share of contracts above 100k, so this is not a fully independent check. ${tagE}`, `Ilu lekarzy dostaje z NFZ ponad 100 tys. zł miesięcznie? Model: <b>${k(v.model.p50)}</b> (90%: ${k(v.model.p5)}–${k(v.model.p95)}). Szacunki, których model nie używał: prezes AOTMiT — 2,8–5,6 tys., prezes NIL — 200–250 osób. Model jest bliżej szacunku AOTMiT; liczba NIL prawdopodobnie dotyczy jednej placówki, a nie sumy umów. Ale szacunek AOTMiT pochodzi z tego samego zbioru co kalibracyjny udział umów powyżej 100 tys., więc to nie jest w pełni niezależne sprawdzenie. ${tagE}`);
+  document.getElementById("val-100k").innerHTML = tr(`Скільки лікарів отримують з NFZ понад 100 тис. зл на місяць (сума всіх договорів)? Модель: <b>${k(v.model.p50)}</b> (90 %: ${k(v.model.p5)}–${k(v.model.p95)}). Оцінки, яких модель не використовувала, рахують різне: голова AOTMiT — 2,8–5,6 тис. за сумою договорів і 450–500 у перерахунку на етат (VII.2025); голова НРЛ — 200–250 (X.2024); президент НІЛ — близько 600 (V.2026). Модель відповідає першому визначенню, бо закон теж рахує суму договорів за PESEL. Оцінка AOTMiT походить з того самого масиву, що й калібрувальна частка договорів понад 100 тис., тож це не повністю незалежна перевірка. ${tagE}`, `How many doctors get more than 100,000 zł a month from the NFZ (sum of all contracts)? Model: <b>${k(v.model.p50)}</b> (90%: ${k(v.model.p5)}–${k(v.model.p95)}). Estimates the model did not use count different things: head of AOTMiT — 2.8–5.6k by sum of contracts and 450–500 per full-time equivalent (VII.2025); head of the NRL — 200–250 (X.2024); NIL president — about 600 (V.2026). The model matches the first definition, because the law also counts the sum of contracts by PESEL. The AOTMiT estimate comes from the same dataset as the calibration share of contracts above 100k, so this is not a fully independent check. ${tagE}`, `Ilu lekarzy dostaje z NFZ ponad 100 tys. zł miesięcznie (suma wszystkich umów)? Model: <b>${k(v.model.p50)}</b> (90%: ${k(v.model.p5)}–${k(v.model.p95)}). Szacunki, których model nie używał, liczą co innego: prezes AOTMiT — 2,8–5,6 tys. według sumy umów i 450–500 w przeliczeniu na etat (VII.2025); prezes NRL — 200–250 (X.2024); prezes NIL — około 600 (V.2026). Model odpowiada pierwszej definicji, bo ustawa też liczy sumę umów po PESEL. Szacunek AOTMiT pochodzi z tego samego zbioru co kalibracyjny udział umów powyżej 100 tys., więc to nie jest w pełni niezależne sprawdzenie. ${tagE}`);
 })();
 
 /* ---------- 04 reactions ---------- */
@@ -184,13 +188,13 @@ const SP = M.spec.filter(s => s.n > 300);
   const x = d3.scaleLinear().domain([0, d3.max(rows, r => r.loss.p95)]).nice().range([m.l, w-m.r]);
   svg.append("g").attr("class","ax").attr("transform",`translate(0,${h-22})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => pct(v,0)));
   rows.forEach((s, i) => { const y = 6 + i*rowH;
-    svg.append("text").attr("x", m.l-8).attr("y", y+12).attr("text-anchor","end").attr("font-size", 12).text(fit(s.name + (s.exempt ? " *" : ""), m.l-10));
+    svg.append("text").attr("x", m.l-8).attr("y", y+12).attr("text-anchor","end").attr("font-size", 12).text(fit((s.agents && s.agents < 400 ? "⚠ " : "") + s.name + (s.exempt ? " *" : ""), m.l-10));
     svg.append("line").attr("x1", x(s.loss.p5)).attr("x2", x(s.loss.p95)).attr("y1", y+8).attr("y2", y+8).attr("stroke", cssv("--q2")).attr("stroke-width", 6).attr("stroke-linecap","round");
     svg.append("circle").attr("cx", x(s.loss.p50)).attr("cy", y+8).attr("r", 5).attr("fill", cssv("--q6")).attr("stroke", cssv("--surface")).attr("stroke-width", 2)
-      .on("mousemove", e => showTip(e, `<b>${s.name}</b><br>${tr("медіана","median","mediana")} ${pct(s.loss.p50)}<br>90%: ${pct(s.loss.p5)}–${pct(s.loss.p95)}`)).on("mouseleave", hideTip);
+      .on("mousemove", e => showTip(e, `<b>${s.name}</b><br>${tr("медіана","median","mediana")} ${pct(s.loss.p50)}<br>90%: ${pct(s.loss.p5)}–${pct(s.loss.p95)}${s.agents ? `<br>${tr("агентів на прогін","agents per run","agentów na przebieg")}: ${fmt(s.agents)}` : ""}`)).on("mouseleave", hideTip);
     svg.append("text").attr("x", x(s.loss.p95)+8).attr("y", y+12).attr("font-size", 11).attr("fill", cssv("--ink3")).text(pct(s.loss.p50));
   });
-  d3.select("#spec-bars").append("div").attr("class","ml-cap").html(tr("* звільнені від правила ¼ етату, але не від лімітів годин і грошей. Спеціальність призначена за першим званням; у CRL лікар може мати кілька. ", "* exempt from the ¼-FTE rule but not from the hours and pay limits. Specialty is assigned by the first title; in the CRL a doctor may have several. ", "* zwolnione z zasady ¼ etatu, ale nie z limitów godzin i pieniędzy. Specjalność przypisano według pierwszego tytułu; w CRL lekarz może mieć kilka. ") + tagA);
+  d3.select("#spec-bars").append("div").attr("class","ml-cap").html(tr("* звільнені від правила ¼ етату, але не від лімітів годин і грошей. Спеціальність призначена за першим званням; у CRL лікар може мати кілька. ", "* exempt from the ¼-FTE rule but not from the hours and pay limits. Specialty is assigned by the first title; in the CRL a doctor may have several. ", "* zwolnione z zasady ¼ etatu, ale nie z limitów godzin i pieniędzy. Specjalność przypisano według pierwszego tytułu; w CRL lekarz może mieć kilka. ") + tr("⚠ менше 400 синтетичних лікарів на прогін: у межах цих спеціальностей помітна частина розкиду — шум вибірки, місце в рейтингу ненадійне. ", "⚠ fewer than 400 synthetic doctors per run: a visible part of the spread in these specialties is sampling noise, the rank is unreliable. ", "⚠ mniej niż 400 syntetycznych lekarzy na przebieg: widoczna część rozrzutu w tych specjalnościach to szum próby, miejsce w rankingu jest niepewne. ") + tagA);
 })();
 
 /* ---------- 04 workarounds waterfall ---------- */
@@ -222,8 +226,7 @@ const SP = M.spec.filter(s => s.n > 300);
   if (!S.wait_added_months_2028) return;
   const T = [
     [S.wait_added_months_2028, tr("довша черга на кінець 2028 (верхня оцінка)", "longer queue at the end of 2028 (upper estimate)", "dłuższa kolejka na koniec 2028 (górny szacunek)"), UF.mo, tagE],
-    [S.onco_delay_weeks, tr("додаткової затримки для онкологічного пацієнта", "extra delay for a cancer patient", "dodatkowego opóźnienia dla pacjenta onkologicznego"), UF.wk, tagA],
-    [S.onco_excess_deaths, tr("додаткових смертей від раку на річну когорту хворих", "extra cancer deaths per annual cohort of patients", "dodatkowych zgonów z powodu raka na roczną kohortę chorych"), k, `<span class="badge disp">${tr("гіпотеза","hypothesis","hipoteza")}</span>`],
+    [S.onco_delay_weeks, tr("додаткової затримки діагностики раку (радіологія, патоморфологія)", "extra delay in cancer diagnostics (radiology, pathology)", "dodatkowego opóźnienia diagnostyki raka (radiologia, patomorfologia)"), UF.wk, tagE],
     [S.onco_extra_cost_mln, tr("на рік дорожче лікування запущеного раку", "a year in costlier treatment of advanced cancer", "rocznie droższego leczenia zaawansowanego raka"), UF.mln, `<span class="badge disp">${tr("гіпотеза","hypothesis","hipoteza")}</span>`],
   ];
   document.getElementById("pat-tiles").innerHTML = T.map(([q, lab, f, tag]) =>
@@ -253,8 +256,11 @@ const SP = M.spec.filter(s => s.n > 300);
     ["dens", tr("Мешканців на лікаря","Residents per doctor","Mieszkańców na lekarza"), v => v.pop_per_doc, v => fmt(v)],
     ["wait", tr("Довша черга, тижнів (верхня оцінка)","Longer queue, weeks (upper estimate)","Dłuższa kolejka, tygodnie (górny szacunek)"), v => v.wait.p50 * 52 / 12, v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1})],
   ];
+  const FLAT = M.voiv_flat ? Object.fromEntries(M.voiv_flat.map(v => [v.name, v.loss])) : null;
+  if (FLAT) MET.splice(1, 0, ["flat", tr("Без регіонального припущення","Without the regional assumption","Bez założenia regionalnego"), v => FLAT[v.name].p50, v => pct(v,1)]);
   const CAP = {
     loss: tr("Частка лікарських годин NFZ, що зникає у 2028 після заміни, медіана прогонів. Градієнт частково закладений припущенням «дефіцит лікарів → більше годин» (див. нижче).", "Share of doctors' NFZ hours lost in 2028 after replacement, median of runs. The gradient is partly built in by the assumption \"doctor shortage → more hours\" (see below).", "Udział godzin lekarskich NFZ traconych w 2028 po zastępstwach, mediana przebiegów. Gradient jest częściowo wbudowany założeniem „niedobór lekarzy → więcej godzin” (zob. niżej)."),
+    flat: tr("Ті самі прогони з параметром «дефіцит лікарів → більше годин» = 0. Різниця, що лишається, — переважно шум вибірки в малих воєводствах.", "The same runs with the parameter \"doctor shortage → more hours\" = 0. The remaining differences are mostly sampling noise in small voivodeships.", "Te same przebiegi z parametrem „niedobór lekarzy → więcej godzin” = 0. Różnice, które zostają, to głównie szum próby w małych województwach."),
     dens: tr("Дані, а не модель: населення GUS 2025 на одного практикуючого лікаря CRL (воєводство — за місцем прописки лікаря).", "Data, not model: GUS 2025 population per practising doctor in the CRL (voivodeship = the doctor's registered residence).", "Dane, nie model: ludność GUS 2025 na jednego lekarza wykonującego zawód w CRL (województwo wg miejsca zameldowania lekarza)."),
     wait: tr("Скільки тижнів додасться до черги до кінця 2028, якщо нічого не перебалансувати: втрата годин у воєводстві мінус пацієнти, що йдуть у приватне. Верхня оцінка за припущень (див. розділ 06·1).", "How many weeks the queue grows by the end of 2028 if nothing rebalances: hours lost in the voivodeship minus patients who go private. An upper estimate under assumptions (see section 06·1).", "Ile tygodni dojdzie do kolejki do końca 2028, jeśli nic się nie zrównoważy: utrata godzin w województwie minus pacjenci idący prywatnie. Górny szacunek przy założeniach (zob. rozdział 06·1)."),
     fte: tr("Що відчує пацієнт: втрата годин, помножена на кількість лікарів на мешканця. Там, де лікарів і так мало, ту саму частку втрати розподілено на менше лікарів, тож цей показник майже однаковий по всій країні; шкала тут від нуля, щоб не роздувати різницю в кілька відсотків. Рахуємо, ніби кожен лікар дає однакову кількість годин NFZ.", "What a patient feels: the share of hours lost times doctors per resident. Where doctors are already scarce, the same share is spread over fewer doctors, so this measure is almost the same across the country; the scale starts at zero here so as not to inflate a difference of a few percent. We assume every doctor provides the same NFZ hours.", "Co odczuje pacjent: udział utraconych godzin razy liczba lekarzy na mieszkańca. Tam, gdzie lekarzy i tak jest mało, ten sam udział rozkłada się na mniej lekarzy, więc ten wskaźnik jest prawie taki sam w całym kraju; skala zaczyna się tu od zera, by nie wyolbrzymiać różnicy kilku procent. Zakładamy, że każdy lekarz daje tyle samo godzin NFZ."),
@@ -312,7 +318,8 @@ dotRange("voiv-dens", VV, r => r.pop_per_doc, r => r.name, v => fmt(v), cssv("--
 (function(){
   const items = [
     [tr("Лікарі: дохід з NFZ","Doctors: NFZ income","Lekarze: dochód z NFZ"), S.doctor_nfz_income_mln],
-    [tr("Лікарі: новий дохід у приватному","Doctors: new private income","Lekarze: nowy dochód prywatny"), S.doctor_private_income_mln],
+    [tr("Лікарі: новий дохід у приватному (те, що оплатять пацієнти)","Doctors: new private income (what patients pay for)","Lekarze: nowy dochód prywatny (to, co opłacą pacjenci)"), S.doctor_private_income_mln],
+    ...(D.pm && D.pm.market ? [[tr("Пацієнти: власні витрати на приватні візити","Patients: out-of-pocket spending on private visits","Pacjenci: wydatki z własnej kieszeni na prywatne wizyty"), (q => ({p5: -q.p95, p50: -q.p50, p95: -q.p5}))(D.pm.market["2028"].new_private_mln)]] : []),
     [tr("Заклади: зміна витрат на лікарів (з заміною)","Providers: change in doctor costs (with replacement)","Placówki: zmiana kosztów lekarzy (z zastępstwami)"), S.provider_cost_mln_2028],
   ];
   const w = W("money"), rowH = 54, m = {l: LM(items.map(i=>i[0]), W("money"), 12, .45), r: 20}, h = items.length*rowH + 30;
@@ -329,6 +336,30 @@ dotRange("voiv-dens", VV, r => r.pop_per_doc, r => r.name, v => fmt(v), cssv("--
     svg.append("rect").attr("x",0).attr("y",y-4).attr("width",w).attr("height",rowH-6).attr("fill","transparent").on("mousemove", e => showTip(e, `${lab}<br>${tr("медіана","median","mediana")} ${UF.mln(q.p50)}${tr("/рік","/year","/rok")}<br>90%: ${fmt(q.p5)}…${fmt(q.p95)}`)).on("mouseleave", hideTip);
   });
   d3.select("#money").append("div").attr("class","ml-cap").html(tr(`Для масштабу: проєкт плану NFZ на 2027 — близько 237 млрд зл доходів. Від'ємне у закладів означає, що вони платять лікарям менше, навіть з урахуванням заміни. Але невиконані послуги не є «економією»: попит лишається і переходить у черги або в приватні кишені пацієнтів. ${tagE}`, `For scale: the the draft NFZ plan for 2027 has about 237 bn zł of revenue. A negative value for providers means they pay doctors less, even with replacement. But services not delivered are not "savings": demand remains and moves into queues or patients' own pockets. ${tagE}`, `Dla skali: projekt planu NFZ na 2027 to około 237 mld zł przychodów. Wartość ujemna u placówek oznacza, że płacą lekarzom mniej, nawet z uwzględnieniem zastępstw. Ale niewykonane świadczenia to nie „oszczędność”: popyt zostaje i przechodzi w kolejki lub do prywatnych kieszeni pacjentów. ${tagE}`));
+})();
+
+/* ---------- 07 loss components ---------- */
+(function(){
+  if (!S.loss_rate_mln || !document.getElementById("money-comp")) return;
+  const items = [
+    [tr("Нижча ставка за ту саму роботу","Lower rate for the same work","Niższa stawka za tę samą pracę"), S.loss_rate_mln],
+    [tr("Години понад 2 етати","Hours above 2 FTE","Godziny ponad 2 etaty"), S.loss_cap_mln],
+    [tr("Години, перенесені в приватне","Hours moved to private","Godziny przeniesione do prywatnego"), S.loss_private_mln],
+    [tr("Години, що зникли (вихід із NFZ, з професії)","Hours that vanished (leaving NFZ, the profession)","Godziny, które zniknęły (wyjście z NFZ, z zawodu)"), S.loss_vanished_mln],
+    [tr("Правило ¼ етату","¼-FTE rule","Zasada ¼ etatu"), S.loss_quarter_mln],
+  ];
+  const w = W("money-comp"), nar = w < 500, rowH = nar ? 40 : 30, lm = nar ? 0 : Math.min(LM(items.map(i=>i[0]), w, 12, .5), w*.5), h = items.length*rowH + 26;
+  const x = d3.scaleLinear().domain([d3.min(items, i => i[1].p5), 0]).nice().range([lm, w-60]);
+  const svg = d3.select("#money-comp").append("svg").attr("width", w).attr("height", h);
+  svg.append("g").attr("class","ax").attr("transform",`translate(0,${h-20})`).call(d3.axisBottom(x).ticks(4).tickFormat(v => fmt(v)));
+  items.forEach(([lab, q], i) => { let y = 4 + i*rowH;
+    if (nar) svg.append("text").attr("x", 0).attr("y", y+10).attr("font-size", 11.5).text(fit(lab, w-4));
+    else svg.append("text").attr("x", lm-8).attr("y", y+14).attr("text-anchor","end").attr("font-size", 12).text(fit(lab, lm-10));
+    if (nar) y += 13;
+    svg.append("rect").attr("x", x(q.p50)).attr("width", Math.max(1, x(0)-x(q.p50))).attr("y", y+3).attr("height", 16).attr("rx", 3).attr("fill", i === 0 ? cssv("--s1") : cssv("--s8"));
+    svg.append("text").attr("x", x(0)+6).attr("y", y+15).attr("font-size", 11).attr("fill", cssv("--ink3")).text(fmt(q.p50));
+    svg.append("rect").attr("x",0).attr("y",y).attr("width",w).attr("height",rowH).attr("fill","transparent").on("mousemove", e => showTip(e, `${lab}<br>${tr("медіана","median","mediana")} ${UF.mln(q.p50)}<br>90%: ${fmt(q.p5)}…${fmt(q.p95)}`)).on("mouseleave", hideTip);
+  });
 })();
 
 /* ---------- 07·1 private chains ---------- */
@@ -395,7 +426,7 @@ const PL = D.paramLabels;
   pr.forEach(([key, v], i) => { const y = 6 + i*rowH;
     svg.append("text").attr("x", m.l-8).attr("y", y+12).attr("text-anchor","end").attr("font-size", 11.5).text(fit(PL[key] || key, m.l-10, 11.5));
     svg.append("rect").attr("x", Math.min(x(0), x(v))).attr("width", Math.abs(x(v)-x(0))).attr("y", y+2).attr("height", 14).attr("rx", 3).attr("fill", v < 0 ? cssv("--s1") : cssv("--s2"))
-      .on("mousemove", e => showTip(e, `${PL[key]||key}: ${v.toFixed(2)}<br>${v<0?tr("більше значення → менше втрат","higher value → smaller loss","wyższa wartość → mniejsza strata"):tr("більше значення → більше втрат","higher value → bigger loss","wyższa wartość → większa strata")}`)).on("mouseleave", hideTip);
+      .on("mousemove", e => showTip(e, `${PL[key]||key}: ${r2f(v)}<br>${v<0?tr("більше значення → менше втрат","higher value → smaller loss","wyższa wartość → mniejsza strata"):tr("більше значення → більше втрат","higher value → bigger loss","wyższa wartość → większa strata")}`)).on("mouseleave", hideTip);
   });
 })();
 (function(){
@@ -411,7 +442,7 @@ const PL = D.paramLabels;
     svg.append("rect").attr("x", m.l).attr("width", Math.max(0, x(Math.max(0,s1))-m.l)).attr("y", y+2).attr("height", 14).attr("rx", 3).attr("fill", cssv("--q6"))
       .on("mousemove", e => showTip(e, `${lab[n]||n}<br>${tr("перший порядок","first order","pierwszy rząd")}: ${pct(Math.max(0,s1),0)}<br>${tr("разом із взаємодіями","with interactions","z interakcjami")}: ${pct(st,0)}`)).on("mouseleave", hideTip);
   });
-  document.getElementById("sobol-cap").innerHTML = tr(`Темне — внесок параметра самого по собі, світле — разом із взаємодіями. Обраховано на квадратичному емуляторі прогонів (R² = ${so.r2.toFixed(2)}), а не на самій моделі: повний Соболь вимагав би ~20 тис. прогонів. ${tagE}`, `Dark is the parameter's own contribution, light includes interactions. Computed on a quadratic emulator of the runs (R² = ${so.r2.toFixed(2)}), not on the model itself: a full Sobol analysis would need ~20k runs. ${tagE}`, `Ciemne — wkład samego parametru, jasne — razem z interakcjami. Policzone na kwadratowym emulatorze przebiegów (R² = ${so.r2.toFixed(2)}), a nie na samym modelu: pełny Sobol wymagałby ~20 tys. przebiegów. ${tagE}`);
+  document.getElementById("sobol-cap").innerHTML = tr(`Темне — внесок параметра самого по собі, світле — разом із взаємодіями. Обраховано на квадратичному емуляторі прогонів (R² = ${r2f(so.r2)}), а не на самій моделі: повний Соболь вимагав би ~20 тис. прогонів. ${tagE}`, `Dark is the parameter's own contribution, light includes interactions. Computed on a quadratic emulator of the runs (R² = ${r2f(so.r2)}), not on the model itself: a full Sobol analysis would need ~20k runs. ${tagE}`, `Ciemne — wkład samego parametru, jasne — razem z interakcjami. Policzone na kwadratowym emulatorze przebiegów (R² = ${r2f(so.r2)}), a nie na samym modelu: pełny Sobol wymagałby ~20 tys. przebiegów. ${tagE}`);
 })();
 (function(){
   const groups = [["population",tr("Структура","Structure","Struktura"),D.popLabels],["behaviour_model",tr("Поведінка","Behaviour","Zachowanie"),D.behLabels],["hours_scope_all",tr("Приватні години в ліміті","Private hours in cap","Godziny prywatne w limicie"),{"True":tr("рахуються","counted","liczone"),"False":tr("не рахуються","not counted","nieliczone")}]];
@@ -458,7 +489,8 @@ const PL = D.paramLabels;
   const last = yrs[yrs.length-1]; svg.append("text").attr("x", x(last.y)+8).attr("y", y(last.p50)+4).attr("font-size", 11).text(pct(last.p50));
   d3.select("#fan").append("div").attr("class","ml-cap").html(tr("2027 — лише частина року (закон набирає чинності через місяць після публікації, а на зміну договорів є ще до 6 місяців). 2029–2030 — стрес-тест: ми не моделюємо нових випускників, міграцію і можливі зміни закону. ", "2027 is only part of the year (the law enters into force a month after publication, and contracts have up to 6 more months to change). 2029–2030 is a stress test: we do not model new graduates, migration or possible changes to the law. ", "2027 to tylko część roku (ustawa wchodzi w życie miesiąc po publikacji, a na zmianę umów jest jeszcze do 6 miesięcy). 2029–2030 to test warunków skrajnych: nie modelujemy nowych absolwentów, migracji ani możliwych zmian ustawy. ") + tagE);
   const F = D.forecast;
-  document.getElementById("fc").innerHTML = `<thead><tr><th>#</th><th>${tr("Показник","Indicator","Wskaźnik")}</th><th class="n">${tr("Медіана","Median","Mediana")}</th><th class="n">90%</th><th>${tr("Як перевірити","How to check","Jak sprawdzić")}</th></tr></thead><tbody>${F.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td class="n">${UF[r.unit](r.q.p50)}</td><td class="n">${UF[r.unit](r.q.p5)} – ${UF[r.unit](r.q.p95)}</td><td>${r.check}</td></tr>`).join("")}</tbody>`;
+  const v1c = r => r.q1 ? `${UF[r.unit](r.q1.p50)}<br><small>${UF[r.unit](r.q1.p5)} – ${UF[r.unit](r.q1.p95)}</small>` : "—";
+  document.getElementById("fc").innerHTML = `<thead><tr><th>#</th><th>${tr("Показник","Indicator","Wskaźnik")}</th><th class="n">${tr("Версія 1, 12.12.2026 (заморожено)","Version 1, 12.12.2026 (frozen)","Wersja 1, 12.12.2026 (zamrożona)")}</th><th class="n">${tr("Версія 2, 13.12.2026","Version 2, 13.12.2026","Wersja 2, 13.12.2026")}</th><th>${tr("Як перевірити","How to check","Jak sprawdzić")}</th></tr></thead><tbody>${F.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td class="n">${v1c(r)}</td><td class="n"><b>${UF[r.unit](r.q.p50)}</b><br><small>${UF[r.unit](r.q.p5)} – ${UF[r.unit](r.q.p95)}</small></td><td>${r.check}</td></tr>`).join("")}</tbody>`;
 })();
 
 /* ---------- 10 nurses ---------- */
@@ -547,7 +579,7 @@ const PL = D.paramLabels;
   document.getElementById("reg-t").insertAdjacentHTML("afterend", `<p class="ml-fine" style="margin-top:8px">${tr("Якість: A — реєстр або текст закону, B — офіційна статистика чи аналіз агенції, C — опитування, D — непрямі дані або література з інших країн, E — наше експертне припущення.", "Quality: A — register or text of the law, B — official statistics or agency analysis, C — survey, D — indirect data or literature from other countries, E — our expert assumption.", "Jakość: A — rejestr lub tekst ustawy, B — oficjalna statystyka lub analiza agencji, C — ankieta, D — dane pośrednie lub literatura z innych krajów, E — nasze założenie eksperckie.")}</p>`);
   document.getElementById("src-l").innerHTML = D.sources.map(s => `<li>${s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${s.t}</a>` : s.t}</li>`).join("");
   document.getElementById("method").innerHTML = D.method;
-  document.getElementById("foot").textContent = tr(`Модель: Python, ${fmt(M.meta.n_runs)} прогонів × ${fmt(M.meta.n_agents)} синтетичних лікарів (масштаб ×${M.meta.scale.toFixed(2)}), seed ${M.meta.seed}, код ${M.meta.git}, дані ${M.meta.data_hash}. Зафіксовано 12.12.2026.`, `Model: Python, ${fmt(M.meta.n_runs)} runs × ${fmt(M.meta.n_agents)} synthetic doctors (scale ×${M.meta.scale.toFixed(2)}), seed ${M.meta.seed}, code ${M.meta.git}, data ${M.meta.data_hash}. Frozen on 12.12.2026.`, `Model: Python, ${fmt(M.meta.n_runs)} przebiegów × ${fmt(M.meta.n_agents)} syntetycznych lekarzy (skala ×${M.meta.scale.toFixed(2)}), seed ${M.meta.seed}, kod ${M.meta.git}, dane ${M.meta.data_hash}. Zamrożono 12.12.2026.`);
+  document.getElementById("foot").textContent = tr(`Модель: Python, ${fmt(M.meta.n_runs)} прогонів × ${fmt(M.meta.n_agents)} синтетичних лікарів (масштаб ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, код ${M.meta.git}, дані ${M.meta.data_hash}. Версія 2, 13.12.2026 (версія 1 зафіксована 12.12.2026).`, `Model: Python, ${fmt(M.meta.n_runs)} runs × ${fmt(M.meta.n_agents)} synthetic doctors (scale ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, code ${M.meta.git}, data ${M.meta.data_hash}. Version 2, 13.12.2026 (version 1 frozen on 12.12.2026).`, `Model: Python, ${fmt(M.meta.n_runs)} przebiegów × ${fmt(M.meta.n_agents)} syntetycznych lekarzy (skala ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, kod ${M.meta.git}, dane ${M.meta.data_hash}. Wersja 2, 13.12.2026 (wersja 1 zamrożona 12.12.2026).`);
 })();
 
 /* ---------- 06·2 disease vs hours dashboard ---------- */

@@ -42,15 +42,18 @@ const OL = {
   react_exit_prof: tr("залишають професію", "leave the profession", "odchodzą z zawodu"),
   persons_over_100k_nfz: tr("отримують > 100 тис. зл/міс. з NFZ", "earn > 100k zł/month from the NFZ", "zarabiają > 100 tys. zł/mies. z NFZ"),
   persons_over_79k_nfz: tr("отримують > 79,2 тис. зл/міс. з NFZ", "earn > 79.2k zł/month from the NFZ", "zarabiają > 79,2 tys. zł/mies. z NFZ"),
-  onco_delay_weeks: tr("Затримка лікування раку", "Cancer treatment delay", "Opóźnienie leczenia nowotworów"),
-  onco_excess_deaths: tr("Додаткові смерті від раку (5 років)", "Extra cancer deaths (5 years)", "Dodatkowe zgony na nowotwory (5 lat)"),
+  onco_delay_weeks: tr("Затримка діагностики раку", "Cancer diagnostics delay", "Opóźnienie diagnostyki nowotworów"),
+  onco_excess_deaths: tr("Додаткові смерті від раку на річну когорту — гіпотеза", "Extra cancer deaths per annual cohort — hypothesis", "Dodatkowe zgony na nowotwory na roczną kohortę — hipoteza"),
   onco_extra_cost_mln: tr("Дорожче лікування раку", "Costlier cancer treatment", "Droższe leczenie nowotworów"),
   doctor_nfz_income_mln: tr("лікарі: дохід від NFZ", "doctors: NFZ income", "lekarze: przychód z NFZ"),
-  doctor_private_income_mln: tr("лікарі: дохід у приватному", "doctors: private income", "lekarze: przychód prywatny"),
+  doctor_private_income_mln: tr("лікарі: дохід у приватному (оплачений пацієнтами)", "doctors: private income (paid by patients)", "lekarze: przychód prywatny (opłacony przez pacjentów)"),
+  doctor_private_desired_mln: tr("лікарі хотіли б продати приватно", "doctors would like to sell privately", "lekarze chcieliby sprzedać prywatnie"),
+  loss_rate_mln: tr("втрата: нижча ставка", "loss: lower rate", "strata: niższa stawka"), loss_cap_mln: tr("втрата: години понад 2 етати", "loss: hours above 2 FTE", "strata: godziny ponad 2 etaty"),
+  loss_private_mln: tr("втрата: години в приватне", "loss: hours to private", "strata: godziny do prywatnego"), loss_vanished_mln: tr("втрата: години зникли", "loss: hours vanished", "strata: godziny zniknęły"),
 };
 const OU = {net_loss_share_2027: "pct", net_loss_share_2028: "pct", net_loss_share_2029: "pct", net_loss_share_2030: "pct",
   net_loss_fte_2028: "fte", wait_added_months_2028: "mo", onco_delay_weeks: "wk", onco_excess_deaths: "sig2",
-  onco_extra_cost_mln: "mln", doctor_nfz_income_mln: "mln", doctor_private_income_mln: "mln", provider_cost_mln_2028: "mln"};
+  onco_extra_cost_mln: "mln", doctor_nfz_income_mln: "mln", doctor_private_income_mln: "mln", provider_cost_mln_2028: "mln", doctor_private_desired_mln: "mln", loss_rate_mln: "mln", loss_cap_mln: "mln", loss_private_mln: "mln", loss_vanished_mln: "mln"};
 const fmtOf = key => UNIT[OU[key] || "k"];
 const CATL = {
   behaviour_model: tr("модель поведінки лікарів", "doctors' behaviour model", "model zachowań lekarzy"),
@@ -277,7 +280,7 @@ const SH = {
   n_exposed_nominal: tr("формально", "formally", "formalnie"), n_avoid_allowance: tr("обходять надбавками", "avoid via allowances", "obchodzą dodatkami"),
   n_noncompliant_2028: tr("не виконують", "do not comply", "nie stosują się"), n_changing_2028: tr("реально змінюють", "actually change", "realnie zmieniają"),
   share_absorb: tr("працюють як є", "absorb", "przyjmują"), share_realloc: tr("у приватне", "to private", "do prywatnego"), share_exit_nfz: tr("частково з NFZ", "partly leave NFZ", "częściowo z NFZ"), share_exit_prof: tr("з професії", "leave profession", "z zawodu"),
-  doctor_nfz_income_mln: tr("лікарі: NFZ", "doctors: NFZ", "lekarze: NFZ"), doctor_private_income_mln: tr("лікарі: приватне", "doctors: private", "lekarze: prywatnie"), provider_cost_mln_2028: tr("заклади", "providers", "placówki"),
+  doctor_nfz_income_mln: tr("лікарі: NFZ", "doctors: NFZ", "lekarze: NFZ"), doctor_private_income_mln: tr("лікарі: приватне", "doctors: private", "lekarze: prywatnie"), provider_cost_mln_2028: tr("заклади", "providers", "placówki"), loss_rate_mln: tr("з них: ставка", "of which: rate", "w tym: stawka"), loss_cap_mln: tr("з них: понад 2 етати", "of which: above 2 FTE", "w tym: ponad 2 etaty"), loss_private_mln: tr("з них: у приватне", "of which: to private", "w tym: do prywatnego"), loss_vanished_mln: tr("з них: зникли", "of which: vanished", "w tym: zniknęły"),
   persons_over_79k_nfz: tr("> 79,2 тис. зл/міс.", "> 79.2k zł/mo", "> 79,2 tys. zł/mies."), persons_over_100k_nfz: tr("> 100 тис. зл/міс.", "> 100k zł/mo", "> 100 tys. zł/mies."),
 };
 const rowS = (key, extra) => rowOf(key, SH[key], extra);
@@ -319,7 +322,7 @@ function drawMoney(){
     return;
   }
   host.innerHTML = sub2("cWallet", "", 3) + sub2("cRich", tr("Дуже високі доходи з NFZ, лікарів", "Very high NFZ income, doctors", "Bardzo wysokie dochody z NFZ, lekarze"), 2.6);
-  dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(k_ => rowS(k_)), mln, {zero: true});
+  dotRows(document.getElementById("cWallet"), ["doctor_nfz_income_mln", "loss_rate_mln", "loss_cap_mln", "loss_private_mln", "loss_vanished_mln", "doctor_private_income_mln", "provider_cost_mln_2028"].map(k_ => rowS(k_, {pale: k_.startsWith("loss_")})), mln, {zero: true});
   dotRows(document.getElementById("cRich"), ["persons_over_79k_nfz", "persons_over_100k_nfz"].map(k_ => rowS(k_, {extra: tr("Для порівняння: AOTMiT 2,8–5,6 тис. осіб > 100 тис. зл, НІЛ 200–250, петиція ≥ 674", "For comparison: AOTMiT 2.8–5.6k people > 100k zł, NIL 200–250, petition ≥ 674", "Dla porównania: AOTMiT 2,8–5,6 tys. osób > 100 tys. zł, NIL 200–250, petycja ≥ 674")})), k, {zero: true});
 }
 function drawFan(el){

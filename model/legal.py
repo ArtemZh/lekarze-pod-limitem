@@ -70,9 +70,9 @@ def pay_check(law: Law, contract_hours, contract_pay, allowance, person_index, n
     cap_c = law.contract_pay_cap(contract_hours, allowance)
     allowed_c = np.minimum(contract_pay, cap_c)
     nfz_pay = np.bincount(person_index, weights=contract_pay, minlength=n_people)
-    allowed = np.bincount(person_index, weights=allowed_c, minlength=n_people)
-    allowed = np.minimum(allowed, law.total_pay_cap)
-    return allowed, nfz_pay - allowed, nfz_pay
+    allowed_pre = np.bincount(person_index, weights=allowed_c, minlength=n_people)
+    allowed = np.minimum(allowed_pre, law.total_pay_cap)
+    return allowed, nfz_pay - allowed, nfz_pay, allowed_pre
 
 
 def quarter_fte_check(law: Law, contract_hours, is_hospital, exempt):

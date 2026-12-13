@@ -11,6 +11,8 @@ Per run r and chain c (zł per year):
   chain's part                        P_c = M * share_c * capture                     (share_c = (revenue_c - nfz_c) / market; 0 for labs)
   NFZ revenue lost                    N_c = nfz_c * net_loss_share_year (already has months and non-compliance)
   profit change                       dPi_c = P_c * margin_c * marg_mult - N_c * nfz_margin
+v2: doctor_private_income already comes out of simulate.private_balance limited by patient demand (what is sold),
+so supply here is what patients buy from doctors, not what doctors would like to sell.
 Year factors for M: 2027 = months_active/12 * (1 - noncompliance_2027); 2028 = (1 - noncompliance_2028).
 
 Priors (all E, the author's assumptions):

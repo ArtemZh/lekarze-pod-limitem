@@ -31,20 +31,20 @@ def test_effective_hourly_cap_standard_below_base_cap():
 
 def test_total_cap_two_contracts():
     # two full-time contracts at 300 zł/h: each capped at 39 600, total 79 200 — exactly the 16 MW cap
-    allowed, excess, nfz = pay_check(L, np.array([L.ft_hours, L.ft_hours]), np.array([50_400, 50_400.0]),
+    allowed, excess, nfz, _ = pay_check(L, np.array([L.ft_hours, L.ft_hours]), np.array([50_400, 50_400.0]),
                                      np.array([False, False]), np.array([0, 0]), 1)
     assert allowed[0] == pytest.approx(79_200)
     assert excess[0] == pytest.approx(100_800 - 79_200)
 
 
 def test_total_cap_with_allowances_still_16mw():
-    allowed, excess, _ = pay_check(L, np.array([L.ft_hours, L.ft_hours]), np.array([70_000, 70_000.0]),
+    allowed, excess, _, _ = pay_check(L, np.array([L.ft_hours, L.ft_hours]), np.array([70_000, 70_000.0]),
                                    np.array([True, True]), np.array([0, 0]), 1)
     assert allowed[0] == pytest.approx(79_200)
 
 
 def test_below_caps_no_excess():
-    allowed, excess, _ = pay_check(L, np.array([160.0]), np.array([25_595.0]), np.array([False]), np.array([0]), 1)
+    allowed, excess, _, _ = pay_check(L, np.array([160.0]), np.array([25_595.0]), np.array([False]), np.array([0]), 1)
     assert excess[0] == 0
 
 
