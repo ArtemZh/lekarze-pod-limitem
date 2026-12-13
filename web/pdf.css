@@ -60,3 +60,10 @@ body.doc .doc-ref{font-size:8.5pt!important;line-height:1.45!important;color:#37
 body.doc table.doc-tbl{margin:2mm 0 5mm;border-top:.75pt solid #111}
 body.doc table.doc-tbl td,body.doc table.doc-tbl th{border-bottom:.5pt solid #d1d5db;vertical-align:top;text-align:left}
 body.doc table.doc-tbl td:first-child{white-space:nowrap}
+/* v2.6: figure numbers, citations, model overview, labels */
+body.doc .doc-fn{font-weight:700;color:#111}
+body.doc .doc-cite{font-size:.85em;color:#374151;white-space:nowrap}
+body.doc .doc-flow svg{display:block;max-width:100%;height:auto;margin:2mm 0}
+.doc-labels .badge{font-size:6.5pt!important;padding:1pt 3pt!important}
+body.doc div.doc-shown{margin:1mm 0 2mm}
+body.doc .ml-fig:has(table){break-inside:auto!important}

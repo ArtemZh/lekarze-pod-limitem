@@ -1,0 +1,8 @@
+# Python 3.14.8 (macOS 27.0.1, Apple M1 Pro). Versions used for the v2 runs (results/mc.json); pinned from pip freeze.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+SALib==1.6.0
+openpyxl==3.1.5
+pytest==9.2.0
+pypdf==7.3.1

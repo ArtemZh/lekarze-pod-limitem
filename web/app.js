@@ -1,13 +1,13 @@
 (function(){
 "use strict";
 const LANG = window.PMP_LANG || new URLSearchParams(location.search).get("lang") || "uk";
-const tr = (u, e, p) => LANG === "en" ? (typeof e === "string" ? e.replace(/zł(?![a-ząćęłńóśźż])/g, "PLN") : e) : LANG === "pl" ? p : u;
+const tr = (u, e, p) => LANG === "en" ? (typeof e === "string" ? e.replace(/(?<![\w.,])(\d[\d,]*(?:\.\d+)?(?:\s?(?:bn|m|k|million|billion))?)\s?zł(?![a-ząćęłńóśźż])/g, "PLN $1").replace(/zł(?![a-ząćęłńóśźż])/g, "PLN") : e) : LANG === "pl" ? p : u;
 const LOC = tr("uk-UA", "en-GB", "pl-PL");
 const M = D.mc, S = M.summary, nf = new Intl.NumberFormat(LOC);
 if (D.specNames) M.spec.forEach(s => { s.name = D.specNames[s.name] || s.name; });
 const fmt = v => nf.format(Math.round(v));
 const k = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString(LOC,{maximumFractionDigits: Math.abs(v)>=10000?0:1}) + tr(" тис.", "k", " tys.") : fmt(v);
-const UF = {int: v => nf.format(v), h: v => fmt(v) + tr(" год", " h", " godz."), zl: v => fmt(v) + " " + tr("зл","zł","zł"), pct: v => pct(v), n: v => k(v), mln: v => fmt(v) + tr(" млн зл", "m zł", " mln zł"), mo: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" міс.", " months", " mies."), wk: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" тиж.", " weeks", " tyg.")};
+const UF = {int: v => nf.format(v), h: v => fmt(v) + tr(" год", " h", " godz."), zl: v => LANG === "en" ? "PLN " + fmt(v) : fmt(v) + " " + tr("зл","zł","zł"), pct: v => pct(v), n: v => k(v), mln: v => LANG === "en" ? "PLN " + fmt(v) + "m" : fmt(v) + tr(" млн зл", "m zł", " mln zł"), mo: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" міс.", " months", " mies."), wk: v => v.toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" тиж.", " weeks", " tyg.")};
 const pct = (v, d=1) => (v*100).toLocaleString(LOC,{maximumFractionDigits:d, minimumFractionDigits:d}) + tr(" %", "%", "%");
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const tip = document.getElementById("mlTip");
@@ -366,13 +366,13 @@ dotRange("voiv-dens", VV, r => r.pop_per_doc, r => r.name, v => fmt(v), cssv("--
 /* ---------- 07·1 private chains ---------- */
 (function(){
   const PM = D.pm; if (!PM || !document.getElementById("pm-chart")) return;
-  const bn = v => (v/1000).toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}) + tr(" млрд зл"," bn zł"," mld zł");
+  const bn = v => { const x = (v/1000).toLocaleString(LOC,{maximumFractionDigits:1, minimumFractionDigits:1}); return LANG === "en" ? "PLN " + x + " bn" : x + tr(" млрд зл"," bn zł"," mld zł"); };
   const mk = PM.market["2028"];
   document.getElementById("pm-m").textContent = bn(mk.new_private_mln.p50);
   document.getElementById("pm-mr").textContent = `${bn(mk.new_private_mln.p5)} – ${bn(mk.new_private_mln.p95)}`;
   document.getElementById("pm-ms").textContent = pct(mk.share_of_market.p50, 0);
   document.getElementById("pm-bind").textContent = pct(PM.demand_binds_share, 0);
-  const PT = PM.players, P = PT.filter(r => r.in_forecast !== false), mln = v => fmt(v) + tr(" млн зл"," m zł"," mln zł");
+  const PT = PM.players, P = PT.filter(r => r.in_forecast !== false), mln = v => LANG === "en" ? "PLN " + fmt(v) + "m" : fmt(v) + tr(" млн зл"," m zł"," mln zł");
   const NOTE = {pzu: tr("включно зі страхуванням і абонементами — частка ринку завищена", "includes insurance and subscriptions, so the market share is overstated", "łącznie z ubezpieczeniami i abonamentami — udział w rynku zawyżony"),
     medicover: tr("виручка однієї компанії (KRS), маржа — усієї групи разом з іншими країнами", "revenue of one company (KRS); margin of the whole group including other countries", "przychody jednej spółki (KRS); marża całej grupy, z innymi krajami"),
     diagnostyka: tr("лабораторії: годин лікарів не продають, тому в прогнозі прибутку їх немає", "laboratories: they do not sell physicians' hours, so they are not in the profit forecast", "laboratoria: nie sprzedają godzin lekarzy, więc nie ma ich w prognozie zysku")};
@@ -491,7 +491,7 @@ const PL = D.paramLabels;
   d3.select("#fan").append("div").attr("class","ml-cap").html(tr("2027 — лише частина року (закон набирає чинності через місяць після публікації, а на зміну договорів є ще до 6 місяців). 2029–2030 — стрес-тест: ми не моделюємо нових випускників, міграцію і можливі зміни закону. ", "2027 is only part of the year (the law enters into force a month after publication, and contracts have up to 6 more months to change). 2029–2030 is a stress test: we do not model new graduates, migration or possible changes to the law. ", "2027 to tylko część roku (ustawa wchodzi w życie miesiąc po publikacji, a na zmianę umów jest jeszcze do 6 miesięcy). 2029–2030 to test warunków skrajnych: nie modelujemy nowych absolwentów, migracji ani możliwych zmian ustawy. ") + tagE);
   const F = D.forecast;
   const v1c = r => r.q1 ? `${UF[r.unit](r.q1.p50)}<br><small>${UF[r.unit](r.q1.p5)} – ${UF[r.unit](r.q1.p95)}</small>` : "—";
-  document.getElementById("fc").innerHTML = `<thead><tr><th>#</th><th>${tr("Показник","Indicator","Wskaźnik")}</th><th class="n">${tr("Версія 1, 12.12.2026 (заморожено)","Version 1, 12.12.2026 (frozen)","Wersja 1, 12.12.2026 (zamrożona)")}</th><th class="n">${tr("Версія 2.5, 13.12.2026","Version 2.5, 13.12.2026","Wersja 2.5, 13.12.2026")}</th><th>${tr("Як перевірити","How to check","Jak sprawdzić")}</th></tr></thead><tbody>${F.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td class="n">${v1c(r)}</td><td class="n"><b>${UF[r.unit](r.q.p50)}</b><br><small>${UF[r.unit](r.q.p5)} – ${UF[r.unit](r.q.p95)}</small></td><td>${r.check}</td></tr>`).join("")}</tbody>`;
+  document.getElementById("fc").innerHTML = `<thead><tr><th>#</th><th>${tr("Показник","Indicator","Wskaźnik")}</th><th class="n">${tr("Версія 1, 12.12.2026 (заморожено)","Version 1, 12.12.2026 (frozen)","Wersja 1, 12.12.2026 (zamrożona)")}</th><th class="n">${tr("Версія 2.6, 13.12.2026","Version 2.6, 13.12.2026","Wersja 2.6, 13.12.2026")}</th><th>${tr("Як перевірити","How to check","Jak sprawdzić")}</th></tr></thead><tbody>${F.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td class="n">${v1c(r)}</td><td class="n"><b>${UF[r.unit](r.q.p50)}</b><br><small>${UF[r.unit](r.q.p5)} – ${UF[r.unit](r.q.p95)}</small></td><td>${r.check}</td></tr>`).join("")}</tbody>`;
 })();
 
 /* ---------- 10 nurses ---------- */
@@ -504,7 +504,7 @@ const PL = D.paramLabels;
   <p>Ризик тут інший, ніж у лікарів: медсестри, які працюють «на дві лікарні», часто закривають нічні зміни. Навіть кілька тисяч людей можуть означати діри в графіках окремих відділень. ${tagA}</p>
   <p><b>Рятувальники медичні.</b> Публічних даних про їхні години ми не знайшли. Відомо лише, що в системі державного рятування поширена робота на кількох договорах. Тому оцінки немає — лише прапорець: цю групу треба виміряти першою, бо швидка допомога не має кому передати години. ${tagA}</p>
   <p><b>Фізіотерапевти.</b> Теж медична професія (62 087 працюють з пацієнтами, GUS 2024). Більшість послуг — амбулаторна реабілітація з низькими ставками; ліміт грошей недосяжний, ліміт годин зачепить одиниць. Окремо не моделюємо. ${tagA}</p>`, `
-  <p>The law covers all medical professions. But the pay limits are practically out of reach for nurses, midwives and paramedics: as far as we know, their hourly NFZ rates are several times below the ceiling of about 237 zł an hour. ${tagA} So for them only the hours cap matters: ${cw} hours a week across all facilities. ${tagF}</p>
+  <p>The law covers all medical professions. But the pay limits are practically out of reach for nurses, midwives and paramedics: as far as we know, their hourly NFZ rates are several times below the ceiling of about PLN 237 an hour. ${tagA} So for them only the hours cap matters: ${cw} hours a week across all facilities. ${tagF}</p>
   <p><b>Nurses and midwives.</b> In 2024, 219,881 nurses and 28,828 midwives worked with patients (GUS). According to the NIPiP survey (January 2023), 26.3% of nurses work 50 hours a week or more, and 10.2% work 60 or more. ${tagF} Nobody publishes how many work over 77 hours. Fitting a distribution through these two points and extending it gives ${pct(N.share_lo)} to ${pct(N.share_hi)}: roughly ${k(N.nurses[0])} to ${k(N.nurses[1])} nurses and ${fmt(N.midwives[0])} to ${fmt(N.midwives[1])} midwives. The width of the range reflects our ignorance of the tail, not precision. ${tagE}</p>
   <p>The risk here differs from physicians: nurses who work "for two hospitals" often cover night shifts. Even a few thousand people can mean gaps in the rotas of individual wards. ${tagA}</p>
   <p><b>Paramedics.</b> We found no public data on their hours. All that is known is that work on several contracts is common in the state emergency medical system. So there is no estimate — only a flag: this group should be measured first, because ambulance services have no one to hand hours to. ${tagA}</p>
@@ -580,7 +580,7 @@ const PL = D.paramLabels;
   document.getElementById("reg-t").insertAdjacentHTML("afterend", `<p class="ml-fine" style="margin-top:8px">${tr("Якість: A — реєстр або текст закону, B — офіційна статистика чи аналіз агенції, C — опитування, D — непрямі дані або література з інших країн, E — наше експертне припущення.", "Quality: A — register or text of the law, B — official statistics or agency analysis, C — survey, D — indirect data or literature from other countries, E — our expert assumption.", "Jakość: A — rejestr lub tekst ustawy, B — oficjalna statystyka lub analiza agencji, C — ankieta, D — dane pośrednie lub literatura z innych krajów, E — nasze założenie eksperckie.")}</p>`);
   document.getElementById("src-l").innerHTML = D.sources.map(s => `<li>${s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${s.t}</a>` : s.t}</li>`).join("");
   document.getElementById("method").innerHTML = D.method;
-  document.getElementById("foot").textContent = tr(`Модель: Python, ${fmt(M.meta.n_runs)} прогонів × ${fmt(M.meta.n_agents)} синтетичних лікарів (масштаб ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, код ${M.meta.git}, дані ${M.meta.data_hash}. Версія 2.5, 13.12.2026 (версія 1 зафіксована 12.12.2026).`, `Model: Python, ${fmt(M.meta.n_runs)} runs × ${fmt(M.meta.n_agents)} synthetic physicians (scale ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, code ${M.meta.git}, data ${M.meta.data_hash}. Version 2.5, 13.12.2026 (version 1 frozen on 12.12.2026).`, `Model: Python, ${fmt(M.meta.n_runs)} przebiegów × ${fmt(M.meta.n_agents)} syntetycznych lekarzy (skala ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, kod ${M.meta.git}, dane ${M.meta.data_hash}. Wersja 2.5, 13.12.2026 (wersja 1 zamrożona 12.12.2026).`);
+  document.getElementById("foot").textContent = tr(`Модель: Python, ${fmt(M.meta.n_runs)} прогонів × ${fmt(M.meta.n_agents)} синтетичних лікарів (масштаб ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, код ${M.meta.git}, дані ${M.meta.data_hash}. Версія 2.6, 13.12.2026 (версія 1 зафіксована 12.12.2026).`, `Model: Python, ${fmt(M.meta.n_runs)} runs × ${fmt(M.meta.n_agents)} synthetic physicians (scale ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, code ${M.meta.git}, data ${M.meta.data_hash}. Version 2.6, 13.12.2026 (version 1 frozen on 12.12.2026).`, `Model: Python, ${fmt(M.meta.n_runs)} przebiegów × ${fmt(M.meta.n_agents)} syntetycznych lekarzy (skala ×${r2f(M.meta.scale)}), seed ${M.meta.seed}, kod ${M.meta.git}, dane ${M.meta.data_hash}. Wersja 2.6, 13.12.2026 (wersja 1 zamrożona 12.12.2026).`);
 })();
 
 /* ---------- 06·2 disease vs hours dashboard ---------- */

@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const LANG = window.PMP_LANG || "pl";
-const tr = (u, e, p) => LANG === "en" ? (typeof e === "string" ? e.replace(/zł(?![a-ząćęłńóśźż])/g, "PLN") : e) : LANG === "pl" ? p : u;
+const tr = (u, e, p) => LANG === "en" ? (typeof e === "string" ? e.replace(/(?<![\w.,])(\d[\d,]*(?:\.\d+)?(?:\s?(?:bn|m|k|million|billion))?)\s?zł(?![a-ząćęłńóśźż])/g, "PLN $1").replace(/zł(?![a-ząćęłńóśźż])/g, "PLN") : e) : LANG === "pl" ? p : u;
 const L3 = o => (o && (o[LANG] || o.uk)) || "";
 const LOC = tr("uk-UA", "en-GB", "pl-PL");
 const N = DD.n, root = document.getElementById("dashRoot"), tip = document.getElementById("mlTip");
@@ -14,7 +14,8 @@ const fx = (v, d) => v.toLocaleString(LOC, {maximumFractionDigits: d, minimumFra
 const pct = (v, d = 1) => fx(v * 100, d) + tr(" %", "%", "%");
 const k = v => { const a = Math.abs(v); if (a >= 1000) return fx(v / 1000, a >= 10000 ? 0 : 1) + tr(" тис.", "k", " tys."); return nf.format(Math.round(v)); };
 const sig2 = v => { if (!v) return "0"; const p = Math.pow(10, Math.floor(Math.log10(Math.abs(v))) - 1); return nf.format(Math.round(v / p) * p); };
-const mln = v => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 1000 ? fx(Math.abs(v) / 1000, 1) + tr(" млрд зл", "bn zł", " mld zł") : nf.format(Math.round(Math.abs(v))) + tr(" млн зл", "m zł", " mln zł"));
+const mln = v => { const sg = v > 0 ? "+" : v < 0 ? "−" : "", a = Math.abs(v), big = a >= 1000, x = big ? fx(a / 1000, 1) : nf.format(Math.round(a));
+  return LANG === "en" ? sg + "PLN " + x + (big ? "bn" : "m") : sg + x + (big ? tr(" млрд зл", "bn zł", " mld zł") : tr(" млн зл", "m zł", " mln zł")); };
 const mo = v => fx(v, 2) + tr(" міс.", " mo", " mies.");
 const wk = v => fx(v, 1) + tr(" тиж.", " wk", " tyg.");
 const fte = v => k(v) + tr(" етатів", " FTE", " etatów");

@@ -247,7 +247,7 @@ def tmap(l):
                   en="NIL CAP 11.2025, n=631: cut hours 45%, move to private 38%, leave the public sector 22%")[l],
               nurses["note"]: dict(
                   pl="Szacunek tylko limitu godzin; stawka pielęgniarki (~50–90 zł/godz.) nie osiąga 1/20 płacy minimalnej, a miesięczny pułap 79 200 zł jest nieosiągalny.",
-                  en="Estimate of the hours cap only; a nurse's rate (~50–90 PLN/h) does not reach 1/20 of the minimum wage, and the 79,200 PLN monthly cap is out of reach.")[l]})
+                  en="Estimate of the hours cap only; a nurse's rate (~PLN 50–90/h) does not reach 1/20 of the minimum wage, and the PLN 79,200 monthly cap is out of reach.")[l]})
     return dict(sorted(m.items(), key=lambda kv: -len(kv[0])))
 TMAP = {l: tmap(l) for l in ("en", "pl")}
 import re as _re

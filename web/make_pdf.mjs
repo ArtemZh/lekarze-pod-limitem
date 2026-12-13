@@ -4,24 +4,25 @@
 //   ?lang=en in the URL → English; "medrxiv" → IMRaD edition with STRESS-ABS and ODD supplements (English only)
 import fs from "fs";
 import {abstract, MEDRXIV} from "./pdf_extra.mjs";
+import {FIX, WORDS, CITE} from "./pdf_fix.mjs";
 const [,, url, out, port = "9333", ED = "standard"] = process.argv;
 const LG = (new URL(url).searchParams.get("lang") || "pl") === "en" ? "en" : "pl";
 const S = {
-  pl: {kick: "Raport badawczy · wersja 2.5 · 13 grudnia 2026", v1: "Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09, historia wersji — rozdział 13.",
+  pl: {kick: "Raport badawczy · wersja 2.6 · 13 grudnia 2026", v1: "Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09, historia wersji — rozdział 13.",
        abs: "Streszczenie", mat: "Materiały", online: "Artykuł online z interaktywnymi wykresami", dash: "Dashboard z 1990 przebiegami modelu (z 2000 wylosowanych)",
        code: "Kod źródłowy modelu i wyniki", data: "Zbiór danych (ZIP, 26 MB)", toc: "Spis treści", shown: "Pokazano",
        calc: '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p><p><b>Przykład.</b> Lekarz ma jedną umowę cywilnoprawną z NFZ na pełny etat (167 godz. miesięcznie) po 300 zł za godzinę, czyli 50 200 zł. Limit 8 płac minimalnych na etat to 39 600 zł (ok. 237 zł za godzinę), więc za tę samą pracę dostanie o 10 600 zł mniej (−21%). Jeśli ma drugą umowę na 80 godz. po 300 zł (24 000 zł), limit dla niej liczy się proporcjonalnie do etatu: łącznie dostanie 58 532 zł zamiast 74 200 zł. Limit godzin (2 etaty) go nie obejmuje: 247 godz. to mniej niż 335.</p>',
        hint: "najedź|kliknij|przesuń", foot: "Lekarze pod limitem · symulacja skutków ustawy · 13.12.2026"},
-  en: {kick: "Research report · version 2.5 · 13 December 2026", v1: "Version 1 of 12.12.2026 remains available in the repository (tag v1-2026-12-12); list of changes — section 09, version history — section 13.",
+  en: {kick: "Research report · version 2.6 · 13 December 2026", v1: "Version 1 of 12.12.2026 remains available in the repository (tag v1-2026-12-12); list of changes — section 09, version history — section 13.",
        abs: "Abstract", mat: "Materials", online: "Online article with interactive charts", dash: "Dashboard with 1,990 model runs (of 2,000 drawn)",
        code: "Model source code and results", data: "Dataset (ZIP, 26 MB)", toc: "Contents", shown: "Shown",
        calc: '<p>The calculator is interactive and works only online: <a href="https://artemzh.github.io/lekarze-pod-limitem/?lang=en#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. You can enter your own contracts and check whether the caps apply.</p><p><b>Example.</b> A physician has one civil-law contract with an NFZ facility for a full-time post (167 hours a month) at PLN 300 per hour, i.e. PLN 50,200. The cap of 8 minimum wages per full-time post is PLN 39,600 (about PLN 237 per hour), so for the same work they receive PLN 10,600 less (−21%). With a second contract for 80 hours at PLN 300 (PLN 24,000), its cap is pro rata to the post: in total they receive PLN 58,532 instead of PLN 74,200. The hours cap (2 full-time posts) does not apply: 247 hours is less than 335.</p>',
        hint: "hover|click|drag|move the", foot: "Caps on physicians' hours and pay in Poland · simulation · 13.12.2026"}
 }[LG];
-S.ed = ED; S.absHTML = abstract(LG);
+S.ed = ED; S.absHTML = abstract(LG); S.fix = FIX[LG]; S.w = WORDS[LG]; S.cite = CITE;
 if (ED === "medrxiv") { if (LG !== "en") throw new Error("medRxiv edition is English only: add ?lang=en");
-  Object.assign(S, {kick: "Preprint · medRxiv edition · version 2.5 · 13 December 2026", foot: "Caps on physicians' hours and pay in Poland · simulation study · preprint, not peer-reviewed",
-    mx: {title: MEDRXIV.title, sub: MEDRXIV.sub, parts: MEDRXIV.parts, drop: MEDRXIV.drop, design: MEDRXIV.design, stress: MEDRXIV.stress(), odd: MEDRXIV.odd()}}); }
+  Object.assign(S, {kick: "Preprint · medRxiv edition · version 2.6 · 13 December 2026", foot: "Caps on physicians' hours and pay in Poland · simulation study · preprint, not peer-reviewed",
+    mx: {title: MEDRXIV.title, sub: MEDRXIV.sub, parts: MEDRXIV.parts, drop: MEDRXIV.drop, fit: MEDRXIV.fit, aim: MEDRXIV.aim, design: MEDRXIV.design, stress: MEDRXIV.stress(), odd: MEDRXIV.odd()}}); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const t = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(x => x.type === "page");
 const ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const pend = {};
@@ -63,14 +64,24 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
   if (S.mx) {
     // IMRaD: wrap the existing sections into parts; original numbers stay, so cross-references in the text still work
     const anchor = secs[0]; const host = anchor.parentNode;
-    const gen = {design: S.mx.design, stress: S.mx.stress, odd: S.mx.odd};
+    const gen = {design: S.mx.design, stress: S.mx.stress, odd: S.mx.odd, aim: S.mx.aim};
     let tocH = "";
     S.mx.parts.forEach(([title, ids], pi) => {
       const part = document.createElement("div"); part.className = "doc-part"; part.id = "part" + pi;
       part.innerHTML = '<h2 class="doc-parth">' + title + '</h2>'; host.insertBefore(part, anchor);
       let sub = "";
       ids.forEach(id => {
-        const lab = {design: "Study design and reporting", method: "Method in detail", stress: "S1 STRESS-ABS checklist", odd: "S2 ODD summary"}[id.slice(1)];
+        const lab = {design: "Study design and reporting", method: "Method in detail", stress: "S1 STRESS-ABS checklist", odd: "S2 ODD summary", aim: "Aim of the study", fit: S.mx.fit.title}[id.slice(1)];
+        if (id === "@fit") {
+          // results that sit in Methods sections 02 and 04 on the web page
+          const g = document.createElement("div"); g.className = "doc-gen doc-fit"; g.id = "gen-fit";
+          g.innerHTML = '<h3>' + lab + '</h3><div class="ml-prose"><p>' + S.mx.fit.note + '</p></div>'; part.appendChild(g);
+          S.mx.fit.move.forEach(sel => {
+            if (sel === "@NIL") { const h = $$("h3").find(x => /Comparison with the NIL survey/.test(x.textContent)); if (h) { const nx = h.nextElementSibling; const box = document.createElement("div"); box.className = "ml-prose"; box.appendChild(h); if (nx && nx.tagName === "P") box.appendChild(nx); g.appendChild(box); } }
+            else { const e = document.querySelector(sel)?.closest(".ml-fig"); if (e) g.appendChild(e); }
+          });
+          sub += '<li><a href="#gen-fit"><span></span>' + lab + '</a></li>'; return;
+        }
         if (id === "@method") { const m = document.getElementById("method"); const d = m && m.closest("details"); if (d) { d.id = "gen-method"; part.appendChild(d); sub += '<li><a href="#gen-method"><span></span>' + lab + '</a></li>'; } return; }
         if (id[0] === "@") { const g = document.createElement("div"); g.className = "ml-prose doc-gen"; g.id = "gen-" + id.slice(1); g.innerHTML = (id === "@design" ? "<h3>" + lab + "</h3>" : "") + gen[id.slice(1)]; part.appendChild(g); sub += '<li><a href="#gen-' + id.slice(1) + '"><span></span>' + lab + '</a></li>'; return; }
         const s = document.getElementById(id); if (!s) return; part.appendChild(s); sub += item(s);
@@ -88,16 +99,39 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
   [hero, links, lede, meta, $(".topbar"), $("#mlTip")].forEach(e => e && e.remove());
   $$(".ml-img, .ml-aifig, .ml-aitag, .hero3__img").forEach(e => e.remove());
   // interactive controls → plain text of what is shown
-  $$("select").forEach(s => { const sp = document.createElement("span"); sp.className = "doc-shown"; sp.textContent = (s.closest("label")?.querySelector("span")?.textContent || S.shown) + ": " + s.options[s.selectedIndex]?.text; s.closest("label")?.replaceWith(sp); });
-  $$(".ml-seg").forEach(g => { const on = g.querySelector('[aria-pressed="true"]'); const sp = document.createElement("span"); sp.className = "doc-shown"; sp.textContent = on ? S.shown + ": " + on.textContent : ""; g.replaceWith(sp); });
+  $$("select").forEach(s => { const lb = s.closest("label")?.querySelector("span")?.textContent; const sp = document.createElement("span"); sp.className = "doc-shown"; sp.textContent = (lb ? lb + ": " : "") + s.options[s.selectedIndex]?.text; (s.closest("label") || s).replaceWith(sp); });
+  $$(".ml-seg").forEach(g => { const on = g.querySelector('[aria-pressed="true"]'); const sp = document.createElement("span"); sp.className = "doc-shown"; sp.textContent = on ? on.textContent : ""; g.replaceWith(sp); });
+  // one static line per figure: which variant is printed, the rest is online
+  const groups = new Map(); $$(".doc-shown").forEach(sp => { const k = sp.closest(".ml-fig") || sp.parentElement; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(sp); });
+  groups.forEach((sps, k) => { const txt = sps.map(x => x.textContent.trim()).filter(Boolean).join("; "); const line = document.createElement("div"); line.className = "doc-shown";
+    line.textContent = txt ? S.w.printed + ": " + txt + " (" + S.w.other + ")." : ""; sps[0].replaceWith(line); sps.slice(1).forEach(x => x.remove());
+    $$(".ml-controls", k).forEach(c => { const t = c.textContent.trim(); if (!t || /^[^:]*:$/.test(t)) c.remove(); }); });
   $$("button, input, .ml-dash-csv").forEach(e => e.remove());
   $$("details").forEach(d => { const box = document.createElement("div"); const s = d.querySelector("summary"); if (s) { const h = document.createElement("h3"); h.textContent = s.textContent; box.appendChild(h); s.remove(); } while (d.firstChild) box.appendChild(d.firstChild); d.replaceWith(box); });
+  // interactive wording → static wording (PDF only)
+  $$("p, .ml-sub, .ml-cap, .trap, li").forEach(e => S.fix.forEach(([a, b]) => { if (e.innerHTML.includes(a)) e.innerHTML = e.innerHTML.split(a).join(b); }));
+  const foot = $("#foot"), ab = $("#about"); if (foot && ab) ab.appendChild(foot);
   // drop hover/click hints, they mean nothing on paper
   $$(".ml-sub, .ml-cap, .ml-fine, p").forEach(e => { const HR = new RegExp(S.hint, "i"); if (HR.test(e.textContent) && e.children.length < 4) {
     e.innerHTML = e.innerHTML.split(/(?<=[.;])\\s+/).filter(x => !HR.test(x)).join(" ").replace(/;\\s*$/, "."); } });
   $$(".ml-scroll").forEach(e => e.style.overflow = "visible");
+  // numbered figures and tables, in final document order
+  let nf = 0, nt = 0;
+  $$(".ml-fig").filter(f => !f.closest("[hidden]") && $(".ml-ttl", f)).forEach(f => { const isT = $("table", f) && !$("svg, canvas", f); const t = $(".ml-ttl", f);
+    t.innerHTML = '<span class="doc-fn">' + (isT ? S.w.tab + " " + (++nt) : S.w.fig + " " + (++nf)) + '.</span> ' + t.innerHTML; });
+  // numbered citations: [n] after the first mention of a source in each paragraph; numbers looked up in the source list
+  const lis = $$("#src ol li"); const num = {}, miss = [];
+  S.cite.forEach(([k, , li]) => { const re = new RegExp(li); const i = lis.findIndex(x => re.test(x.textContent)); if (i < 0) miss.push(k); else num[k] = i + 1; });
+  $$(".doc-gen").forEach(g => { g.innerHTML = g.innerHTML.replace(/\\{([^}]+)\\}/g, (m, k) => num[k] ? " [" + num[k] + "]" : m).replace(/\\] \\[/g, ", "); });
+  let nc = 0;
+  $$("section.sec p, section.sec .ml-cap, section.sec li, section.sec .trap").filter(e => !e.closest("#src") && !e.closest(".doc-gen:not(.doc-fit)") && !e.closest("[hidden]")).forEach(e => {
+    S.cite.forEach(([k, txt]) => { if (!num[k]) return; const re = new RegExp(txt); if (!re.test(e.textContent)) return;
+      const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { if (n.parentElement.closest("a, .badge, .doc-cite")) continue; const m = re.exec(n.data); if (!m) continue;
+        const after = n.splitText(m.index + m[0].length); const c = document.createElement("span"); c.className = "doc-cite"; c.textContent = " [" + num[k] + "]"; after.parentNode.insertBefore(c, after); nc++; break; } });
+  });
   document.body.classList.add("doc");
-  return {sections: $$("section.sec").length, parts: $$(".doc-part").length, svgs: $$("svg").length};
+  return {sections: $$("section.sec").length, parts: $$(".doc-part").length, figs: nf, tabs: nt, cites: nc, missing: miss};
 })()`);
 const css = fs.readFileSync(new URL("./pdf.css", import.meta.url), "utf8");
 await ev(`(() => { const s = document.createElement("style"); s.textContent = ${JSON.stringify(css)}; document.head.appendChild(s); })()`);
