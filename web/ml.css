@@ -108,3 +108,4 @@
 .hero3 .ml-aitag{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;padding:2px 6px;border-radius:4px;z-index:2}
 .ml-aifig{margin:0}
 @media print{.ml-aitag,.ml-aifig,.hero3__img{display:none!important}}
+.ml-tbl{width:100%;border-collapse:collapse;font-size:13px}.ml-tbl td{padding:5px 6px;border-bottom:1px solid var(--rule,#e5e7eb)}.ml-tbl td.n{text-align:right;font-family:var(--mono);white-space:nowrap}

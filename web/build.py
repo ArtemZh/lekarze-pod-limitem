@@ -63,6 +63,8 @@ PL = {
 }
 S_ = mc["summary"]
 S1 = json.load(open(ROOT / "results/v1/mc.json"))["summary"]
+_dp = ROOT / "results/decompose.json"
+DECOMP = json.load(open(_dp)) if _dp.exists() else None
 forecast = [
     dict(name="Лікарів, яких зачепить хоча б одна межа", unit="n", q1=S1.get("n_exposed"), q=S_["n_exposed"], check="Дані AOTMiT про оплату й зайнятість; контроль NFZ у закладах"),
     dict(name="…з них через ліміт годин", unit="n", q1=S1.get("n_exposed_hours"), q=S_["n_exposed_hours"], check="Те саме, перевищення 2 етатів"),
@@ -77,7 +79,7 @@ forecast = [
     dict(name="Новий дохід лікарів у приватному, млн зл/рік", unit="mln", q1=S1.get("doctor_private_income_mln"), q=S_["doctor_private_income_mln"], check="CBOS / GUS: витрати домогосподарств на приватні візити 2028; звіти мереж"),
     dict(name="Довша черга на кінець 2028, верхня оцінка", unit="mo", q1=S1.get("wait_added_months_2028"), q=S_["wait_added_months_2028"], check="Barometr WHC за 2028 проти 4,2 міс. (заміри X–XI 2024)"),
 ]
-registry = [dict(id=f"PRI-{i+1:02d}", key=k, text=v[3], range=f"{v[0]:g} – {v[1]:g}", grade=v[2]) for i, (k, v) in enumerate(P.PRIORS.items())]
+registry = [dict(id=f"PRI-{i+1:02d}", key=k, text=v[3], range=f"{v[0]:g} – {v[1]:g}".replace(".", ","), grade=v[2]) for i, (k, v) in enumerate(P.PRIORS.items())]
 registry = [
     dict(id="LAW-01a", key=None, text="Чи рахуються в ліміт годин приватні години поза NFZ (текст неоднозначний)", range="50 / 50", grade="A/E"),
     dict(id="LAW-04a", key=None, text="Для трудового договору частка етату = розмір договору (1,0), чергування входять в оплату", range="—", grade="E"),
@@ -118,7 +120,7 @@ sources = [
     dict(t="NIL OSAI: Mapy zdrowia 2017 — raport ogólny (234,3 godz./mies. z dyżurami)", url="https://nil.org.pl/uploaded_files/1575629862_mapy-2017-raport-ogolny-v1.pdf"),
     dict(t="prawo.pl: Ile pracują lekarze (raport «Lekarz przyszłości», NIL i Uczelnia Łazarskiego, 2022)", url="https://www.prawo.pl/zdrowie/ile-pracuja-lekarze-gdzie-pracuja-lekarze,517891.html"),
     dict(t="Bankier: Barometr WHC — середня черга 4,2 міс. (заміри X–XI 2024)", url="https://www.bankier.pl/wiadomosc/Kolejki-do-lekarzy-w-Polsce-najdluzsze-od-2012-roku-8871627.html"),
-    dict(t="Termedia: витрати NFZ на онкологічні послуги у 2025 році — 26,8 млрд зл, з них лікарні 22,5 млрд (МОЗ)", url="https://www.termedia.pl/mz/Naklady-na-leczenie-onkologiczne-ile-NFZ-wydal-w-2025-r-,66366.html"),
+    dict(t="Termedia / Menedżer Zdrowia, 11.03.2026: фінансування NFZ онкологічного лікування у 2025 році — 26,8 млрд зл, у лікарнях понад 22,5 млрд (МОЗ, підкомісія Сейму)", url="https://www.termedia.pl/mz/Naklady-na-leczenie-onkologiczne-ile-NFZ-wydal-w-2025-r-,66366.html"),
     dict(t="GitHub ppatrzyk/polska-geojson — межі воєводств для карти (спрощено)", url="https://github.com/ppatrzyk/polska-geojson"),
     dict(t="Сейм РП, друк 3157 — урядовий проєкт з обґрунтуванням і OSR (2026)", url="https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3157"),
     dict(t="Сейм РП, друк 3193 і 3193-A — звіт комісії й поправки (2026)", url="https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=3193"),
@@ -157,6 +159,7 @@ sources = [
     dict(t="Forsal, 15.07.2025: prezes AOTMiT — 450–500 lekarzy powyżej 100 tys. zł w przeliczeniu na etat", url="https://forsal.pl/praca/wynagrodzenia/artykuly/9841128,ile-zarabiaja-lekarze-niektorzy-nawet-ponad-100-tys-zl-miesiecznie.html"),
     dict(t="Money.pl / PAP, 11.12.2026: ustawa przygotowana po ujawnieniu nieprawidłowości w Warszawskim Szpitalu Południowym", url="https://www.money.pl/gospodarka/ustawa-o-zarobkach-lekarzy-podpisana-ministra-zdrowia-to-wazny-krok-7360527436843488a.html"),
     dict(t="Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych, art. 32a — karta DiLO: 28 dni diagnostyki wstępnej, 21 dni pogłębionej", url="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20042102135"),
+    dict(t="Narodowy Portal Onkologiczny: karta DiLO — do diagnozy nie więcej niż 7 tygodni (10.05.2025)", url="https://onkologia.pacjent.gov.pl/pl/pacjent/podejrzenie/dostalem-am-karte-dilo-i-co-dalej"),
     dict(t="Irish Times, 31.12.2024: more than 60% of consultants on the public-only contract (end of November 2024)", url="https://www.irishtimes.com/health/2024/12/31/public-hospitals-made-almost-390m-from-private-patients-last-year"),
     dict(t="HSE: Medical Workforce Analysis Report 2024–2025 (POCC23 ~55% of consultants, XII 2024)", url="https://www.hse.ie/eng/staff/leadership-education-development/met/plan/medical-workforce-analysis-report-2024-2025.pdf"),
 ]
@@ -196,7 +199,7 @@ def texts(lang):
     rg = [dict(r, text=I.REG_FIXED[lang][i]) if i < nfix else dict(r, text=I.PRIOR[lang][r["key"]]) for i, r in enumerate(registry)]
     VAR = {"en": "variants", "pl": "warianty"}[lang]
     rg = [dict(r, range=r["range"].replace("варіанти", VAR)) for r in rg]
-    rg = [dict(r, range=r["range"].replace(",", ".")) if lang == "en" else r for r in rg]
+    rg = [dict(r, range=r["range"].replace(",", ".")) if lang == "en" else dict(r, range=r["range"].replace(".", ",")) for r in rg]
     assert not any("\u0400" <= ch <= "\u04ff" for r in rg for ch in r["range"] + r["text"]), lang
     src = []
     for x in sources:
@@ -215,7 +218,7 @@ pm = json.load(open(ROOT / "results/private_market.json"))
 pm = dict(pm, players=[{k: v for k, v in r.items() if not k.startswith("runs_") and k != "note"} for r in pm["players"]])  # notes: app.js, per language
 pm.pop("runs_2028_market", None)
 pm["meta"] = {k: v for k, v in pm["meta"].items() if k != "priors"}
-shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash, pm=pm,
+shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash, pm=pm, decomp=DECOMP,
               law=dict(mw=law.min_wage, ft=law.ft_hours, hours_cap=law.hours_cap, hourly=law.hourly_base_cap))
 DL = dict(shared=shared, **{l: texts(l) for l in LANGS})
 for l in LANGS:

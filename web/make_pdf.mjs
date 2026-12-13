@@ -43,7 +43,7 @@ const info = await ev(`(() => {
   const main = $("main") || document.body;
   main.prepend(toc); main.prepend(tp);
   const calc = $("#calc");
-  if (calc) { const h = $("h2", calc); calc.innerHTML = (h ? h.outerHTML : "") + '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p>'; }
+  if (calc) { const h = $("h2", calc); calc.innerHTML = (h ? h.outerHTML : "") + '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p><p><b>Przykład.</b> Lekarz ma jedną umowę cywilnoprawną z NFZ na pełny etat (167 godz. miesięcznie) po 300 zł za godzinę, czyli 50 200 zł. Limit 8 płac minimalnych na etat to 39 600 zł (ok. 237 zł za godzinę), więc za tę samą pracę dostanie o 10 600 zł mniej (−21%). Jeśli ma drugą umowę na 80 godz. po 300 zł (24 000 zł), limit dla niej liczy się proporcjonalnie do etatu: łącznie dostanie 58 532 zł zamiast 74 200 zł. Limit godzin (2 etaty) go nie obejmuje: 247 godz. to mniej niż 335.</p>'; }
   [hero, links, lede, meta, $(".topbar"), $("#mlTip")].forEach(e => e && e.remove());
   $$(".ml-img, .ml-aifig, .ml-aitag, .hero3__img").forEach(e => e.remove());
   // interactive controls → plain text of what is shown

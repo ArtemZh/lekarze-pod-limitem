@@ -14,8 +14,9 @@ const tip = document.getElementById("mlTip");
 function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 270); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; }
 function hideTip(){ tip.style.opacity = 0; }
 const _cv = document.createElement("canvas").getContext("2d");
-const tw = (t, px=12) => { _cv.font = `${px}px Inter, sans-serif`; return _cv.measureText(t).width; };
+const tw = (t, px=12) => { _cv.font = `${px}px Inter, sans-serif`; return _cv.measureText(t).width * 1.1; };  // 10% margin: print fonts run wider
 const LM = (labels, w, px=12, cap=.5) => Math.min(Math.max(...labels.map(t => tw(t, px))) + 14, w*cap);
+const locPl = v => LOC.startsWith("pl") ? v.replace(/ie$/, "im") : v;
 const fit = (t, max, px=12) => { if (tw(t,px) <= max) return t; while (t.length > 3 && tw(t+"…",px) > max) t = t.slice(0,-1); return t + "…"; };
 const W = el => Math.max(280, document.getElementById(el).clientWidth);
 const tagE = `<span class="badge est">${tr("оцінка","estimate","szacunek")}</span>`, tagF = `<span class="badge fact">${tr("факт","fact","fakt")}</span>`, tagA = `<span class="badge disp">${tr("припущення","assumption","założenie")}</span>`;
@@ -320,7 +321,7 @@ dotRange("voiv-dens", VV, r => r.pop_per_doc, r => r.name, v => fmt(v), cssv("--
     [tr("Лікарі: дохід з NFZ","Doctors: NFZ income","Lekarze: dochód z NFZ"), S.doctor_nfz_income_mln],
     [tr("Лікарі: новий дохід у приватному (те, що оплатять пацієнти)","Doctors: new private income (what patients pay for)","Lekarze: nowy dochód prywatny (to, co opłacą pacjenci)"), S.doctor_private_income_mln],
     ...(D.pm && D.pm.market ? [[tr("Пацієнти: власні витрати на приватні візити","Patients: out-of-pocket spending on private visits","Pacjenci: wydatki z własnej kieszeni na prywatne wizyty"), (q => ({p5: -q.p95, p50: -q.p50, p95: -q.p5}))(D.pm.market["2028"].new_private_mln)]] : []),
-    [tr("Заклади: зміна витрат на лікарів (з заміною)","Providers: change in doctor costs (with replacement)","Placówki: zmiana kosztów lekarzy (z zastępstwami)"), S.provider_cost_mln_2028],
+    [tr("Заклади або NFZ: менше виплат лікарям (із заміною)","Providers or NFZ: less paid to doctors (with replacement)","Placówki lub NFZ: mniej wypłat lekarzom (z zastępstwami)"), S.provider_cost_mln_2028],
   ];
   const w = W("money"), rowH = 54, m = {l: LM(items.map(i=>i[0]), W("money"), 12, .45), r: 20}, h = items.length*rowH + 30;
   const svg = d3.select("#money").append("svg").attr("width", w).attr("height", h);
@@ -421,7 +422,7 @@ const PL = D.paramLabels;
   const w = W("tornado"), rowH = 26, m = {l: LM(pr.map(([k])=>PL[k]||k), W("tornado"), 11.5, .55), r: 20}, h = pr.length*rowH + 30;
   const svg = d3.select("#tornado").append("svg").attr("width", w).attr("height", h);
   const x = d3.scaleLinear().domain([-1,1]).range([m.l, w-m.r]);
-  svg.append("g").attr("class","ax").attr("transform",`translate(0,${h-22})`).call(d3.axisBottom(x).ticks(5));
+  svg.append("g").attr("class","ax").attr("transform",`translate(0,${h-22})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => v.toLocaleString(LOC)));
   svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h-22).attr("stroke", cssv("--rule"));
   pr.forEach(([key, v], i) => { const y = 6 + i*rowH;
     svg.append("text").attr("x", m.l-8).attr("y", y+12).attr("text-anchor","end").attr("font-size", 11.5).text(fit(PL[key] || key, m.l-10, 11.5));
@@ -799,11 +800,36 @@ const PL = D.paramLabels;
     const lead = document.getElementById("dash-lead");
     if (lead && !lead.dataset.done){
       const cands = DS.pairs.filter(q => q.main && q.has_gap).map(q => { const top = q.rows.slice().sort((a, b) => b.k9.p50 - a.k9.p50)[0]; return [q, top]; }).sort((a, b) => b[1].k9.p50 - a[1].k9.p50)[0];
-      if (cands){ const [q, t] = cands; lead.innerHTML = tr(`Найбільший розрив у 2028 році серед головних пар — <b>${NAMES[q.id][0].toLowerCase()}</b> у воєводстві <b>${t.v}</b>: ${n2(t.k9.p50)} (до закону ${n2(t.k8)}). Оберіть хворобу й воєводство, щоб побачити решту.`, `The largest gap in 2028 among the main pairs is <b>${NAMES[q.id][0].toLowerCase()}</b> in <b>${t.v}</b>: ${n2(t.k9.p50)} (before the law ${n2(t.k8)}). Pick a disease and a voivodeship to see the rest.`, `Największa luka w 2028 roku wśród głównych par to <b>${NAMES[q.id][0].toLowerCase()}</b> w województwie <b>${t.v}</b>: ${n2(t.k9.p50)} (przed ustawą ${n2(t.k8)}). Wybierz chorobę i województwo, by zobaczyć resztę.`) + " " + tagE; lead.dataset.done = 1; }
+      if (cands){ const [q, t] = cands; lead.innerHTML = tr(`Найбільший розрив у 2028 році серед головних пар — <b>${NAMES[q.id][0].toLowerCase()}</b> у воєводстві <b>${t.v}</b>: ${n2(t.k9.p50)} (до закону ${n2(t.k8)}). Оберіть хворобу й воєводство, щоб побачити решту.`, `The largest gap in 2028 among the main pairs is <b>${NAMES[q.id][0].toLowerCase()}</b> in <b>${t.v}</b>: ${n2(t.k9.p50)} (before the law ${n2(t.k8)}). Pick a disease and a voivodeship to see the rest.`, `Największa luka w 2028 roku wśród głównych par to <b>${NAMES[q.id][0].toLowerCase()}</b> w województwie <b>${locPl(t.v)}</b>: ${n2(t.k9.p50)} (przed ustawą ${n2(t.k8)}). Wybierz chorobę i województwo, by zobaczyć resztę.`) + " " + tagE; lead.dataset.done = 1; }
     }
   }
   draw();
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+})();
+
+/* ---------- v2.1: rate share, v1→v2 decomposition, typography ---------- */
+(function(){
+  if (S.loss_rate_mln && S.doctor_nfz_income_mln) { const sh = S.loss_rate_mln.p50 / S.doctor_nfz_income_mln.p50;
+    document.querySelectorAll(".js-rate-share").forEach(el => el.textContent = tr("близько ", "about ", "około ") + pct(sh, 0)); }
+  const DC = D.decomp, host = document.getElementById("decomp");
+  if (DC && host) {
+    const rows = [
+      [tr("Версія 2 (усі зміни)", "Version 2 (all changes)", "Wersja 2 (wszystkie zmiany)"), DC.v2],
+      [tr("без розриву «намір → дія»", "no intent–action gap", "bez luki „zamiar → działanie”"), DC.intent],
+      [tr("…і без повернення непроданих годин у NFZ", "…and no return of unsold hours to the NFZ", "…i bez powrotu niesprzedanych godzin do NFZ"), DC.unsold],
+      [tr("…і без субпідряду в діагностиці", "…and no subcontracting in diagnostics", "…i bez podwykonawstwa w diagnostyce"), DC.subcontract],
+      [tr("…і без окремої ставки «за процедуру»", "…and no separate per-procedure rate", "…i bez osobnej stawki „za procedurę”"), DC.pct],
+      [tr("Версія 1 (12.12.2026)", "Version 1 (12.12.2026)", "Wersja 1 (12.12.2026)"), DC.v1],
+    ];
+    host.innerHTML = `<table class="ml-tbl"><tbody>${rows.map(([l, q], i) => `<tr${i === 0 || i === rows.length - 1 ? ' style="font-weight:600"' : ""}><td>${l}</td><td class="n">${pct(q.p50)}</td><td class="n" style="color:var(--ink-3)">${pct(q.p5)} – ${pct(q.p95)}</td></tr>`).join("")}</tbody></table>
+      <div class="ml-cap">${tr(`${fmt(DC.meta.n_runs)} прогонів × ${fmt(DC.meta.n_agents)} лікарів, ті самі параметри й зерна для кожного рядка. Решта різниці між останнім рядком і версією 1 — калібрування, відкидання прогонів і кількість агентів.`, `${fmt(DC.meta.n_runs)} runs × ${fmt(DC.meta.n_agents)} doctors, the same parameters and seeds for every row. The rest of the gap between the last row and version 1 is calibration, run rejection and the number of agents.`, `${fmt(DC.meta.n_runs)} przebiegów × ${fmt(DC.meta.n_agents)} lekarzy, te same parametry i ziarna w każdym wierszu. Reszta różnicy między ostatnim wierszem a wersją 1 to kalibracja, odrzucanie przebiegów i liczba agentów.`)} ${tagE}</div>`;
+  }
+  // "13 tys.." → "13 tys." where a number ending in an abbreviation meets the sentence's full stop
+  const fix = () => { const wk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+    while ((n = wk.nextNode())) { if (/(tys|mln|mld|тис|млн|млрд|mies|tyg|міс|тиж)\.$/.test(n.textContent)) { const nx = n.nextSibling || n.parentNode.nextSibling;
+        const t = nx && nx.nodeType === 3 ? nx : (nx && nx.firstChild && nx.firstChild.nodeType === 3 ? null : null); if (t && t.textContent.startsWith(".")) t.textContent = t.textContent.slice(1); }
+      n.textContent = n.textContent.replace(/(tys|mln|mld|тис|млн|млрд)\.\./g, "$1."); } };
+  fix(); setTimeout(fix, 1500);
 })();
 
 })();

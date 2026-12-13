@@ -28,14 +28,16 @@ Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycz
 | Nowy dochód prywatny lekarzy (opłacony przez pacjentów) | 1,3 mld zł | 0,6–2,8 mld zł | 4,8 mld zł* |
 | Mediana straty objętego lekarza | 17% wynagrodzenia z NFZ | 12–31% | — |
 | Dłuższa kolejka do specjalisty do końca 2028 (górny szacunek) | 0,4 mies. | 0,2–0,8 mies. | 0,6 mies. |
-| Dodatkowe opóźnienie diagnostyki raka | 0,4 tyg. | 0,2–1,0 tyg. | 0,6 tyg. |
-| Dodatkowe zgony na nowotwory, roczna kohorta | hipoteza, bez jednej liczby | kilkadziesiąt – kilkaset | ok. 180 |
+| Dodatkowe opóźnienie diagnostyki raka | 0,3 tyg. | 0,05–0,8 tyg. | 0,6 tyg. |
+| Dodatkowe zgony na nowotwory, roczna kohorta | hipoteza, bez jednej liczby | kilkanaście – ok. 250 | ok. 180 |
 | Nowe pieniądze w sektorze prywatnym, 2028 | 2,3 mld zł | 1,1–5,2 mld zł | 3,3 mld zł |
 | Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł | +45 mln zł |
 
 \* W wersji 1 była to wartość godzin, które lekarze chcieliby sprzedać, a nie to, co zapłacą pacjenci.
 
-**Co zmieniła recenzja (wersja 2):** poprawione podwójne liczenie straty u lekarzy objętych łącznym pułapem 16 płac minimalnych; dochód prywatny ograniczony popytem pacjentów (część niesprzedanych godzin wraca do NFZ); kalibracja przez szukanie pierwiastka i odrzucanie przebiegów (history matching); luka zamiar → działanie; umowy „za procedurę”; podwykonawstwo w radiologii i patomorfologii jako niepewność prawna; onkologia przez diagnostykę (ścieżka DiLO) i kohorta bez C44 (166 491); mapa z przełącznikiem bez założenia regionalnego; tabela prognozy z kolumnami v1 i v2; oświadczenie o autorach i użyciu AI; ilustracje AI tylko na stronie, z podpisem.
+**Skąd spadek z 5,1% do 3,6%:** prawie w całości z nowego założenia „zamiar → działanie” (bez niego 5,0%); rozkład w `results/decompose.json` i w rozdziale 09.
+
+**Co zmieniła recenzja (wersja 2):** poprawione podwójne liczenie straty u lekarzy objętych łącznym pułapem 16 płac minimalnych; dochód prywatny ograniczony popytem pacjentów (część niesprzedanych godzin wraca do NFZ); kalibracja przez szukanie pierwiastka i odrzucanie przebiegów (history matching); luka zamiar → działanie; umowy „za procedurę”; podwykonawstwo w radiologii i patomorfologii jako niepewność prawna; onkologia przez diagnostykę (ścieżka DiLO, z pierwszeństwem pacjentów z kartą) i kohorta bez C44 (166 491); mapa z przełącznikiem bez założenia regionalnego; tabela prognozy z kolumnami v1 i v2; oświadczenie o autorach i użyciu AI; ilustracje AI tylko na stronie, z podpisem.
 
 „Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. Większość z 31 parametrów to założenia autorów (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
 
