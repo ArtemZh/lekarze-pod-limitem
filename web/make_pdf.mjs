@@ -8,12 +8,12 @@ import {FIX, WORDS, CITE} from "./pdf_fix.mjs";
 const [,, url, out, port = "9333", ED = "standard"] = process.argv;
 const LG = (new URL(url).searchParams.get("lang") || "pl") === "en" ? "en" : "pl";
 const S = {
-  pl: {kick: "Raport badawczy · wersja 2.8 · 13 grudnia 2026", v1: "Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09, historia wersji — rozdział 13.",
+  pl: {kick: "Raport badawczy · wersja 2.9 · 13 grudnia 2026", v1: "",
        abs: "Streszczenie", mat: "Materiały", online: "Artykuł online z interaktywnymi wykresami", dash: "Dashboard z 1990 przebiegami modelu (z 2000 wylosowanych)",
        code: "Kod źródłowy modelu i wyniki", data: "Zbiór danych (ZIP, 26 MB)", toc: "Spis treści", shown: "Pokazano",
        calc: '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p><p><b>Przykład.</b> Lekarz ma jedną umowę cywilnoprawną z NFZ na pełny etat (167 godz. miesięcznie) po 300 zł za godzinę, czyli 50 200 zł. Limit 8 płac minimalnych na etat to 39 600 zł (ok. 237 zł za godzinę), więc za tę samą pracę dostanie o 10 600 zł mniej (−21%). Jeśli ma drugą umowę na 80 godz. po 300 zł (24 000 zł), limit dla niej liczy się proporcjonalnie do etatu: łącznie dostanie 58 532 zł zamiast 74 200 zł. Limit godzin (2 etaty) go nie obejmuje: 247 godz. to mniej niż 335.</p>',
        hint: "najedź|kliknij|przesuń", foot: "Lekarze pod limitem · symulacja skutków ustawy · 13.12.2026"},
-  en: {kick: "Research report · version 2.8 · 13 December 2026", v1: "Version 1 of 12.12.2026 remains available in the repository (tag v1-2026-12-12); list of changes — section 09, version history — section 13.",
+  en: {kick: "Research report · version 2.9 · 13 December 2026", v1: "",
        abs: "Abstract", mat: "Materials", online: "Online article with interactive charts", dash: "Dashboard with 1,990 model runs (of 2,000 drawn)",
        code: "Model source code and results", data: "Dataset (ZIP, 26 MB)", toc: "Contents", shown: "Shown",
        calc: '<p>The calculator is interactive and works only online: <a href="https://artemzh.github.io/lekarze-pod-limitem/?lang=en#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. You can enter your own contracts and check whether the caps apply.</p><p><b>Example.</b> A physician has one civil-law contract with an NFZ facility for a full-time post (167 hours a month) at PLN 300 per hour, i.e. PLN 50,200. The cap of 8 minimum wages per full-time post is PLN 39,600 (about PLN 237 per hour), so for the same work they receive PLN 10,600 less (−21%). With a second contract for 80 hours at PLN 300 (PLN 24,000), its cap is pro rata to the post: in total they receive PLN 58,532 instead of PLN 74,200. The hours cap (2 full-time posts) does not apply: 247 hours is less than 335.</p>',
@@ -21,7 +21,7 @@ const S = {
 }[LG];
 S.ed = ED; S.absHTML = abstract(LG); S.fix = FIX[LG]; S.w = WORDS[LG]; S.cite = CITE;
 if (ED === "medrxiv") { if (LG !== "en") throw new Error("medRxiv edition is English only: add ?lang=en");
-  Object.assign(S, {kick: "Preprint · medRxiv edition · version 2.8 · 13 December 2026", foot: "Caps on physicians' hours and pay in Poland · simulation study · preprint, not peer-reviewed",
+  Object.assign(S, {kick: "Preprint · medRxiv edition · version 2.9 · 13 December 2026", foot: "Caps on physicians' hours and pay in Poland · simulation study · preprint, not peer-reviewed",
     mx: {title: MEDRXIV.title, sub: MEDRXIV.sub, parts: MEDRXIV.parts, drop: MEDRXIV.drop, fit: MEDRXIV.fit, aim: MEDRXIV.aim, design: MEDRXIV.design, stress: MEDRXIV.stress(), odd: MEDRXIV.odd()}}); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const t = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(x => x.type === "page");
@@ -50,7 +50,7 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
   const au = $("#about p");
   tp.innerHTML = '<div class="doc-kick">' + S.kick + '</div>'
     + '<h1>' + (S.mx ? S.mx.title : $("h1", hero).textContent) + '</h1><p class="doc-sub">' + (S.mx ? S.mx.sub : $(".hero3__sub", hero).textContent) + '</p>'
-    + (au ? '<div class="doc-abs">' + au.outerHTML + '<p class="doc-meta">' + S.v1 + '</p></div>' : '')
+    + (au ? '<div class="doc-abs">' + au.outerHTML + (S.v1 ? '<p class="doc-meta">' + S.v1 + '</p>' : '') + '</div>' : '')
     + '<div class="doc-abs"><div class="doc-h">' + S.abs + '</div>' + S.absHTML + '</div>'
     + '<div class="doc-meta">' + meta.textContent + '</div>'
     + '<div class="doc-links"><div class="doc-h">' + S.mat + '</div><ul>'

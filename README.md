@@ -7,7 +7,7 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
-Stan danych: 30.11–12.12.2026. **Wersja 2.8 z 13.12.2026, po recenzji.** Wersja 1 z 12.12.2026 miała dwa błędy poprawione w wersji 2; zostaje w repozytorium: tag [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12), wyniki w `results/v1/`.
+Stan danych: 30.11–12.12.2026. **Wersja 2.9 z 13.12.2026** (tag [`v2.9`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.9)).
 
 Autorzy: Artem Zh. i Anton. Niezależne badanie, bez finansowania i bez konfliktu interesów. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
@@ -33,14 +33,9 @@ Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycz
 | Nowe pieniądze w sektorze prywatnym, 2028 | 2,3 mld zł | 1,1–5,2 mld zł |
 | Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł |
 
-
-**Wersje i tagi.** Każda opublikowana wersja ma własny numer i tag: `v1-2026-12-12` (prognoza zamrożona), [`v2.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.0) (pierwsza runda recenzji), [`v2.1`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.1) (druga: rozkład spadku, NFZ, DiLO od ~0), [`v2.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.2) (trzecia: źródła DiLO, 26,8 mld zł jako refundacja, 1990 z 2000 przebiegów), [`v2.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.3) (czwarta: numeracja wersji, dashboard 1990 przebiegów w PDF, rozporządzenie AOS cytowane jako t.j. Dz.U. 2016 poz. 357 ze zm.), [`v2.4`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.4) (przygotowanie preprintu: oświadczenia o komisji etycznej i dostępności danych, PDF po angielsku `exports/caps-physicians-poland-en.pdf`), [`v2.5`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.5) (piąta: abstrakt strukturalny w PDF, korekta wersji angielskiej i nowy tytuł EN, licencja, wydanie IMRaD dla medRxiv z listą STRESS-ABS i podsumowaniem ODD `exports/caps-physicians-poland-medrxiv.pdf`), [`v2.6`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.6) (szósta: objaśnienie etykiet, statyczne podpisy w PDF, numeracja rycin, tabel i odwołań [n], cel badania i schemat modelu w wydaniu medRxiv, wyniki z Metod przeniesione do Results, `requirements.txt`), [`v2.7`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.7) (redakcja językowa PL, EN i UK skillem Humanizer, bez zmian treści i liczb), [`v2.8`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.8) (tabela prognozy tylko z poprawionym modelem; wersja 1 zostaje pod tagiem). Liczby modelu w 2.1–2.8 są te same.
-
 **Licencja.** Kod: MIT (`LICENSE`). Tekst, wykresy i dane pochodne: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); pliki źródłowe na pierwotnych warunkach.
 
-**Skąd spadek z 5,1% do 3,6%:** prawie w całości z nowego założenia „zamiar → działanie” (bez niego 5,0%); rozkład w `results/decompose.json` i w rozdziale 09.
-
-**Co zmieniła recenzja (wersja 2):** poprawione podwójne liczenie straty u lekarzy objętych łącznym pułapem 16 płac minimalnych; dochód prywatny ograniczony popytem pacjentów (część niesprzedanych godzin wraca do NFZ); kalibracja przez szukanie pierwiastka i odrzucanie przebiegów (history matching); luka zamiar → działanie; umowy „za procedurę”; podwykonawstwo w radiologii i patomorfologii jako niepewność prawna; onkologia przez diagnostykę (ścieżka DiLO, z pierwszeństwem pacjentów z kartą) i kohorta bez C44 (166 491); mapa z przełącznikiem bez założenia regionalnego; tabela prognozy z kolumnami v1 i v2; oświadczenie o autorach i użyciu AI; ilustracje AI tylko na stronie, z podpisem.
+**Najważniejsze założenie:** luka „zamiar → działanie” najbardziej przesuwa wynik (bez niej utrata godzin w 2028 wynosi 5,0%); rozkład w `results/decompose.json` i w rozdziale 09.
 
 „Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. Większość z 31 parametrów to założenia autorów (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
 
@@ -53,7 +48,7 @@ Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sekto
 | `model/` | Model: `legal.py` (reguły ustawy), `params.py` (parametry, zakresy, źródła), `simulate.py` (jeden przebieg), `run_mc.py` (2000 przebiegów, wrażliwość Sobola, zbieżność), `private_index.py` (indeks rynku prywatnego z RPWDL), `private_market.py` (sieci prywatne: przychody i zysk) |
 | `dash/` | Rozdział „Gdzie chorób dużo, a godzin mało”: pobieranie otwartych danych (NFZ, GUS BDL, KRN, MZ) i 15 par choroba → specjalność; `nfz_players.py` — umowy NFZ 2025 sieci prywatnych |
 | `data/` | Zrzuty danych źródłowych (druki Sejmu i Senatu, CRL, NIL, AOTMiT, granice województw). `data/raw/dash/` i `data/raw/rpwdl/` (dane osobowe z RPWDL — zapisujemy tylko zagregowane liczby) nie są w repozytorium — adresy i sumy sha256 są w `MANIFEST.json` |
-| `results/` | Wyniki modelu: `mc.json`, `runs.csv` (przebiegi × wskaźniki), `v1/` (zamrożone wyniki wersji 1), `runs_breakdown.json` (specjalności i województwa w każdym przebiegu), `dash.json`, `nurses.json` |
+| `results/` | Wyniki modelu: `mc.json`, `runs.csv` (przebiegi × wskaźniki), `v1/` (wyniki pierwszej, wycofanej wersji), `runs_breakdown.json` (specjalności i województwa w każdym przebiegu), `dash.json`, `nurses.json` |
 | `web/` | Tekst artykułu (`body.pl.html`), wykresy (`app.js`, `dash-app.js`), style, skrypty budowania |
 | `docs/` | Gotowe strony (GitHub Pages): `index.html` — artykuł, `dashboard.html` — dashboard |
 | `datasets/` | Spis wszystkich plików danych (`INDEX.csv`, `README.md`); same pliki — w archiwum na Google Drive |
