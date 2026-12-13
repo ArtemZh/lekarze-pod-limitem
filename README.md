@@ -7,7 +7,7 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
-Stan danych: 30.11–12.12.2026. **Wersja 2 z 13.12.2026, po recenzji.** Wersja 1 z 12.12.2026 jest zamrożona: tag [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12), wyniki w `results/v1/`.
+Stan danych: 30.11–12.12.2026. **Wersja 2.3 z 13.12.2026, po recenzji.** Wersja 1 z 12.12.2026 jest zamrożona: tag [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12), wyniki w `results/v1/`.
 
 Autorzy: Artem Zh. i Anton. Niezależne badanie, bez finansowania i bez konfliktu interesów. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
@@ -35,7 +35,7 @@ Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycz
 
 \* W wersji 1 była to wartość godzin, które lekarze chcieliby sprzedać, a nie to, co zapłacą pacjenci.
 
-**Wersja 2.1 (13.12.2026, druga runda recenzji):** źródła terminów DiLO (pacjent.gov.pl, rozporządzenie MZ § 6a, NFZ 22.04.2026), 26,8 mld zł opisane jako refundacja leczenia onkologicznego, liczba przebiegów 1990 z 2000.
+**Wersje i tagi.** Każda opublikowana wersja ma własny numer i tag: `v1-2026-12-12` (prognoza zamrożona), [`v2.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.0) (pierwsza runda recenzji), [`v2.1`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.1) (druga: rozkład spadku, NFZ, DiLO od ~0), [`v2.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.2) (trzecia: źródła DiLO, 26,8 mld zł jako refundacja, 1990 z 2000 przebiegów), [`v2.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.3) (czwarta: numeracja wersji, dashboard 1990 przebiegów w PDF, rozporządzenie AOS cytowane jako t.j. Dz.U. 2016 poz. 357 ze zm.). Liczby modelu w 2.1–2.3 są te same.
 
 **Skąd spadek z 5,1% do 3,6%:** prawie w całości z nowego założenia „zamiar → działanie” (bez niego 5,0%); rozkład w `results/decompose.json` i w rozdziale 09.
 

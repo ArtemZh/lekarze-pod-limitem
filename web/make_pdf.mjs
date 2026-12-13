@@ -28,14 +28,14 @@ const info = await ev(`(() => {
   // title page
   const tp = document.createElement("div"); tp.className = "doc-title";
   const au = $("#about p");
-  tp.innerHTML = '<div class="doc-kick">Raport badawczy · wersja 2 po recenzji · 13 grudnia 2026</div>'
+  tp.innerHTML = '<div class="doc-kick">Raport badawczy · wersja 2.3 · 13 grudnia 2026</div>'
     + '<h1>' + $("h1", hero).textContent + '</h1><p class="doc-sub">' + $(".hero3__sub", hero).textContent + '</p>'
-    + (au ? '<div class="doc-abs">' + au.outerHTML + '<p class="doc-meta">Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09.</p></div>' : '')
+    + (au ? '<div class="doc-abs">' + au.outerHTML + '<p class="doc-meta">Wersja 1 z 12.12.2026 pozostaje dostępna w repozytorium (tag v1-2026-12-12); lista zmian — rozdział 09, historia wersji — rozdział 13.</p></div>' : '')
     + '<div class="doc-abs"><div class="doc-h">Streszczenie</div>' + lede.outerHTML + '</div>'
     + '<div class="doc-meta">' + meta.textContent + '</div>'
     + '<div class="doc-links"><div class="doc-h">Materiały</div><ul>'
     + '<li>Artykuł online z interaktywnymi wykresami: <a href="https://artemzh.github.io/lekarze-pod-limitem/">artemzh.github.io/lekarze-pod-limitem</a></li>'
-    + '<li>Dashboard z 2000 przebiegami modelu: <a href="https://artemzh.github.io/lekarze-pod-limitem/dashboard.html">artemzh.github.io/lekarze-pod-limitem/dashboard.html</a></li>'
+    + '<li>Dashboard z 1990 przebiegami modelu (z 2000 wylosowanych): <a href="https://artemzh.github.io/lekarze-pod-limitem/dashboard.html">artemzh.github.io/lekarze-pod-limitem/dashboard.html</a></li>'
     + '<li>Kod źródłowy modelu i wyniki: <a href="https://github.com/ArtemZh/lekarze-pod-limitem">github.com/ArtemZh/lekarze-pod-limitem</a></li>'
     + '<li>Zbiór danych (ZIP, 26 MB): <a href="https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing">Google Drive, datasets.zip</a></li></ul></div>';
   const toc = document.createElement("nav"); toc.className = "doc-toc";
