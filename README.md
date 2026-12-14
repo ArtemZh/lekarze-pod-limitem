@@ -7,7 +7,7 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
-Stan danych: 30.11–12.12.2026. **Wersja raportu 3.2 z 14.12.2026** (tag [`v3.2`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.2)). Prognoza v3.0 bez zmian (tag [`v3.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.0)); wersje 3.1–3.2 poprawiają tekst po recenzjach ASTRA 4 i ASTRA 5, kod i diagnostyka — commit 290df27, kontrola wag — `results/weighted_check.json`.
+Stan danych: 30.11–12.12.2026. **Wersja raportu 3.3 z 14.12.2026** (tag [`v3.3`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.3)). Prognoza v3.0 bez zmian (tag [`v3.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.0)); wersje 3.1–3.3 poprawiają tekst po recenzjach ASTRA 4, ASTRA 5 i ASTRA 6, kod i diagnostyka — commit 290df27, kontrola wag — `results/weighted_check.json`.
 
 Autorzy: Artem Zh. i Anton. Niezależne badanie. Finansowanie: brak. Konflikt interesów: brak. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
