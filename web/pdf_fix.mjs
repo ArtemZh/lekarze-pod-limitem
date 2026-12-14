@@ -4,7 +4,7 @@
 export const FIX = {
   en: [
     ["The switch changes the unknown joint structure:", "The figure shows structure 2 of three variants of the unknown joint structure (the others are in the online version):"],
-    ["the tooltip shows the 90% interval", "90% intervals are in the online version"],
+    ["the tooltip shows the P5–P95", "P5–P95 ranges are in the online version"],
     ["The switch sets what the colour shows", "Colour shows the measure named under the map; other measures are in the online version"],
     ["On the map, the \"Without the regional assumption\" switch shows the same runs", "In the online version, the \"Without the regional assumption\" view of the map shows the same runs"],
     ["(see the \"Longer queue\" switch on the map above)", "(the \"Longer queue\" view of the map in the online version)"],
@@ -12,7 +12,7 @@ export const FIX = {
   ],
   pl: [
     ["Przełącznik zmienia nieznaną nam strukturę łączną:", "Rycina pokazuje strukturę 2 z trzech wariantów nieznanej nam struktury łącznej (pozostałe w wersji online):"],
-    ["w podpowiedzi przedział 90%", "przedziały 90% w wersji online"],
+    ["w podpowiedzi P5–P95", "zakresy P5–P95 w wersji online"],
     ["Przełącznik ustala, co pokazuje kolor", "Kolor pokazuje miarę podaną pod mapą; pozostałe miary są w wersji online"],
     ["Na mapie przełącznik „Bez założenia regionalnego” pokazuje", "W wersji online widok mapy „Bez założenia regionalnego” pokazuje"],
     ["(na mapie wyżej przełącznik „Dłuższa kolejka”)", "(widok mapy „Dłuższa kolejka” w wersji online)"],

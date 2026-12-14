@@ -31,7 +31,7 @@ calib = [
     dict(name="Працюють >60 год/тижд.", unit="pct", target=0.373, model=float((H > 60).mean()), src="Deloitte 2026"),
     dict(name="Медіана договору спеціаліста", unit="zl", target=25595, model=float(np.median(pay)), src="AOTMiT, лютий 2026"),
     dict(name="Договорів > 100 тис. зл", unit="pct", target=0.012, model=float((pay > 1e5).mean()), src="AOTMiT, лютий 2026"),
-    dict(name="Договорів 10–15 тис. зл", unit="pct", target=0.206, model=float(((pay > 1e4) & (pay <= 1.5e4)).mean()), src="AOTMiT, лютий 2026 — перевірка, не ціль"),
+    dict(name="Договорів 10–15 тис. зл", unit="pct", target=0.206, model=float(runs["calib_p_10_15k"].median()), src="AOTMiT, лютий 2026 — перевірка, не ціль; модель — медіана прогонів"),
 ]
 # v2: «1 employer» was an input, not a check — dropped from the calibration chart
 
@@ -65,6 +65,8 @@ S_ = mc["summary"]
 S1 = json.load(open(ROOT / "results/v1/mc.json"))["summary"]
 _dp = ROOT / "results/decompose.json"
 DECOMP = json.load(open(_dp)) if _dp.exists() else None
+_rp = ROOT / "results/rejections.json"
+REJ = json.load(open(_rp)) if _rp.exists() else None
 _ep = ROOT / "results/experiments.json"
 EXP = json.load(open(_ep)) if _ep.exists() else None
 forecast = [
@@ -82,6 +84,20 @@ forecast = [
     dict(name="Приріст відставання на кінець 2028, місяців роботи (експеримент)", unit="mo", q1=S1.get("wait_added_months_2028"), q=S_["wait_added_months_2028"], check="Списки очікування NFZ для однорідних шляхів лікування: кількість очікуючих, розподіл часу очікування"),
 ]
 registry = [dict(id=f"PRI-{i+1:02d}", key=k, text=v[3], range=f"{v[0]:g} – {v[1]:g}".replace(".", ","), grade=v[2]) for i, (k, v) in enumerate(P.PRIORS.items())]
+# ASTRA 4 / poprawka8: parameters still drawn (the hypercube keeps all 32 columns, so the frozen draws do not change)
+# but no longer behind the main results
+UNUSED = ("onco_transmit", "onco_hr4", "onco_curative_share", "onco_curative_surv", "cost_risk_elasticity")
+S5_ONLY = ("dilo_transmit",)
+STATUS = dict(uk=dict(unused=" <i>Не впливає на результати v3 (лишається в розіграші заради зафіксованого прогнозу, S3).</i>",
+                      s5=" <i>Лише експеримент S5.</i>"),
+              en=dict(unused=" <i>Not used in v3 results (kept in the draw for the frozen forecast, S3).</i>",
+                      s5=" <i>S5 experiment only.</i>"),
+              pl=dict(unused=" <i>Nie wpływa na wyniki v3 (pozostaje w losowaniu ze względu na zamrożoną prognozę, S3).</i>",
+                      s5=" <i>Tylko eksperyment S5.</i>"))
+def reg_status(key, lang):
+    return STATUS[lang]["unused"] if key in UNUSED else STATUS[lang]["s5"] if key in S5_ONLY else ""
+for r in registry:
+    r["text"] = r["text"] + reg_status(r["key"], "uk")
 registry = [
     dict(id="LAW-01a", key=None, text="Чи рахуються в ліміт годин приватні години поза NFZ (текст неоднозначний)", range="50 / 50", grade="A/E"),
     dict(id="LAW-04a", key=None, text="Для трудового договору частка етату = розмір договору (1,0), чергування входять в оплату", range="—", grade="E"),
@@ -173,7 +189,7 @@ method = """
 <p><b>Що це за модель.</b> Калібрована синтетична популяція плюс сценарна модель. Не реконструкція реальних лікарів: ми не знаємо, хто конкретно скільки працює. Ми знаємо опубліковані частки й медіани і будуємо сукупність, яка їх відтворює.</p>
 <p><b>Популяція.</b> 141 193 лікарі (GUS 2024); у кожному прогоні 60 000 агентів, масштаб 141 193 / 60 000 = 2,35322. Спеціальність — за CRL на 30.11.2026, воєводство — за CRL, вік — за віковою структурою CRL з пониженою вагою 66+. Кількість роботодавців — за пілотом НІЛ і Лазарського. Години — log-t розподіл, медіана й частка понад 60 год/тижд. підібрані під Deloitte 2026. Ставки — так, щоб медіана договору спеціаліста й частка договорів понад 100 тис. збігалися з AOTMiT. Три варіанти спільної структури (хвіст годин, зв'язок кількості договорів і годин) мають однакові маргінали; кореляція ставки й годин змінюється від −0,3 до 0,6 (від'ємна — дорогі короткі консультації). Частина другорядних договорів (0–40 %, PRI-32) — короткі: чергування чи завдання на 40–80 годин на місяць, решта годин — на головному договорі. Знаменник усіх часток годин — години NFZ до закону: у середньому 51,3 години на тиждень на лікаря, близько 187 500 еквівалентів етату.</p>
 <p><b>Закон.</b> Юридичний рушій у Python і JavaScript: 2 етати (основний результат — середньорічно 2 × 2008/12 год; помісячне прочитання з нормами 2027 року від 144 до 176 год — перевірка чутливості), 1/20 МЗП за годину, 8 або 12 МЗП на етат договору, 16 МЗП разом з NFZ, ¼ етату в лікарні. Рушій закону покривають 8 тестів; усього в репозиторії 42 автоматичні тести.</p>
-<p><b>Поведінка.</b> Для кожного зачепленого лікаря сила обрізання sev = (надлишок оплати / оплата NFZ) + (надлишок годин / години), обмежена 1,5. Спершу лікар вирішує, чи щось змінювати: P = 1 − exp(−sev / PRI-24); хто не змінює, приймає зміну. Решта обирає з мультиноміального логіта з логітами відносно «прийняти» = 0: перерозподіл у приватне L<sub>r</sub> = b<sub>r</sub> + g<sub>r</sub>·priv + 0,8·sev; частковий вихід з NFZ L<sub>e</sub> = b<sub>e</sub> + g<sub>e</sub>·priv + 1,5·sev; вихід з професії L<sub>p</sub> = b<sub>p</sub> + 2,5·[вік ≥ 65] + 0,5·sev, де priv — індекс приватного ринку спеціальності, а b і g задає одна з трьох поведінкових моделей (A, B, C). Тих, хто обрав приватне чи вихід, лише частка PRI-29 (30–100 %) справді діє, решта приймає. Години, які лишаються в NFZ, реагують на зміну ставки з еластичністю PRI-02 (−0,1…0,3). Години, які лікар хотів продати приватно, але пацієнти не купили, частково повертаються в NFZ (PRI-28).</p>
+<p><b>Поведінка.</b> Для кожного зачепленого лікаря сила обрізання sev = (надлишок оплати / оплата NFZ) + (надлишок годин / години), обмежена 1,5. Спершу лікар вирішує, чи щось змінювати: P = 1 − exp(−sev / PRI-24), тобто за sev = PRI-24 далі йде 63,2 % зачеплених, а половина — за sev = ln 2 × PRI-24 ≈ 0,69 × PRI-24; хто не змінює, приймає зміну. У кожного зачепленого sev &gt; 0; PRI-24 → 0 означає, що другий етап проходить кожен зачеплений. Межа ¼ етату для тих, кого інші межі не зачепили, — окреме правило (PRI-14), без цього етапу. Решта обирає з мультиноміального логіта з логітами відносно «прийняти» = 0: перерозподіл у приватне L<sub>r</sub> = b<sub>r</sub> + g<sub>r</sub>·priv + 0,8·sev; частковий вихід з NFZ L<sub>e</sub> = b<sub>e</sub> + g<sub>e</sub>·priv + 1,5·sev; вихід з професії L<sub>p</sub> = b<sub>p</sub> + 2,5·[вік ≥ 65] + 0,5·sev, де priv — індекс приватного ринку спеціальності, а b і g задає одна з трьох поведінкових моделей: A — b<sub>r</sub> = −0,8, g<sub>r</sub> = 1,5, b<sub>e</sub> = −2,0, g<sub>e</sub> = 1,5, b<sub>p</sub> = −4,5; B — 0,4; 2,0; −1,5; 1,5; −4,5; C — −0,3; 1,5; 0,0; 2,0; −3,8. «Прийняти» входить у знаменник логіта як четвертий варіант, тож імовірність дії нижча за ймовірність пройти перший етап. Тих, хто обрав приватне чи вихід, лише частка PRI-29 (30–100 %) справді діє, решта приймає. Години, які лишаються в NFZ, реагують на зміну ставки з еластичністю PRI-02 (−0,1…0,3). Години, які лікар хотів продати приватно, але пацієнти не купили, частково повертаються в NFZ (PRI-28).</p>
 <p><b>Заклади.</b> Частина втрачених годин заміщується: 2027 — 0–30 %, 2028 — 10–50 %, 2030 — 20–70 %. Відступи Президента NFZ (до 25 % перевищень) лише в дефіцитних спеціальностях і лише у 2027.</p>
 <p><b>Невизначеність.</b> Латинський гіперкуб по 32 неперервних параметрах, рівномірні розподіли в межах реєстру, три популяції × три поведінкові моделі × два прочитання ліміту годин; 2000 розіграшів, прогони, що відходять від частки договорів понад 100 тис. більш ніж на 10 %, відкидаються. Діапазон P5–P95 описує розкид між сценаріями за рівних ваг, а не ймовірність. Шум симуляції за фіксованих параметрів (40 зерен) окремо. Чутливість — PRCC і індекси Соболя на квадратичному емуляторі. Внесок механізмів — окремий парний експеримент на тих самих розіграшах (розділ 09).</p>
 <p><b>Перевірка.</b> Калібрування ≠ передбачення. Калібрувальні цілі показані в розділі 02. Порівняння з оцінками, яких модель не використовувала: кошик договорів 10–15 тис. зл, кількість лікарів з доходом NFZ понад 100 тис. (оцінка AOTMiT частково з того самого масиву, що й калібрувальні цілі) і наміри з опитування НІЛ (інша редакція закону, кілька відповідей).</p>
@@ -201,7 +217,7 @@ def texts(lang):
     rc = [dict(r, label=I.ALL[lang] if r["key"] == "all" else f"{I.MODEL[lang]} {r['key']}: {I.BEH[lang][r['key']]}") for r in react]
     fc = [dict(r, name=n, check=c) for r, (n, c) in zip(forecast, I.FORECAST[lang])]
     nfix = len(I.REG_FIXED[lang])
-    rg = [dict(r, text=I.REG_FIXED[lang][i]) if i < nfix else dict(r, text=I.PRIOR[lang][r["key"]]) for i, r in enumerate(registry)]
+    rg = [dict(r, text=I.REG_FIXED[lang][i]) if i < nfix else dict(r, text=I.PRIOR[lang][r["key"]] + reg_status(r["key"], lang)) for i, r in enumerate(registry)]
     VAR = {"en": "variants", "pl": "warianty"}[lang]
     rg = [dict(r, range=r["range"].replace("варіанти", VAR)) for r in rg]
     rg = [dict(r, range=r["range"].replace(",", ".")) if lang == "en" else dict(r, range=r["range"].replace(".", ",")) for r in rg]
@@ -223,7 +239,7 @@ pm = json.load(open(ROOT / "results/private_market.json"))
 pm = dict(pm, players=[{k: v for k, v in r.items() if not k.startswith("runs_") and k != "note"} for r in pm["players"]])  # notes: app.js, per language
 pm.pop("runs_2028_market", None)
 pm["meta"] = {k: v for k, v in pm["meta"].items() if k != "priors"}
-shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash, pm=pm, decomp=DECOMP, exp=EXP,
+shared = dict(mc=mc, nurses=nurses, hist=hist, grid=grid, geo=geo, dash=dash, pm=pm, decomp=DECOMP, exp=EXP, rej=REJ,
               law=dict(mw=law.min_wage, ft=law.ft_hours, hours_cap=law.hours_cap, hourly=law.hourly_base_cap))
 DL = dict(shared=shared, **{l: texts(l) for l in LANGS})
 for l in LANGS:
