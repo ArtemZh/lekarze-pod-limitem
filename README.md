@@ -3,41 +3,41 @@
 Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrodzenia lekarzy w placówkach z umową z NFZ (2 etaty / 320 godz. miesięcznie, 1/20 płacy minimalnej za godzinę, 16 płac minimalnych miesięcznie, zasada ¼ etatu, wyłączenia, kontrola NFZ).
 
 - **Artykuł:** https://artemzh.github.io/lekarze-pod-limitem/
-- **Interaktywny dashboard (1990 przebiegów modelu z 2000 wylosowanych, filtry, jeden ekran):** https://artemzh.github.io/lekarze-pod-limitem/dashboard.html — klik w specjalność oznaczoną ◧ przemalowuje mapę danymi MZ (lekarze na 100 tys. mieszkańców lub pacjenci NFZ na lekarza); klik w województwo przypina kartę.
+- **Interaktywny dashboard (1860 przebiegów modelu z 2000 wylosowanych, filtry, jeden ekran):** https://artemzh.github.io/lekarze-pod-limitem/dashboard.html — klik w specjalność oznaczoną ◧ przemalowuje mapę danymi MZ (lekarze na 100 tys. mieszkańców lub pacjenci NFZ na lekarza); klik w województwo przypina kartę.
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
 - **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
 
-Stan danych: 30.11–12.12.2026. **Wersja 2.9 z 13.12.2026** (tag [`v2.9`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v2.9)).
+Stan danych: 30.11–12.12.2026. **Wersja 3.0 z 14.12.2026** (tag [`v3.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.0)).
 
-Autorzy: Artem Zh. i Anton. Niezależne badanie, bez finansowania i bez konfliktu interesów. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
+Autorzy: Artem Zh. i Anton. Niezależne badanie. Finansowanie: brak. Konflikt interesów: brak. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
 Języki stron: polski (domyślnie), ukraiński i angielski — przełącznik UK / EN / PL w nagłówku albo `?lang=uk|en|pl` w adresie. PDF jest po polsku.
 
 ## Wyniki w skrócie
 
-Mediana i przedział 5–95% z 1990 przebiegów Monte Carlo (po 60 000 syntetycznych lekarzy; 0,5% wylosowanych przebiegów odrzucono, bo nie odtwarzały udziału umów powyżej 100 tys. zł z dokładnością ±10%):
+Mediana oraz 5. i 95. percentyl z 1860 przebiegów Monte Carlo (po 60 000 syntetycznych lekarzy; 7% wylosowanych przebiegów odrzucono, bo nie odtwarzały udziału umów powyżej 100 tys. zł z dokładnością ±10%). Zakres P5–P95 opisuje rozrzut między scenariuszami, a nie prawdopodobieństwo:
 
-| Wskaźnik | Mediana | 5–95% |
+| Wskaźnik | Mediana | P5–P95 |
 |---|---|---|
-| Utrata godzin lekarzy w NFZ, 2028 | 3,6% | 2,1–6,9% |
-| …model A / B / C (osobno) | 3,2% / 3,4% / 4,5% | |
-| Lekarze objęci co najmniej jednym limitem | 36 tys. | 27–46 tys. |
-| Utracone etaty, 2028 | 6,8 tys. | 4,0–12,8 tys. |
-| Zmiana dochodu lekarzy z NFZ, rocznie | −7,7 mld zł | −11,7…−5,1 mld zł |
-| …w tym niższa stawka za tę samą pracę | −4,0 mld zł | −6,1…−2,7 mld zł |
-| Nowy dochód prywatny lekarzy (opłacony przez pacjentów) | 1,3 mld zł | 0,6–2,8 mld zł |
-| Mediana straty objętego lekarza | 17% wynagrodzenia z NFZ | 12–31% |
-| Dłuższa kolejka do specjalisty do końca 2028 (górny szacunek) | 0,4 mies. | 0,2–0,8 mies. |
-| Dodatkowe opóźnienie diagnostyki raka | 0,3 tyg. | 0,05–0,8 tyg. |
-| Dodatkowe zgony na nowotwory, roczna kohorta | hipoteza, bez jednej liczby | kilkanaście – ok. 250 |
-| Nowe pieniądze w sektorze prywatnym, 2028 | 2,3 mld zł | 1,1–5,2 mld zł |
-| Zmiana zysku operacyjnego LUX MED, 2028 | +32 mln zł | +12–83 mln zł |
+| Utrata godzin lekarzy w NFZ, 2028 | 3,7% | 2,1–7,0% |
+| …model A / B / C (osobno) | 3,2% / 3,6% / 4,7% | |
+| Lekarze objęci co najmniej jednym limitem | 38 tys. | 30–48 tys. |
+| …w tym z dochodem z NFZ poniżej 100 tys. zł miesięcznie | 35 tys. | 27–45 tys. |
+| Przekraczający limit godzin w co najmniej jednym miesiącu (odczyt miesięczny, analiza wrażliwości) | 28 tys. | 22–34 tys. |
+| Utracone etaty, 2028 | 7,0 tys. | 3,9–13,2 tys. |
+| Zmiana dochodu lekarzy z NFZ, rocznie | −8,2 mld zł | −12,3…−5,5 mld zł |
+| …w tym niższa stawka za tę samą pracę | −4,3 mld zł | −6,3…−2,9 mld zł |
+| Nowy dochód prywatny lekarzy (opłacony przez pacjentów) | 1,4 mld zł | 0,6–3,0 mld zł |
+| Mediana straty objętego lekarza | 18% wynagrodzenia z NFZ | 13–32% |
+| Przyrost zaległości do końca 2028 (eksperyment, nie czas oczekiwania) | 0,4 mies. pracy | 0,2–0,8 mies. |
+
+Skutków zdrowotnych (zgonów, kosztów leczenia) model nie szacuje. Prognoza zamrożona 12.12.2026 przed recenzją jest pod tagiem [`v1-2026-12-12`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v1-2026-12-12).
 
 **Licencja.** Kod: MIT (`LICENSE`). Tekst, wykresy i dane pochodne: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); pliki źródłowe na pierwotnych warunkach.
 
-**Najważniejsze założenie:** luka „zamiar → działanie” najbardziej przesuwa wynik (bez niej utrata godzin w 2028 wynosi 5,0%); rozkład w `results/decompose.json` i w rozdziale 09.
+**Najważniejsze założenia:** luka „zamiar → działanie” (PRI-29) i tempo zastępstw (PRI-06). W osobnym eksperymencie parowanym (421 przebiegów × 30 000 lekarzy, `python -m model.experiments` → `results/experiments.json`) bez luki mediana utraty godzin rośnie z 3,8% do 5,2%; bez zastępstw do 5,4%. Kroki, efekty pojedyncze, macierz PRI-29 × PRI-06 i szum symulacji — w rozdziale 09.
 
-„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. Większość z 31 parametrów to założenia autorów (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
+„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo. Większość z 32 parametrów to założenia autorów (klasa E) — ich zakresy są w `model/params.py` i w rejestrze na stronie. Indeks rynku prywatnego według specjalności liczony jest z rejestru praktyk RPWDL (`model/private_index.py`).
 
 Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sektora prywatnego i jak zmieni się zysk czterech sieci (LUX MED, Medicover, PZU Zdrowie, Enel-Med; Diagnostyka — tylko w tabeli, bo laboratoria nie sprzedają godzin lekarzy). Nowe pieniądze to mniejsza z dwóch wielkości: ile godzin lekarze chcą sprzedać prywatnie i ile wizyt pacjenci są gotowi opłacić (część świadczeń NFZ, które znikną po zastępstwach). We wszystkich przebiegach granicę wyznaczają pacjenci.
 
@@ -45,7 +45,7 @@ Rozdział 07·1 „Sieci prywatne” liczy, ile nowych pieniędzy trafi do sekto
 
 | Folder | Zawartość |
 |---|---|
-| `model/` | Model: `legal.py` (reguły ustawy), `params.py` (parametry, zakresy, źródła), `simulate.py` (jeden przebieg), `run_mc.py` (2000 przebiegów, wrażliwość Sobola, zbieżność), `private_index.py` (indeks rynku prywatnego z RPWDL), `private_market.py` (sieci prywatne: przychody i zysk) |
+| `model/` | Model: `legal.py` (reguły ustawy), `params.py` (parametry, zakresy, źródła), `simulate.py` (jeden przebieg), `run_mc.py` (2000 przebiegów, wrażliwość Sobola, zbieżność), `experiments.py` (eksperyment parowany: kroki, efekty pojedyncze, macierz, szum), `private_index.py` (indeks rynku prywatnego z RPWDL), `private_market.py` (sieci prywatne: przychody i zysk) |
 | `dash/` | Rozdział „Gdzie chorób dużo, a godzin mało”: pobieranie otwartych danych (NFZ, GUS BDL, KRN, MZ) i 15 par choroba → specjalność; `nfz_players.py` — umowy NFZ 2025 sieci prywatnych |
 | `data/` | Zrzuty danych źródłowych (druki Sejmu i Senatu, CRL, NIL, AOTMiT, granice województw). `data/raw/dash/` i `data/raw/rpwdl/` (dane osobowe z RPWDL — zapisujemy tylko zagregowane liczby) nie są w repozytorium — adresy i sumy sha256 są w `MANIFEST.json` |
 | `results/` | Wyniki modelu: `mc.json`, `runs.csv` (przebiegi × wskaźniki), `v1/` (wyniki pierwszej, wycofanej wersji), `runs_breakdown.json` (specjalności i województwa w każdym przebiegu), `dash.json`, `nurses.json` |

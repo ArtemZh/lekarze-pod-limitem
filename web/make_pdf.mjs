@@ -103,7 +103,7 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
         s = s.replace(RN, (m, a, b, c) => renum[c] ? a + (b || "") + " " + renum[c] : m);
         if (bare) s = s.replace(/\\((\\d\\d(?:·\\d)?)((?:[,;] \\d\\d(?:·\\d)?)*)([;)])/g, (m, a, b, c) => "(" + [a, ...b.split(/[,;] /).filter(Boolean)].map(x => renum[x] || x).join(", ") + c);
         nd.data = s; }); };
-    $$("section.sec, .doc-gen").forEach(e => mapTxt(e, !!e.closest("#gen-stress, #gen-odd, #gen-fit") && !!e.closest("#gen-stress, #gen-odd")));
+    $$("section.sec, .doc-gen, #gen-method").forEach(e => mapTxt(e, !!e.closest("#gen-stress, #gen-odd, #gen-fit") && !!e.closest("#gen-stress, #gen-odd")));
     toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + tocH + '</ol>';
   } else {
     toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + secs.map(item).join("") + '</ol>';
