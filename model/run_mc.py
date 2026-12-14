@@ -117,8 +117,8 @@ def rejections_report(res, keep):
                                 spread=max(thirds) - min(thirds))
     for (p, b, h), g in T.groupby(["population", "behaviour_model", "hours_scope_all"]):
         rep["combos"].append(dict(population=p, behaviour=b, scope_all=bool(h), n_all=len(g), n_kept=int(g.kept.sum())))
-    rep["tail_low"] = int(((T.tail / P.AOTMIT["contract_p_over_100k"]) < 1 - TAIL_TOL).sum())
-    rep["tail_high"] = int(((T.tail / P.AOTMIT["contract_p_over_100k"]) > 1 + TAIL_TOL).sum())
+    rep["tail_low"] = int(((T["tail"] / P.AOTMIT["contract_p_over_100k"]) < 1 - TAIL_TOL).sum())
+    rep["tail_high"] = int(((T["tail"] / P.AOTMIT["contract_p_over_100k"]) > 1 + TAIL_TOL).sum())
     OUT.mkdir(exist_ok=True)
     json.dump(rep, open(OUT / "rejections.json", "w"), indent=1)
 
