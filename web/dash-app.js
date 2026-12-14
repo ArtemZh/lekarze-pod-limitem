@@ -25,7 +25,7 @@ const UNIT = {pct, k, sig2, mln, mo, wk, fte};
 const OL = {
   net_loss_share_2028: tr("Втрата годин лікарів у NFZ, 2028", "Physicians' NFZ hours lost, 2028", "Utrata godzin lekarzy w NFZ, 2028"),
   n_exposed: tr("Лікарів під хоча б однією межею", "Physicians under at least one cap", "Lekarze objęci co najmniej jednym limitem"),
-  wait_added_months_2028: tr("Довша черга до кінця 2028", "Longer waiting time by end-2028", "Dłuższa kolejka do końca 2028"),
+  wait_added_months_2028: tr("Приріст відставання до кінця 2028 (експеримент)", "Backlog growth by end-2028 (experiment)", "Przyrost zaległości do końca 2028 (eksperyment)"),
   provider_cost_mln_2028: tr("Витрати закладів на лікарів, 2028", "Provider spending on physicians, 2028", "Wydatki placówek na lekarzy, 2028"),
   net_loss_fte_2028: tr("Втрачено етатів, 2028", "FTEs lost, 2028", "Utracone etaty, 2028"),
   n_exposed_hours: tr("межа годин (320 год/міс.)", "hours cap (320 h/month)", "limit godzin (320 godz./mies.)"),
@@ -43,7 +43,7 @@ const OL = {
   react_exit_prof: tr("залишають професію", "leave the profession", "odchodzą z zawodu"),
   persons_over_100k_nfz: tr("отримують > 100 тис. зл/міс. з NFZ", "earn > 100k zł/month from the NFZ", "zarabiają > 100 tys. zł/mies. z NFZ"),
   persons_over_79k_nfz: tr("отримують > 79,2 тис. зл/міс. з NFZ", "earn > 79.2k zł/month from the NFZ", "zarabiają > 79,2 tys. zł/mies. z NFZ"),
-  onco_delay_weeks: tr("Затримка діагностики раку", "Cancer diagnostics delay", "Opóźnienie diagnostyki nowotworów"),
+  onco_delay_weeks: tr("Розтягнення 7-тижневої норми DiLO", "Stretch of the 7-week DiLO limit", "Wydłużenie 7-tygodniowego terminu DiLO"),
   onco_excess_deaths: tr("Додаткові смерті від раку на річну когорту — гіпотеза", "Extra cancer deaths per annual cohort — hypothesis", "Dodatkowe zgony na nowotwory na roczną kohortę — hipoteza"),
   onco_extra_cost_mln: tr("Дорожче лікування раку", "Costlier cancer treatment", "Droższe leczenie nowotworów"),
   doctor_nfz_income_mln: tr("лікарі: дохід від NFZ", "physicians: NFZ income", "lekarze: przychód z NFZ"),
@@ -65,7 +65,7 @@ const POPL = {l: tr("тонкий", "thin", "cienki"), m: tr("середній",
 const SCOPEL = {"1": tr("так", "yes", "tak"), "0": tr("ні", "no", "nie")};
 const TERL = [tr("низько", "low", "nisko"), tr("середньо", "mid", "średnio"), tr("високо", "high", "wysoko")];
 const SENS_OUT = {net_loss_share_2028: tr("години", "hours", "godziny"), n_exposed: tr("зачеплені", "affected", "objęci"),
-  net_loss_fte_2028: tr("етати", "FTE", "etaty"), onco_excess_deaths: tr("онкологія", "cancer", "onkologia")};
+  net_loss_fte_2028: tr("етати", "FTE", "etaty")};
 const pname = key => DD.priors[key] ? L3(DD.priors[key].s) : (CATL[key] || key);
 
 (DD.pm || []).forEach(c => { OL["pm_" + c.id] = c.name + tr(": зміна прибутку, 2028", ": profit change, 2028", ": zmiana zysku, 2028"); OU["pm_" + c.id] = "mln"; });
@@ -178,7 +178,7 @@ function buildSide(){
     <div class="dh-f dh-row" id="f-hours_scope_all"><div class="dh-fl" data-tip="${esc(CATL.hours_scope_all)}: ${tr("юридична невизначеність, 50/50", "legal uncertainty, 50/50", "niepewność prawna, 50/50")}">${tr("Приватне в ліміті", "Private in cap", "Prywatne w limicie")}</div>${seg("scope", [["1", SCOPEL["1"]], ["0", SCOPEL["0"]]])}</div>
   </div>
   <div class="dh-block"><div class="dh-h">${tr("Припущення", "Assumptions", "Założenia")} ${badge.A}</div><div class="dh-params">${main.map(paramRow).join("")}</div></div>
-  <div class="dh-block dh-onco-g${innerHeight >= 900 ? " open" : ""}" id="oncoG"><button type="button" class="dh-h dh-tog" id="oncoTog">${tr("Для онкології", "For cancer care", "Dla onkologii")} (${onco.length})</button><div class="dh-params">${onco.map(paramRow).join("")}</div></div>
+  <div class="dh-block dh-onco-g${innerHeight >= 900 ? " open" : ""}" id="oncoG"><button type="button" class="dh-h dh-tog" id="oncoTog">${tr("Діагностика й структура", "Diagnostics and structure", "Diagnostyka i struktura")} (${onco.length})</button><div class="dh-params">${onco.map(paramRow).join("")}</div></div>
   <div class="dh-block"><label class="dh-chk"><input type="checkbox" id="fCalib"> <span>${tr("Лише добре відкалібровані", "Only well-calibrated", "Tylko dobrze skalibrowane")} <em id="calNote"></em></span></label></div>`;
   side.addEventListener("click", e => {
     if (e.target.closest("#oncoTog")){ document.getElementById("oncoG").classList.toggle("open"); return; }
@@ -293,18 +293,18 @@ function viewEff(){
     panel("pFan", tr("Втрата годин NFZ за роками", "NFZ hours lost by year", "Utrata godzin NFZ według lat"), tr("Сині смуги — вибрані прогони; пунктир — 5–95 % усіх", "Blue bands: selected runs; dashed: 5–95% of all", "Niebieskie pasma: wybrane; przerywana: 5–95% wszystkich"), "E") +
     panel("pCaps", tr("Кого зачепить і якою межею", "Who is affected, by which cap", "Kogo obejmie i jakim limitem"), tr("Лікарів; одна людина буває під кількома межами", "Physicians; one person can fall under several caps", "Lekarze; jedna osoba może podlegać kilku limitom"), "E") +
     panel("pReal", tr("Від формального до реального", "From formal to real", "Od formalnego do realnego"), tr("Хто обійде закон і як відреагують зачеплені у 2028", "Who avoids the law and how the affected react in 2028", "Kto obejdzie ustawę i jak zareagują objęci w 2028"), "A") +
-    panel("pWait", tr("Пацієнти: черга й онкологія", "Patients: waiting and cancer care", "Pacjenci: kolejka i onkologia"), `${tr("Довша черга до кінця 2028; зараз у середньому 4,2 міс. (WHC)", "Longer wait by end-2028; now 4.2 months on average (WHC)", "Dłuższa kolejka do końca 2028; dziś średnio 4,2 mies. (WHC)")}`, "E") +
+    panel("pWait", tr("Пацієнти: експеримент із відставанням", "Patients: backlog experiment", "Pacjenci: eksperyment z zaległościami"), `${tr("Місяці роботи, на які виросте відставання до кінця 2028; не час очікування", "Months of work the backlog grows by end-2028; not a waiting time", "Miesiące pracy, o które wzrośnie zaległość do końca 2028; nie czas oczekiwania")}`, "E") +
     panel("pMoney", tr("Гроші: три гаманці окремо", "Money: three wallets, separately", "Pieniądze: trzy portfele osobno"), tr("Зміна за рік; не додавайте — гроші переходять між гаманцями", "Change per year; do not add up — money moves between wallets", "Zmiana rocznie; nie sumujcie — pieniądze przechodzą między portfelami"), "E") +
     panel("pSob", tr("Що найбільше рухає результат", "What moves the result most", "Co najbardziej zmienia wynik"), tr("Індекс Соболя: властивість моделі, не причина. Клік — до фільтра", "Sobol index: a model property, not a cause. Click — go to filter", "Indeks Sobola: właściwość modelu, nie przyczyna. Klik — do filtra"));
   document.getElementById("pReal").innerHTML = sub2("cReal", "", 4) + sub2("cReact", tr("Реакції зачеплених (частка)", "Reactions of the affected (share)", "Reakcje objętych (udział)"), 4);
-  document.getElementById("pWait").innerHTML = sub2("cWait", "", 3) + `<div class="dp-onco"><div class="dp-c">${tr("Онкологія — лише діапазон (5 припущень)", "Cancer care — range only (5 assumptions)", "Onkologia — tylko zakres (5 założeń)")} ${badge.A} <button type="button" class="dh-link" data-open="onco">${tr("на чому стоїть", "what it rests on", "na czym to stoi")}</button></div><div class="dh-onco" id="cOnco"></div></div>`;
+  document.getElementById("pWait").innerHTML = sub2("cWait", "", 3) + `<div class="dp-onco"><div class="dp-c">${tr("Діагностика: розтягнення норми DiLO (арифметика)", "Diagnostics: stretch of the DiLO limit (arithmetic)", "Diagnostyka: wydłużenie terminu DiLO (arytmetyka)")} ${badge.A} <button type="button" class="dh-link" data-open="onco">${tr("на чому стоїть", "what it rests on", "na czym to stoi")}</button></div><div class="dh-onco" id="cOnco"></div></div>`;
   document.getElementById("pMoney").innerHTML = (DD.pm ? `<div class="ml-controls dp-ctl">${seg("money", [["w", tr("Гаманці", "Wallets", "Portfele")], ["c", tr("Приватні мережі", "Private chains", "Sieci prywatne")]])}</div>` : "") + `<div class="dp-subs" id="pMoneyB"></div>`;
   document.getElementById("pSob").innerHTML = `<div class="ml-controls dp-ctl">${seg("sens", Object.keys(SENS_OUT).map(y => [y, SENS_OUT[y]]))}</div><div class="c" id="cSob"></div>`;
   drawFan(document.getElementById("pFan"));
   dotRows(document.getElementById("pCaps"), ["n_exposed", "n_exposed_hours", "n_exposed_pay", "n_both", "n_pct", "n_small_only"].map(k_ => rowS(k_)), k, {zero: true});
   dotRows(document.getElementById("cReal"), ["n_exposed_nominal", "n_avoid_allowance", "n_noncompliant_2028", "n_changing_2028"].map(k_ => rowS(k_, {pale: k_ !== "n_exposed_nominal"})), k, {zero: true});
   dotRows(document.getElementById("cReact"), ["absorb", "realloc", "exit_nfz", "exit_prof"].map(r => rowS("share_" + r, {extra: tr("Опитування НІЛ (XI 2025, n=631): скоротити години 45 %, у приватне 38 %, піти з публічного 22 % — інші запитання, лише орієнтир", "NIL survey (XI 2025, n=631): cut hours 45%, to private 38%, leave public 22% — different questions, a reference only", "Ankieta NIL (XI 2025, n=631): skrócić godziny 45%, do prywatnego 38%, odejść z publicznego 22% — inne pytania, tylko punkt odniesienia")})), v => pct(v, 0), {zero: true});
-  document.getElementById("cOnco").innerHTML = ["onco_delay_weeks", "onco_excess_deaths", "onco_extra_cost_mln"].map(key => { const st = S(key), f = fmtOf(key); return `<div title="${esc(OL[key])}"><div class="lab">${OL[key]}</div><div class="v">${st.lo != null ? `${f(st.lo)} … ${f(st.hi)}` : "—"}</div></div>`; }).join("");
+  document.getElementById("cOnco").innerHTML = ["onco_delay_weeks"].map(key => { const st = S(key), f = fmtOf(key); return `<div title="${esc(OL[key])}"><div class="lab">${OL[key]}</div><div class="v">${st.lo != null ? `${f(st.lo)} … ${f(st.hi)}` : "—"}</div></div>`; }).join("");
   const cw = document.getElementById("cWait"), bw = box(cw);
   histInto(d3.select(cw).html("").append("svg"), "wait_added_months_2028", bw.w, bw.h, true);
   drawMoney();
@@ -462,7 +462,7 @@ function drawRegion(){
 }
 
 /* ---------- "how to read · method" dialog ---------- */
-const CHAIN = ["onco_transmit", "private_switch", "onco_hr4", "onco_curative_share", "onco_curative_surv"];
+const CHAIN = ["dilo_transmit", "private_switch"];
 function openModal(focus){
   const b = document.getElementById("dhMbody"), s = DD.sens[ST.sens];
   const order = Object.keys(DD.priors).map(key => ({key, s1: s.S1[s.names.indexOf(key)] || 0})).sort((a, b2) => b2.s1 - a.s1);
@@ -472,7 +472,7 @@ function openModal(focus){
    <p>${tr(`Мікросимуляція польського закону про ліміти годин і оплати лікарів: ${nf.format(N)} прогонів по ${nf.format(DD.agents)} синтетичних лікарів. Кожен прогін — одна комбінація невідомих припущень. Фільтри відбирають прогони, графіки показують, що виходить саме в них.`, `A microsimulation of Poland's law capping physicians' hours and pay: ${nf.format(N)} runs of ${nf.format(DD.agents)} synthetic physicians. Each run is one combination of unknown assumptions. Filters pick runs; charts show what those runs produce.`, `Mikrosymulacja polskiej ustawy o limitach godzin i wynagrodzeń lekarzy: ${nf.format(N)} przebiegów po ${nf.format(DD.agents)} syntetycznych lekarzy. Każdy przebieg to jedna kombinacja nieznanych założeń. Filtry wybierają przebiegi, wykresy pokazują, co z nich wynika.`)}</p>
    <p>${tr("«Частка прогонів» — це частка комбінацій припущень, а не ймовірність: межі припущень задав автор, рівномірно. Вузький інтервал після фільтра означає, що ви зафіксували частину припущень, а не що модель стала певнішою.", "“Share of runs” is the share of assumption combinations, not a probability: the author set the ranges, uniformly. A narrower interval after filtering means you fixed some assumptions, not that the model became more certain.", "„Udział przebiegów” to udział kombinacji założeń, a nie prawdopodobieństwo: zakresy ustalił autor, równomiernie. Węższy przedział po filtrowaniu oznacza, że ustaliliście część założeń, a nie że model stał się pewniejszy.")}</p>
    <p>${tr("Інтервали: 200 і більше прогонів — 5–95 %; 50–199 — лише 25–75 %; менше 50 — без інтервалу. Регіональні різниці — припущення, не прогноз. Заливка кнопок «низько / середньо / високо» показує, яка частка прогонів цієї третини проходить решту фільтрів.", "Intervals: 200+ runs — 5–95%; 50–199 — only 25–75%; under 50 — none. Regional differences are an assumption, not a forecast. The fill of “low / mid / high” buttons shows the share of that third's runs passing the other filters.", "Przedziały: 200+ przebiegów — 5–95%; 50–199 — tylko 25–75%; poniżej 50 — brak. Różnice regionalne to założenie, nie prognoza. Wypełnienie przycisków „nisko / średnio / wysoko” pokazuje, jaka część przebiegów tej tercji przechodzi pozostałe filtry.")}</p></section>
-  <section id="m-onco"><h3>${tr("Онкологія: ланцюжок припущень", "Cancer care: the chain of assumptions", "Onkologia: łańcuch założeń")}</h3>
+  <section id="m-onco"><h3>${tr("Пацієнти: припущення експерименту", "Patients: assumptions of the experiment", "Pacjenci: założenia eksperymentu")}</h3>
    <ol class="dh-chain">${CHAIN.map(key => { const p = DD.priors[key]; return `<li>${esc(L3(p.l))} <span class="dh-r">${fx(p.lo, 2)}–${fx(p.hi, 2)}</span></li>`; }).join("")}</ol></section>
   <section><h3>${tr("Порівняння з даними", "Comparison with data", "Porównanie z danymi")}</h3>
    <p>${tr("Опитування НІЛ CAP, листопад 2025, n = 631: скоротити години — 45 %, у приватне — 38 %, піти з публічного сектора — 22 % (кілька відповідей, запитання інші). Голова AOTMiT: 2,8–5,6 тис. осіб із доходом понад 100 тис. зл; НІЛ — 200–250; петиція фонду «Można Lepiej!» — щонайменше 674. Середня черга зараз — 4,2 міс. (Barometr WHC, X–XI 2024).", "NIL CAP survey, November 2025, n = 631: cut hours — 45%, to private — 38%, leave the public sector — 22% (multiple answers, different questions). AOTMiT head: 2.8–5.6k people earning over 100k zł; NIL — 200–250; «Można Lepiej!» petition — at least 674. Average wait now — 4.2 months (WHC Barometer, X–XI 2024).", "Ankieta NIL CAP, listopad 2025, n = 631: skrócić godziny — 45%, do prywatnego — 38%, odejść z sektora publicznego — 22% (kilka odpowiedzi, inne pytania). Prezes AOTMiT: 2,8–5,6 tys. osób z dochodem ponad 100 tys. zł; NIL — 200–250; petycja „Można Lepiej!” — co najmniej 674. Średnia kolejka dziś — 4,2 mies. (Barometr WHC, X–XI 2024).")}</p></section>

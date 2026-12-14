@@ -3,26 +3,26 @@
 // Usage: node web/make_pdf.mjs <article URL> <out.pdf> [port] [standard|medrxiv]
 //   ?lang=en in the URL → English; "medrxiv" → IMRaD edition with STRESS-ABS and ODD supplements (English only)
 import fs from "fs";
-import {abstract, MEDRXIV} from "./pdf_extra.mjs";
+import {abstract, MEDRXIV, frozen} from "./pdf_extra.mjs";
 import {FIX, WORDS, CITE} from "./pdf_fix.mjs";
 const [,, url, out, port = "9333", ED = "standard"] = process.argv;
 const LG = (new URL(url).searchParams.get("lang") || "pl") === "en" ? "en" : "pl";
 const S = {
-  pl: {kick: "Raport badawczy · wersja 2.9 · 13 grudnia 2026", v1: "",
-       abs: "Streszczenie", mat: "Materiały", online: "Artykuł online z interaktywnymi wykresami", dash: "Dashboard z 1990 przebiegami modelu (z 2000 wylosowanych)",
+  pl: {kick: "Raport badawczy · wersja 3.0 · 14 grudnia 2026", v1: "", title: "Limity czasu pracy i wynagrodzeń lekarzy w Polsce", sub: "Mikrosymulacja ekspozycji i zmian podaży godzin finansowanych przez NFZ",
+       abs: "Streszczenie", mat: "Materiały", online: "Artykuł online z interaktywnymi wykresami", dash: "Dashboard z 1860 przebiegami modelu (z 2000 wylosowanych)",
        code: "Kod źródłowy modelu i wyniki", data: "Zbiór danych (ZIP, 26 MB)", toc: "Spis treści", shown: "Pokazano",
        calc: '<p>Kalkulator jest interaktywny i działa tylko w wersji online: <a href="https://artemzh.github.io/lekarze-pod-limitem/#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. Można w nim wpisać własne umowy i sprawdzić, czy obejmą je limity.</p><p><b>Przykład.</b> Lekarz ma jedną umowę cywilnoprawną z NFZ na pełny etat (167 godz. miesięcznie) po 300 zł za godzinę, czyli 50 200 zł. Limit 8 płac minimalnych na etat to 39 600 zł (ok. 237 zł za godzinę), więc za tę samą pracę dostanie o 10 600 zł mniej (−21%). Jeśli ma drugą umowę na 80 godz. po 300 zł (24 000 zł), limit dla niej liczy się proporcjonalnie do etatu: łącznie dostanie 58 532 zł zamiast 74 200 zł. Limit godzin (2 etaty) go nie obejmuje: 247 godz. to mniej niż 335.</p>',
-       hint: "najedź|kliknij|przesuń", foot: "Lekarze pod limitem · symulacja skutków ustawy · 13.12.2026"},
-  en: {kick: "Research report · version 2.9 · 13 December 2026", v1: "",
-       abs: "Abstract", mat: "Materials", online: "Online article with interactive charts", dash: "Dashboard with 1,990 model runs (of 2,000 drawn)",
+       hint: "najedź|kliknij|przesuń", foot: "Limity czasu pracy i wynagrodzeń lekarzy · mikrosymulacja · 14.12.2026"},
+  en: {kick: "Research report · version 3.0 · 14 December 2026", v1: "", title: "Working-time and pay caps for physicians in Poland", sub: "A scenario-based microsimulation of exposure and publicly funded working hours",
+       abs: "Abstract", mat: "Materials", online: "Online article with interactive charts", dash: "Dashboard with 1,860 model runs (of 2,000 drawn)",
        code: "Model source code and results", data: "Dataset (ZIP, 26 MB)", toc: "Contents", shown: "Shown",
        calc: '<p>The calculator is interactive and works only online: <a href="https://artemzh.github.io/lekarze-pod-limitem/?lang=en#calc">artemzh.github.io/lekarze-pod-limitem/#calc</a>. You can enter your own contracts and check whether the caps apply.</p><p><b>Example.</b> A physician has one civil-law contract with an NFZ facility for a full-time post (167 hours a month) at PLN 300 per hour, i.e. PLN 50,200. The cap of 8 minimum wages per full-time post is PLN 39,600 (about PLN 237 per hour), so for the same work they receive PLN 10,600 less (−21%). With a second contract for 80 hours at PLN 300 (PLN 24,000), its cap is pro rata to the post: in total they receive PLN 58,532 instead of PLN 74,200. The hours cap (2 full-time posts) does not apply: 247 hours is less than 335.</p>',
-       hint: "hover|click|drag|move the", foot: "Caps on physicians' hours and pay in Poland · simulation · 13.12.2026"}
+       hint: "hover|click|drag|move the", foot: "Working-time and pay caps for physicians in Poland · microsimulation · 14.12.2026"}
 }[LG];
 S.ed = ED; S.absHTML = abstract(LG); S.fix = FIX[LG]; S.w = WORDS[LG]; S.cite = CITE;
 if (ED === "medrxiv") { if (LG !== "en") throw new Error("medRxiv edition is English only: add ?lang=en");
-  Object.assign(S, {kick: "Preprint · medRxiv edition · version 2.9 · 13 December 2026", foot: "Caps on physicians' hours and pay in Poland · simulation study · preprint, not peer-reviewed",
-    mx: {title: MEDRXIV.title, sub: MEDRXIV.sub, parts: MEDRXIV.parts, drop: MEDRXIV.drop, fit: MEDRXIV.fit, aim: MEDRXIV.aim, design: MEDRXIV.design, stress: MEDRXIV.stress(), odd: MEDRXIV.odd()}}); }
+  Object.assign(S, {kick: "Preprint · medRxiv edition · version 3.0 · 14 December 2026", foot: "Working-time and pay caps for physicians in Poland · simulation study · preprint, not peer-reviewed",
+    mx: {title: MEDRXIV.title, sub: MEDRXIV.sub, parts: MEDRXIV.parts, drop: MEDRXIV.drop, fit: MEDRXIV.fit, aim: MEDRXIV.aim, design: MEDRXIV.design, stress: MEDRXIV.stress(), odd: MEDRXIV.odd(), frozen: frozen()}}); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const t = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(x => x.type === "page");
 const ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const pend = {};
@@ -49,7 +49,7 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
   const tp = document.createElement("div"); tp.className = "doc-title";
   const au = $("#about p");
   tp.innerHTML = '<div class="doc-kick">' + S.kick + '</div>'
-    + '<h1>' + (S.mx ? S.mx.title : $("h1", hero).textContent) + '</h1><p class="doc-sub">' + (S.mx ? S.mx.sub : $(".hero3__sub", hero).textContent) + '</p>'
+    + '<h1>' + (S.mx ? S.mx.title : S.title) + '</h1><p class="doc-sub">' + (S.mx ? S.mx.sub : S.sub) + '</p>'
     + (au ? '<div class="doc-abs">' + au.outerHTML + (S.v1 ? '<p class="doc-meta">' + S.v1 + '</p>' : '') + '</div>' : '')
     + '<div class="doc-abs"><div class="doc-h">' + S.abs + '</div>' + S.absHTML + '</div>'
     + '<div class="doc-meta">' + meta.textContent + '</div>'
@@ -64,14 +64,15 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
   if (S.mx) {
     // IMRaD: wrap the existing sections into parts; original numbers stay, so cross-references in the text still work
     const anchor = secs[0]; const host = anchor.parentNode;
-    const gen = {design: S.mx.design, stress: S.mx.stress, odd: S.mx.odd, aim: S.mx.aim};
+    const gen = {design: S.mx.design, stress: S.mx.stress, odd: S.mx.odd, aim: S.mx.aim, frozen: S.mx.frozen};
     let tocH = "";
-    S.mx.parts.forEach(([title, ids], pi) => {
+    const renum = {}; let sn = 3;   // S1–S3 are generated (STRESS, ODD, frozen forecast)
+    S.mx.parts.forEach(([title, ids], pi) => { let pn = 0;
       const part = document.createElement("div"); part.className = "doc-part"; part.id = "part" + pi;
       part.innerHTML = '<h2 class="doc-parth">' + title + '</h2>'; host.insertBefore(part, anchor);
       let sub = "";
       ids.forEach(id => {
-        const lab = {design: "Study design and reporting", method: "Method in detail", stress: "S1 STRESS-ABS checklist", odd: "S2 ODD summary", aim: "Aim of the study", fit: S.mx.fit.title}[id.slice(1)];
+        const lab = {design: "Study design and reporting", method: "Method in detail", stress: "S1 STRESS-ABS checklist", odd: "S2 ODD summary", frozen: "S3 Forecast frozen on 12.12.2026", aim: "Aim of the study", fit: S.mx.fit.title}[id.slice(1)];
         if (id === "@fit") {
           // results that sit in Methods sections 02 and 04 on the web page
           const g = document.createElement("div"); g.className = "doc-gen doc-fit"; g.id = "gen-fit";
@@ -84,11 +85,25 @@ const info = await ev(`(() => { const S = ${JSON.stringify(S)};
         }
         if (id === "@method") { const m = document.getElementById("method"); const d = m && m.closest("details"); if (d) { d.id = "gen-method"; part.appendChild(d); sub += '<li><a href="#gen-method"><span></span>' + lab + '</a></li>'; } return; }
         if (id[0] === "@") { const g = document.createElement("div"); g.className = "ml-prose doc-gen"; g.id = "gen-" + id.slice(1); g.innerHTML = (id === "@design" ? "<h3>" + lab + "</h3>" : "") + gen[id.slice(1)]; part.appendChild(g); sub += '<li><a href="#gen-' + id.slice(1) + '"><span></span>' + lab + '</a></li>'; return; }
-        const s = document.getElementById(id); if (!s) return; part.appendChild(s); sub += item(s);
+        const s = document.getElementById(id); if (!s) return; part.appendChild(s);
+        // the web page's section numbers (02 → 04 → 12 …) mean nothing in IMRaD order: renumber by part
+        const num = $(".num", $("h2", s)); const sup = pi === S.mx.parts.length - 1;
+        const nlab = sup ? "S" + (++sn) : (pi + 1) + "." + (++pn);
+        if (num) { renum[num.textContent.trim()] = nlab; num.textContent = nlab; }
+        sub += item(s);
       });
       tocH += '<li class="doc-tocpart"><a href="#part' + pi + '">' + title + '</a></li>' + sub;
     });
     S.mx.drop.forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; });
+    // cross-references: "section 06·1" → new label; in the generated STRESS/ODD tables every bare section number
+    const RN = /\\b(sections?|Sections?)( and| to|,)? (\\d\\d(?:·\\d)?)/g;
+    const mapTxt = (root, bare) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let nd; const L = [];
+      while ((nd = w.nextNode())) L.push(nd);
+      L.forEach(nd => { let s = nd.data.replace(/\\b(sections?|Sections?) (\\d\\d(?:·\\d)?)(–| and |, )(\\d\\d(?:·\\d)?)/g, (m, a, x, sep, y) => a + " " + (renum[x] || x) + sep + (renum[y] || y));
+        s = s.replace(RN, (m, a, b, c) => renum[c] ? a + (b || "") + " " + renum[c] : m);
+        if (bare) s = s.replace(/\\((\\d\\d(?:·\\d)?)((?:[,;] \\d\\d(?:·\\d)?)*)([;)])/g, (m, a, b, c) => "(" + [a, ...b.split(/[,;] /).filter(Boolean)].map(x => renum[x] || x).join(", ") + c);
+        nd.data = s; }); };
+    $$("section.sec, .doc-gen").forEach(e => mapTxt(e, !!e.closest("#gen-stress, #gen-odd, #gen-fit") && !!e.closest("#gen-stress, #gen-odd")));
     toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + tocH + '</ol>';
   } else {
     toc.innerHTML = '<div class="doc-h">' + S.toc + '</div><ol>' + secs.map(item).join("") + '</ol>';

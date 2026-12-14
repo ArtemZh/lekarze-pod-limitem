@@ -25,7 +25,10 @@ SCALARS = ["net_loss_share_2027", "net_loss_share_2028", "net_loss_share_2029", 
            "doctor_private_desired_mln", "private_sold_share", "returned_fte", "loss_rate_mln", "loss_cap_mln",
            "loss_private_mln", "loss_vanished_mln", "loss_quarter_mln", "nfz_pay_total_mln", "loss_per_exposed_month_p50",
            "loss_per_exposed_month_mean", "loss_share_exposed_p25", "loss_share_exposed_p50", "loss_share_exposed_p75",
-           "loss_share_absorb_p50", "share_exposed_loss_lt5", "share_exposed_loss_gt30"]
+           "loss_share_absorb_p50", "share_exposed_loss_lt5", "share_exposed_loss_gt30",
+           "n_exposed_under_100k", "n_exposed_under_79k", "n_hours_only", "n_pay_only", "n_over_hours_monthly",
+           "person_months_over", "excess_hours_monthly_year", "excess_hours_yearly_year", "base_nfz_hours_week_per_doc",
+           "base_nfz_fte", "loss_components_residual_mln"]
 BY_KEYS = ["net_loss_share_2028", "n_exposed", "net_loss_fte_2028", "doctor_nfz_income_mln", "doctor_private_income_mln",
            "wait_added_months_2028", "onco_excess_deaths", "react_realloc", "react_exit_nfz", "react_exit_prof"]
 TAIL_TOL = 0.10   # history matching: reject draws whose share of contracts > 100k misses AOTMiT by more than 10 %
@@ -159,6 +162,9 @@ def main(n_runs=2000, n_agents=60000, n_flat=400):
                              priv=(P.NO_SPEC_CFG if name == P.NO_SPEC else P.SPECIALTIES[name])["priv"],
                              exempt=bool((P.NO_SPEC_CFG if name == P.NO_SPEC else P.SPECIALTIES[name])["exempt"]),
                              shortage=name in S.SHORTAGE))
+    rank = np.argsort(-spec, axis=1)[:, :3]
+    for i, row in enumerate(spec_tbl):
+        row["p_top3"] = float((rank == i).any(1).mean())
     pop_per_doc = {v: P.VOIV_POP_2025[v] / P.VOIV_PRACTISING[v] for v in S.VOIVS}
     voiv_tbl = [dict(name=v, docs=P.VOIV_PRACTISING[v], pop=P.VOIV_POP_2025[v], pop_per_doc=pop_per_doc[v],
                      loss=q(voiv[:, j], (5, 50, 95)), wait=q(vwait[:, j], (5, 50, 95))) for j, v in enumerate(S.VOIVS)]
@@ -172,9 +178,9 @@ def main(n_runs=2000, n_agents=60000, n_flat=400):
     )
     git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or "no-git"
     data_hash = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "data").glob("*.json")))).hexdigest()[:12]
-    meta = dict(version="v2", n_runs_drawn=n_all, rejected_share=rejected, tail_tol=TAIL_TOL, n_flat=len(flat),
+    meta = dict(version="v3.0", n_runs_drawn=n_all, rejected_share=rejected, tail_tol=TAIL_TOL, n_flat=len(flat),
                 n_runs=len(df), n_agents=n_agents, scale=P.DOCTORS_WORKING / n_agents, seed=2026, git=git,
-                data_hash=data_hash, seconds=round(time.time() - t0), date="2026-12-13",
+                data_hash=data_hash, seconds=round(time.time() - t0), date="2026-12-14",
                 calib_loss=q(df["calib_calib_loss"], (5, 50, 95)), priors={k: list(v) for k, v in P.PRIORS.items()},
                 behaviour={k: v["label"] for k, v in P.BEHAVIOUR_MODELS.items()},
                 populations={k: v["label"] for k, v in P.POPULATIONS.items()})

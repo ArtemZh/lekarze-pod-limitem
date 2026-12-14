@@ -10,6 +10,9 @@ import numpy as np
 
 MIN_WAGE_2027 = 4950.0          # zł, Rozporządzenie RM z 14.09.2026 (Dz.U. 2026 poz. 1213), from 1.01.2027
 FT_HOURS_MONTH_AVG_2027 = 2008 / 12  # 167.33: 2027 = 261 weekdays − 10 holidays reducing time (incl. 2 Saturdays, art. 130 §2 KP) = 251 days × 8 h
+# full-time norm of each month of 2027 (art. 130 KP: weekdays × 8 h, minus holidays, minus 8 h for a holiday on Saturday)
+MONTH_HOURS_2027 = (152, 160, 176, 176, 144, 176, 176, 176, 176, 168, 160, 168)
+assert sum(MONTH_HOURS_2027) == 2008
 
 
 @dataclass(frozen=True)
@@ -80,3 +83,13 @@ def quarter_fte_check(law: Law, contract_hours, is_hospital, exempt):
     geriatrics, pathomorphology, psychiatry) or the only hospital job (ust. 8)."""
     h = np.asarray(contract_hours, float)
     return np.asarray(is_hospital, bool) & ~np.asarray(exempt, bool) & (h < law.quarter_fte * law.ft_hours)
+
+
+def monthly_hours_check(law: Law, hours_month):
+    """LAW-01 read month by month (sensitivity): the same monthly hours against 2 × the norm of each month of 2027.
+    Returns (months over the cap per person, excess hours per year per person). The main model uses the yearly
+    average (2 × 167⅓ h); whether the cap is settled monthly or over a settlement period is a legal question."""
+    h = np.asarray(hours_month, float)[:, None]
+    cap = law.hours_multiple * np.array(MONTH_HOURS_2027, float)[None, :]
+    over = np.maximum(0.0, h - cap)
+    return (over > 0).sum(1), over.sum(1)

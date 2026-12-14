@@ -1,4 +1,4 @@
-"""Interactive dashboard: cross-filter over the Monte Carlo runs kept after calibration (1990 of 2000).
+"""Interactive dashboard: cross-filter over the Monte Carlo runs kept after calibration (1860 of 2000).
 Writes docs/dashboard.html (one self-contained file).
 Run: .venv/bin/python web/build_dash.py   (needs results/runs.csv, runs_breakdown.json, mc.json)"""
 import ast, json, sys
@@ -24,13 +24,13 @@ SHORT_UK = next(ast.literal_eval(n.value) for n in ast.parse(src).body
                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "PL")
 
 FILTERS = ["replacement_2028", "realloc_move", "react_sev_half", "log_contract_kappa", "exitnfz_drop",
-           "noncompliance_2028", "allowance_uptake", "intent_to_action", "subcontract_outside", "dilo_transmit", "onco_hr4"]
+           "noncompliance_2028", "allowance_uptake", "intent_to_action", "subcontract_outside", "dilo_transmit", "short_contract_share"]
 OUTS = ["net_loss_share_2027", "net_loss_share_2028", "net_loss_share_2029", "net_loss_share_2030", "gross_loss_share",
         "net_loss_fte_2028", "n_exposed", "n_exposed_hours", "n_exposed_pay", "n_both", "n_pct", "n_small_only",
         "n_exposed_nominal", "n_avoid_allowance", "n_noncompliant_2028", "n_changing_2028",
         "react_absorb", "react_realloc", "react_exit_nfz", "react_exit_prof",
         "persons_over_100k_nfz", "persons_over_79k_nfz", "wait_added_months_2028", "onco_delay_weeks",
-        "onco_excess_deaths", "onco_extra_cost_mln", "doctor_nfz_income_mln", "doctor_private_income_mln",
+        "doctor_nfz_income_mln", "doctor_private_income_mln",
         "provider_cost_mln_2028", "doctor_private_desired_mln", "loss_rate_mln", "loss_cap_mln", "loss_private_mln",
         "loss_vanished_mln", "loss_quarter_mln"]
 

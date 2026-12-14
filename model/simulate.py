@@ -7,7 +7,7 @@ aggregates. The population is synthetic: it matches published marginals, not rea
 import numpy as np
 from scipy import optimize, stats
 from . import params as P
-from .legal import Law, hours_check, pay_check, quarter_fte_check
+from .legal import Law, hours_check, pay_check, quarter_fte_check, monthly_hours_check
 
 SPEC_NAMES = list(P.SPECIALTIES) + [P.NO_SPEC]
 VOIVS = list(P.VOIV_PRACTISING)
@@ -73,11 +73,23 @@ def build(theta, pop_key, rng, n=P.DOCTORS_WORKING):
     gam_u = rng.random((n, 5))
     mask = np.arange(5)[None, :] < J[:, None]
 
+    # PRI-32: part of the secondary contracts are short (duty shifts, task contracts, 40–80 h a month); the main
+    # contract keeps the rest of the person's hours. Fixed uniforms, so calibration sees the same split every time.
+    ss = theta.get("short_contract_share", 0.0)
+    short = (rng.random((n, 5)) < ss) & mask & (np.arange(5)[None, :] >= 1)
+    short_h = 40 + 40 * rng.random((n, 5))
+
     def split(kappa):
         # Dirichlet(kappa) via gamma quantiles of fixed uniforms (smooth in kappa); main job sorted first
         g = stats.gamma.ppf(np.clip(gam_u, 1e-9, 1 - 1e-9), kappa) * mask
         g = -np.sort(-g, axis=1)
-        return g / g.sum(1, keepdims=True) * H[:, None]
+        h = g / g.sum(1, keepdims=True) * H[:, None]
+        if ss > 0:
+            h2 = np.where(short, short_h, h)
+            h2[:, 0] = H - h2[:, 1:].sum(1)
+            ok = h2[:, 0] >= np.max(h2[:, 1:], axis=1)          # main contract stays the largest
+            h = np.where(ok[:, None], h2, h)
+        return h
     hj = split(1.5)
 
     priv = np.array([_spec_cfg(i)["priv"] for i in range(S + 1)])[spec]
@@ -210,12 +222,14 @@ def respond(pop, ev, theta, model_key, rng):
     # to move hours or leave do not follow through and absorb the change instead
     act = rng.random(len(H)) < theta.get("intent_to_action", 1.0)
     choice = np.where((choice >= 1) & ~act, 0, choice)
+    if theta.get("_no_react"):          # decomposition step: only what the law forces, no behavioural response
+        choice = np.zeros_like(choice)
     choice = np.where(exposed, choice, -1)
 
     cut_h = np.minimum(ev["ex_h"], H_nfz)                       # comply: NFZ hours above the cap go first
     rem = H_nfz - cut_h
     paycut = np.divide(ev["ex_pay"], ev["nfz_pay"], out=np.zeros_like(H), where=ev["nfz_pay"] > 0)
-    elastic = np.clip(theta["elasticity"] * paycut, -0.3, 0.5) * rem
+    elastic = np.clip(theta["elasticity"] * paycut, -0.3, 0.5) * rem * (0.0 if theta.get("_no_react") else 1.0)
     lost_cap = np.zeros_like(H); lost_other = np.zeros_like(H); to_private = np.zeros_like(H)
     a = choice == 0
     lost_cap[a] = cut_h[a]; lost_other[a] = elastic[a]
@@ -228,7 +242,7 @@ def respond(pop, ev, theta, model_key, rng):
     lost_cap[p] = cut_h[p]; lost_other[p] = rem[p]
     # quarter-FTE rule for those not otherwise exposed: part of small hospital contracts dropped
     q_h = (pop["hj"] * ev["small"]).sum(1)
-    q_lost = np.where(~exposed, q_h * theta["quarter_drop"], 0.0)
+    q_lost = np.where(~exposed, q_h * theta["quarter_drop"], 0.0) * (0.0 if theta.get("_no_quarter") else 1.0)
 
     return dict(choice=choice, exposed=exposed, exposed_h=exposed_h, exposed_p=exposed_p,
                 lost_cap=lost_cap, lost_other=lost_other, q_lost=q_lost, to_private=to_private)
@@ -280,15 +294,20 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     base = ev["H_nfz"]
     gross = rs["lost_cap"] * theta["marginal_productivity"] + rs["lost_other"] + rs["q_lost"]
     shortage = np.isin(np.array(SPEC_NAMES)[spec], list(SHORTAGE))
-    gross_2027 = gross - np.where(shortage, rs["lost_cap"] * theta["marginal_productivity"] * theta["waiver_share"], 0)
+    waiver = 0.0 if theta.get("_no_nc") else theta["waiver_share"]
+    gross_2027 = gross - np.where(shortage, rs["lost_cap"] * theta["marginal_productivity"] * waiver, 0)
     tot_base = base.sum()
     out = {}
     months_2027 = theta["months_active_2027"]
     R = {2027: theta["replacement_2027"], 2028: theta["replacement_2028"],
          2029: (theta["replacement_2028"] + theta["replacement_2030"]) / 2, 2030: theta["replacement_2030"]}
+    if theta.get("_no_repl"):
+        R = {y: 0.0 for y in R}
     # workaround 2: part of the affected keep their contracts unchanged for a while (no loss from them)
     nc28 = theta.get("noncompliance_2028", 0.0)
     NC = {2027: theta.get("noncompliance_2027", 0.0), 2028: nc28, 2029: nc28, 2030: nc28 / 2}
+    if theta.get("_no_nc"):
+        NC = {y: 0.0 for y in NC}
     ex_loss = rs["lost_cap"] * theta["marginal_productivity"] + rs["lost_other"]
     for y in (2027, 2028, 2029, 2030):
         g = gross_2027 if y == 2027 else gross
@@ -311,6 +330,21 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     for k, lab in enumerate(["absorb", "realloc", "exit_nfz", "exit_prof"]):
         out[f"react_{lab}"] = float((rs["choice"] == k).sum() * scale)
     out["persons_over_100k_nfz"] = float((ev["nfz_pay"] > 100_000).sum() * scale)
+    # exposure among people with moderate NFZ earnings (the public debate spoke of contracts above 100k)
+    out["n_exposed_under_100k"] = float((ex & (ev["nfz_pay"] <= 100_000)).sum() * scale)
+    out["n_exposed_under_79k"] = float((ex & (ev["nfz_pay"] <= 79_200)).sum() * scale)
+    out["n_hours_only"] = float((rs["exposed_h"] & ~rs["exposed_p"]).sum() * scale)
+    out["n_pay_only"] = float((rs["exposed_p"] & ~rs["exposed_h"]).sum() * scale)
+    # LAW-01 read month by month (sensitivity, does not change the main result)
+    hm = pop["H"] if theta["hours_scope_all"] else ev["H_nfz"]
+    mo, mx = monthly_hours_check(Law(), hm)
+    out["n_over_hours_monthly"] = float((mo > 0).sum() * scale)
+    out["person_months_over"] = float(mo.sum() * scale)
+    out["excess_hours_monthly_year"] = float(mx.sum() * scale)
+    out["excess_hours_yearly_year"] = float(ev["ex_h"].sum() * 12 * scale)
+    # denominators: NFZ hours before the law
+    out["base_nfz_hours_week_per_doc"] = float(base.mean() / P.WEEK_TO_MONTH)
+    out["base_nfz_fte"] = float(tot_base * scale / (2008 / 12))
     out["persons_over_79k_nfz"] = float((ev["nfz_pay"] > 79_200).sum() * scale)
     out["share_over_336h"] = float((pop["H"] > 2 * 2008 / 12).mean())
     # money, per year, mln zł (steady state, before replacement)
@@ -322,6 +356,7 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     for k, v in rs["comp"].items():
         out[f"loss_{k}_mln"] = float(v.sum() * scale * 12 / 1e6)
     out["nfz_pay_total_mln"] = float(ev["nfz_pay"].sum() * scale * 12 / 1e6)
+    out["loss_components_residual_mln"] = float(out["doctor_nfz_income_mln"] - sum(out[f"loss_{k}_mln"] for k in rs["comp"]))
     lossm = -rs["d_nfz_income"][ex]
     sharem = lossm / np.maximum(ev["nfz_pay"][ex], 1)
     out["loss_per_exposed_month_p50"] = float(np.median(lossm)) if ex.any() else 0.0

@@ -59,6 +59,6 @@ def test_krn_cohort_without_c44():
 
 def test_mc_v2_meta():
     m = json.load(open(ROOT / "results/mc.json"))["meta"]
-    assert m["version"] == "v2"
+    assert m["version"].startswith("v3")
     assert m["rejected_share"] < 0.10
     assert m["n_agents"] >= 60_000
