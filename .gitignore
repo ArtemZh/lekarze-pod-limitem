@@ -12,3 +12,5 @@ _work/
 datasets.zip
 data/raw/web/
 data/raw/rpwdl/
+data/raw/sources/*
+!data/raw/sources/MANIFEST.json

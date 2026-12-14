@@ -15,8 +15,6 @@ G = [  # (folder, source glob, what, source / URL)
  ("01-ustawa", "data/raw/prints.json", "Lista druków Sejmu (API)", "https://api.sejm.gov.pl/sejm/term10/prints"),
  ("02-lekarze", "data/crl_specialties_2026-11-30.json", "CRL: lekarze wykonujący zawód według specjalności, stan na 30.11.2026", "https://nil.org.pl (Centralny Rejestr Lekarzy, zestawienia)"),
  ("02-lekarze", "data/raw/web/crl/*", "Zestawienia CRL (PDF i tekst)", "https://nil.org.pl/rejestry/centralny-rejestr-lekarzy/informacje-statystyczne"),
- ("02-lekarze", "data/raw/web/nil-*", "Materiały NIL (statystyki, wynagrodzenia, raport CAP 2025, «Lekarz przyszłości»)", "https://nil.org.pl"),
- ("02-lekarze", "data/raw/web/rz*", "Rzeczpospolita, artykuł 284832", "https://www.rp.pl"),
  ("02-lekarze", "data/raw/web/gov-9296.pdf", "gov.pl: petycja Fundacji «Można Lepiej!» z 15.06.2026", "https://www.gov.pl"),
  ("02-lekarze", "data/raw/web/aotmit_*", "AOTMiT: zrzuty tabel wynagrodzeń", "https://www.aotm.gov.pl"),
  ("02-lekarze", "data/raw/dash/mz_biuletyn_2026.xlsx", "MZ, Biuletyn Statystyczny 2026, tabl. 2.3.3–2.3.4", MAN["mz_biuletyn_2026.xlsx"]["url"]),
@@ -31,6 +29,7 @@ G = [  # (folder, source glob, what, source / URL)
  ("05-mapa", "data/geo/*", "Granice województw", "github.com/ppatrzyk/polska-geojson"),
  ("06-przetworzone", "data/dash/*.csv", "Tabele pośrednie rozdziału 06·2 (zbudowane skryptami dash/)", "dash/*.py"),
  ("06-przetworzone", "data/dash/contracts_meta.json", "Kompletność pobrania umów NFZ", "dash/nfz_contracts.py"),
+ ("06-przetworzone", "data/private_*.json", "Indeks rynku prywatnego z RPWDL i gracze prywatni (zbudowane skryptami model/private_index.py, dash/nfz_players.py); surowy RPWDL nie jest dołączony, bo zawiera dane osobowe — pobierz z dane.gov.pl/pl/dataset/728", "https://dane.gov.pl/pl/dataset/728"),
  ("07-wyniki", "results/*", "Wyniki modelu (mc.json, runs.csv, nurses.json) i rozdziału 06·2 (dash.json)", "model/run_mc.py, dash/build_json.py"),
 ]
 def sha(p):
@@ -61,6 +60,19 @@ PLMAP.update({
  "AOTMiT (оцінка голови агенції): 2,8–5,6 тис.; НІЛ: 200–250": "AOTMiT (szacunek prezesa agencji): 2,8–5,6 tys.; NIL: 200–250",
  "NIL CAP 11.2025, n=631: скоротити години 45 %, у приватне 38 %, піти з публічного 22 %": "NIL CAP 11.2025, n=631: skrócić godziny 45%, do prywatnego 38%, odejść z publicznego 22%",
  "Оцінка лише ліміту годин; ставка медсестри (~50–90 зл/год) не досягає 1/20 МЗП, а місячна стеля 79 200 зл недосяжна.": "Szacunek tylko limitu godzin; stawka pielęgniarki (~50–90 zł/godz.) nie osiąga 1/20 płacy minimalnej, a miesięczny pułap 79 200 zł jest nieosiągalny.",
+ "AOTMiT (голова агенції): 5–10 % = 2,8–5,6 тис. за сумою договорів; 450–500 у перерахунку на етат; НРЛ (X.2024): 200–250; НІЛ (V.2026): ≈ 600": "AOTMiT (prezes agencji): 5–10% = 2,8–5,6 tys. według sumy umów; 450–500 w przeliczeniu na etat; NRL (X.2024): 200–250; NIL (V.2026): ≈ 600",
+ ", без змін 23 %": ", bez zmian 23%",
+ "виручка однієї \u0441\u043f\u00f3\u0142\u043a\u0438 (KRS), маржа — усієї групи разом з іншими країнами": "przychód jednej spółki (KRS), marża — całej grupy łącznie z innymi krajami",
+ "включно зі страхуванням і абонементами — частка ринку завищена": "łącznie z ubezpieczeniami i abonamentami — udział w rynku zawyżony",
+ "лабораторії: годин лікарів не продають, тому в прогнозі прибутку не враховано": "laboratoria: nie sprzedają godzin lekarzy, więc nie uwzględniono ich w prognozie zysku",
+ "маржа на додатковій виручці відносно середньої операційної маржі мережі": "marża od dodatkowego przychodu względem średniej marży operacyjnej sieci",
+ "маржа, яку мережа втрачає на послугах NFZ, що зникають": "marża, którą sieć traci na znikających świadczeniach NFZ",
+ "операційна маржа мережі, якщо вона не публічна": "marża operacyjna sieci, jeśli nie jest publiczna",
+ "скільки нових грошей отримують мережі відносно своєї частки ринку (решту — власні кабінети лікарів)": "ile nowych pieniędzy trafia do sieci względem ich udziału w rynku (reszta — do indywidualnych praktyk lekarzy)",
+ "частка ціни приватного прийому, яку отримує лікар": "część ceny prywatnej wizyty, którą otrzymuje lekarz",
+ "кореляція ставки й годин (невідомий спільний розподіл)": "korelacja stawki i godzin (nieznany rozkład łączny)",
+ "сила обрізання (частка оплати чи годин), за якої половина зачеплених узагалі змінює поведінку; решта поглинає зміну": "siła obcięcia (część wynagrodzenia lub godzin), przy której połowa objętych w ogóle zmienia zachowanie; reszta przyjmuje zmianę",
+ "яка частка додаткового очікування доходить до онкологічних пацієнтів (швидка онкологічна черга DiLO частково захищає)": "jaka część dodatkowego oczekiwania dociera do pacjentów onkologicznych (szybka ścieżka onkologiczna DiLO częściowo chroni)",
 })
 CYR = re.compile(r"[А-Яа-яІіЇїЄєҐґ]")
 for p in sorted(OUT.rglob("*")):
@@ -70,6 +82,16 @@ for p in sorted(OUT.rglob("*")):
         p.write_text(t)
         left = sorted(set(re.findall(r"[А-Яа-яІіЇїЄєҐґ][А-Яа-яІіЇїЄєҐґ ʼ'-]*", t)))
         if left: print("UNTRANSLATED", p.relative_to(OUT), left[:10])
+# 08-zrodla: dated copies of the cited sources (make_sources.py). Official documents and open data are shipped;
+# press, journals and company or association reports are listed with URL, date and sha256 only (copyright).
+SM = json.load(open(R / "data/raw/sources/MANIFEST.json"))
+SD = OUT / "08-zrodla"; SD.mkdir(parents=True, exist_ok=True)
+for r in SM:
+    for f in [r["file"]] + [e["file"] for e in r["extra"]]:
+        if f and r["licence"] == "public":
+            shutil.copy2(R / "data/raw/sources" / f, SD / f)
+            rows.append(["08-zrodla", f, r["title"], r["url"], f"data/raw/sources/{f}", (SD / f).stat().st_size, sha(SD / f)[:16]])
+(SD / "MANIFEST.json").write_text(json.dumps([dict(r, shipped=r["licence"] == "public") for r in SM], ensure_ascii=False, indent=1))
 with open(OUT / "INDEX.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["folder", "plik", "opis", "zrodlo", "sciezka_oryginalna", "bajty", "sha256_16_lub_liczba_plikow"]); w.writerows(rows)
 # sources cited on the page (incl. ones not stored as files)
@@ -84,7 +106,8 @@ md = ["# Dane do artykułu 46 «Limity dla medyków»", "",
       "| 04-umowy-nfz | Umowy NFZ na ambulatoryjną opiekę specjalistyczną 2025 (karty JSON) |",
       "| 05-mapa | Granice województw |",
       "| 06-przetworzone | Tabele pośrednie zbudowane skryptami |",
-      "| 07-wyniki | Wyniki modelu i rozdziału 06·2 |", "",
+      "| 07-wyniki | Wyniki modelu i rozdziału 06·2 |",
+      "| 08-zrodla | Datowane kopie cytowanych dokumentów urzędowych i otwartych danych; dla prasy, czasopism i raportów — tylko adres, data pobrania i sha256 (`MANIFEST.json`) |", "",
       "## Pliki", "", "| Folder | Plik | Opis | Źródło | Rozmiar |", "|---|---|---|---|---|"]
 for r in rows: md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5]/1e6:.2f} MB |" if r[5] > 1e5 else f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5]/1e3:.0f} KB |")
 md += ["", "## Wszystkie źródła cytowane na stronie", "", "Część z nich to artykuły i raporty, które cytujemy, a nie pobrane tabele.", ""]

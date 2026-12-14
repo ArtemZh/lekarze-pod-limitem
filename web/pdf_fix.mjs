@@ -54,6 +54,7 @@ export const CITE = [
   ["PMR", "\\bPMR\\b", "PIU i PMR"],
   ["Eurofound", "Eurofound", "Eurofound"],
   ["Böll", "Böll", "Böll"],
+  ["MOK", "\\(MOK\\)", "hvg\\.hu"],
   ["Irish Times", "Irish Times|Ireland|Irlandi[aiąę]?(?![a-ząćęłńóśźż])", "Irish Times"],
   ["HSE", "\\bHSE\\b", "HSE: Medical Workforce"],
   ["Południowy", "Southern Hospital|Szpital\\w* Południow\\w*", "Szpitalu Południo"],
