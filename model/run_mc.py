@@ -28,7 +28,7 @@ SCALARS = ["net_loss_share_2027", "net_loss_share_2028", "net_loss_share_2029", 
            "loss_share_absorb_p50", "share_exposed_loss_lt5", "share_exposed_loss_gt30",
            "n_exposed_under_100k", "n_exposed_under_79k", "n_hours_only", "n_pay_only", "n_over_hours_monthly",
            "person_months_over", "excess_hours_monthly_year", "excess_hours_yearly_year", "base_nfz_hours_week_per_doc",
-           "base_nfz_fte", "loss_components_residual_mln"]
+           "base_nfz_fte", "loss_components_residual_mln", "n_u79_pay", "n_u79_hours_only", "n_u79_pay_allow"]
 BY_KEYS = ["net_loss_share_2028", "n_exposed", "net_loss_fte_2028", "doctor_nfz_income_mln", "doctor_private_income_mln",
            "wait_added_months_2028", "onco_excess_deaths", "react_realloc", "react_exit_nfz", "react_exit_prof"]
 TAIL_TOL = 0.10   # history matching: reject draws whose share of contracts > 100k misses AOTMiT by more than 10 %
@@ -103,6 +103,26 @@ def one_flat(args):
     return out["voiv_loss_share"], out["net_loss_share_2028"]
 
 
+def rejections_report(res, keep):
+    """Where the rejected draws sit (poprawka8 §3, ASTRA 4 §5): parameter quantiles before and after the filter,
+    rejection share by thirds of each range, and the 18 structural combinations before and after."""
+    kept = {id(th) for th, _ in keep}
+    T = pd.DataFrame([dict(th, kept=id(th) in kept, tail=out["calib"]["tail_share"], infeasible=out["calib"]["infeasible"])
+                      for th, out in res])
+    rep = dict(n_all=len(T), n_kept=int(T.kept.sum()), n_infeasible=int(T.infeasible.sum()), params={}, combos=[])
+    for k in P.PRIORS:
+        lo, hi = P.PRIORS[k][:2]; t = (T[k] - lo) / (hi - lo)
+        thirds = [float(1 - T.kept[(t >= a) & (t < b)].mean()) for a, b in ((0, 1 / 3), (1 / 3, 2 / 3), (2 / 3, 1.01))]
+        rep["params"][k] = dict(all=q(T[k], (5, 50, 95)), kept=q(T[k][T.kept], (5, 50, 95)), rejected_by_third=thirds,
+                                spread=max(thirds) - min(thirds))
+    for (p, b, h), g in T.groupby(["population", "behaviour_model", "hours_scope_all"]):
+        rep["combos"].append(dict(population=p, behaviour=b, scope_all=bool(h), n_all=len(g), n_kept=int(g.kept.sum())))
+    rep["tail_low"] = int(((T.tail / P.AOTMIT["contract_p_over_100k"]) < 1 - TAIL_TOL).sum())
+    rep["tail_high"] = int(((T.tail / P.AOTMIT["contract_p_over_100k"]) > 1 + TAIL_TOL).sum())
+    OUT.mkdir(exist_ok=True)
+    json.dump(rep, open(OUT / "rejections.json", "w"), indent=1)
+
+
 def main(n_runs=2000, n_agents=60000, n_flat=400):
     t0 = time.time()
     ths = draws(n_runs)
@@ -114,6 +134,7 @@ def main(n_runs=2000, n_agents=60000, n_flat=400):
     keep = [(th, out) for th, out in res
             if not out["calib"]["infeasible"] and abs(out["calib"]["tail_share"] / P.AOTMIT["contract_p_over_100k"] - 1) <= TAIL_TOL]
     rejected = 1 - len(keep) / n_all
+    rejections_report(res, keep)
     res = keep
     rows, spec, voiv, sv, vwait = [], [], [], [], []
     for th, out in res:

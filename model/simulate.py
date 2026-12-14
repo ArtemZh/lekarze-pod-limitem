@@ -335,6 +335,12 @@ def aggregate(pop, ev, rs, theta, scale=1.0):
     out["n_exposed_under_79k"] = float((ex & (ev["nfz_pay"] <= 79_200)).sum() * scale)
     out["n_hours_only"] = float((rs["exposed_h"] & ~rs["exposed_p"]).sum() * scale)
     out["n_pay_only"] = float((rs["exposed_p"] & ~rs["exposed_h"]).sum() * scale)
+    # ASTRA 4 §2: among those under 79 200 zł from the NFZ, who really exceeds a pay cap. Below 16 MW the total cap
+    # cannot bind, so any pay excess here is the per-contract cap (8 MW per FTE, 12 MW with an allowance)
+    u79 = ex & (ev["nfz_pay"] <= 79_200)
+    out["n_u79_pay"] = float((u79 & rs["exposed_p"]).sum() * scale)
+    out["n_u79_hours_only"] = float((u79 & rs["exposed_h"] & ~rs["exposed_p"]).sum() * scale)
+    out["n_u79_pay_allow"] = float((u79 & rs["exposed_p"] & pop["allowance"]).sum() * scale)
     # LAW-01 read month by month (sensitivity, does not change the main result)
     hm = pop["H"] if theta["hours_scope_all"] else ev["H_nfz"]
     mo, mx = monthly_hours_check(Law(), hm)
