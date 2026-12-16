@@ -116,7 +116,7 @@ Grimm V, Railsback SF, Vincenot CE, et al. The ODD protocol for describing agent
       ["5.2", "Random sampling", `scipy.stats.qmc.LatinHypercube and numpy.random.default_rng, seed ${M.seed}; per-run seeds 10,000 + i.`],
       ["5.3", "Model execution", "Annual time steps, no discrete-event scheduling; runs executed in parallel (8 worker processes)."],
       ["5.4", "System specification", `Apple M1 Pro; ${M.seconds} s for ${M.n_runs_drawn.toLocaleString("en")} runs × ${M.n_agents.toLocaleString("en")} agents.`],
-      ["6.1", "Computer model sharing", `Code, results and parameters: github.com/ArtemZh/lekarze-pod-limitem (tag v3.4, forecast tag v3.0, code and diagnostics commit 290df27, MIT licence; results file stamped with commit ${M.git} and data hash ${M.data_hash}); derived data CC BY 4.0, source files under their original terms (datasets.zip); a Zenodo DOI will be added.`],
+      ["6.1", "Computer model sharing", `Code, results and parameters: github.com/ArtemZh/lekarze-pod-limitem (tag v3.5, forecast tag v3.0, code and diagnostics commit 290df27, MIT licence; results file stamped with commit ${M.git} and data hash ${M.data_hash}); derived data CC BY 4.0, source files under their original terms; archived on Zenodo, DOI 10.5281/zenodo.25214998.`],
     ];
     return `<h3>S1. STRESS-ABS checklist</h3><p>Items of STRESS-ABS v1.1 (Monks et al., 2019) and where each is reported.</p><table class="doc-tbl"><thead><tr><th>Item</th><th>Section / subsection</th><th>Where reported</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
   },

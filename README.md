@@ -5,9 +5,9 @@ Mikrosymulacja skutków polskiej ustawy ograniczającej godziny pracy i wynagrod
 - **Artykuł:** https://artemzh.github.io/lekarze-pod-limitem/
 - **Interaktywny dashboard (1860 przebiegów modelu z 2000 wylosowanych, filtry, jeden ekran):** https://artemzh.github.io/lekarze-pod-limitem/dashboard.html — klik w specjalność oznaczoną ◧ przemalowuje mapę danymi MZ (lekarze na 100 tys. mieszkańców lub pacjenci NFZ na lekarza); klik w województwo przypina kartę.
 - **Artykuł w PDF:** [`exports/limity-dla-medykow-pl.pdf`](exports/limity-dla-medykow-pl.pdf)
-- **Zbiór danych (ZIP, 26 MB):** https://drive.google.com/file/d/1PcDMWhAN25vMBVeKR84qcAMGkXE7uysG/view?usp=sharing
+- **Pakiet replikacyjny (kod, dane, wyniki; Zenodo, DOI 10.5281/zenodo.25214998):** https://doi.org/10.5281/zenodo.25214998
 
-Stan danych: 30.11–12.12.2026. **Wersja raportu 3.4 z 14.12.2026** (tag [`v3.4`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.4)). Prognoza v3.0 bez zmian (tag [`v3.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.0)); wersje 3.1–3.4 poprawiają tekst i źródła po recenzjach ASTRA 4–6, kod i diagnostyka — commit 290df27, kontrola wag — `results/weighted_check.json`.
+Stan danych: 30.11–12.12.2026. **Wersja raportu 3.5 z 16.12.2026** (tag [`v3.5`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.5)). Prognoza v3.0 bez zmian (tag [`v3.0`](https://github.com/ArtemZh/lekarze-pod-limitem/tree/v3.0)); wersje 3.1–3.4 poprawiają tekst i źródła po recenzjach ASTRA 4–6, wersja 3.5 dodaje DOI archiwum na Zenodo, kod i diagnostyka — commit 290df27, kontrola wag — `results/weighted_check.json`.
 
 Autorzy: Artem Zh. i Anton. Niezależne badanie. Finansowanie: brak. Konflikt interesów: brak. Przy pracy użyto narzędzi AI (Claude, ChatGPT, Gemini); oświadczenie — w rozdziale 13 artykułu.
 
